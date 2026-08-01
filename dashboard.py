@@ -359,21 +359,7 @@ def get_server_ids(table_name):
     """)
     return df["server_id"].tolist()
 
-
 def load_table(table_name, value_column, snapshot_date):
-    extra_select_inner = ""
-    extra_select_outer = ""
-
-    if table_name == "highest_hero_power":
-        extra_select_inner = """
-            t.highest_hero,
-            t.squad_type,
-        """
-        extra_select_outer = """
-            MAX(highest_hero) AS highest_hero,
-            MAX(squad_type) AS squad_type,
-        """
-
     return read_sql(f"""
         WITH raw AS (
             SELECT
@@ -381,11 +367,17 @@ def load_table(table_name, value_column, snapshot_date):
                 t.snapshot_date,
                 t.rank_no,
                 t.alliance_name,
-                COALESCE(a.normalized_player_name, t.player_name) AS normalized_player_name,
+
+                COALESCE(
+                    a.canonical_player_name,
+                    t.player_name
+                ) AS normalized_player_name,
+
                 t.player_name,
-                {extra_select_inner}
                 t.{value_column} AS value
+
             FROM {table_name} t
+
             LEFT JOIN player_alias a
                 ON a.id = (
                     SELECT a2.id
@@ -393,11 +385,15 @@ def load_table(table_name, value_column, snapshot_date):
                     WHERE a2.server_id = t.server_id
                       AND a2.player_name = t.player_name
                       AND a2.updated_date <= t.snapshot_date
-                    ORDER BY a2.updated_date DESC, a2.id DESC
+                    ORDER BY
+                        a2.updated_date DESC,
+                        a2.id DESC
                     LIMIT 1
                 )
+
             WHERE t.snapshot_date = ?
         ),
+
         same_day_conflict AS (
             SELECT
                 server_id,
@@ -410,6 +406,7 @@ def load_table(table_name, value_column, snapshot_date):
                 normalized_player_name
             HAVING COUNT(DISTINCT player_name) >= 2
         ),
+
         normalized AS (
             SELECT
                 r.server_id,
@@ -424,9 +421,10 @@ def load_table(table_name, value_column, snapshot_date):
                 END AS normalized_player_name,
 
                 r.player_name,
-                {extra_select_inner.replace("t.", "r.")}
                 r.value
+
             FROM raw r
+
             LEFT JOIN same_day_conflict c
                 ON r.server_id = c.server_id
                AND r.snapshot_date = c.snapshot_date
@@ -440,40 +438,50 @@ def load_table(table_name, value_column, snapshot_date):
             MAX(alliance_name) AS alliance_name,
             normalized_player_name,
             MAX(player_name) AS player_name,
-            {extra_select_outer}
             MAX(value) AS value
+
         FROM normalized
+
         GROUP BY
             server_id,
             snapshot_date,
             normalized_player_name
-        ORDER BY
-            rank_no
+
+        ORDER BY rank_no
     """, [snapshot_date])
 
+def load_timeseries(
+    table_name,
+    value_column,
+    normalized_player_names,
+    server_ids
+):
+    if not normalized_player_names or not server_ids:
+        return pd.DataFrame()
 
-def load_timeseries(table_name, value_column, normalized_player_names, server_ids):
-    server_placeholders = ",".join(["?"] * len(server_ids))
-    player_placeholders = ",".join(["?"] * len(normalized_player_names))
-
-    extra_select = ""
-
-    if table_name == "highest_hero_power":
-        extra_select = """
-            t.highest_hero,
-            t.squad_type,
-        """
+    player_placeholders = ", ".join(
+        ["?"] * len(normalized_player_names)
+    )
+    server_placeholders = ", ".join(
+        ["?"] * len(server_ids)
+    )
 
     return read_sql(f"""
         SELECT
             t.server_id,
             t.snapshot_date,
             t.rank_no,
-            COALESCE(a.normalized_player_name, t.player_name) AS normalized_player_name,
+
+            COALESCE(
+                a.canonical_player_name,
+                t.player_name
+            ) AS normalized_player_name,
+
             t.player_name,
-            {extra_select}
             t.{value_column} AS value
+
         FROM {table_name} t
+
         LEFT JOIN player_alias a
             ON a.id = (
                 SELECT a2.id
@@ -481,13 +489,24 @@ def load_timeseries(table_name, value_column, normalized_player_names, server_id
                 WHERE a2.server_id = t.server_id
                   AND a2.player_name = t.player_name
                   AND a2.updated_date <= t.snapshot_date
-                ORDER BY a2.updated_date DESC, a2.id DESC
+                ORDER BY
+                    a2.updated_date DESC,
+                    a2.id DESC
                 LIMIT 1
             )
-        WHERE COALESCE(a.normalized_player_name, t.player_name) IN ({player_placeholders})
+
+        WHERE COALESCE(
+            a.canonical_player_name,
+            t.player_name
+        ) IN ({player_placeholders})
+
           AND t.server_id IN ({server_placeholders})
+
         ORDER BY
-            COALESCE(a.normalized_player_name, t.player_name),
+            COALESCE(
+                a.canonical_player_name,
+                t.player_name
+            ),
             t.snapshot_date
     """, normalized_player_names + server_ids)
 
@@ -895,12 +914,15 @@ def render_timeseries_line_chart(ts_df, title, chart_type):
 
     st.altair_chart(chart, use_container_width=True)
 
-
 def load_all_players():
     df = read_sql("""
-        SELECT DISTINCT normalized_player_name
+        SELECT DISTINCT canonical_player_name
         FROM (
-            SELECT COALESCE(a.normalized_player_name, t.player_name) AS normalized_player_name
+            SELECT
+                COALESCE(
+                    a.canonical_player_name,
+                    t.player_name
+                ) AS canonical_player_name
             FROM total_hero_power t
             LEFT JOIN player_alias a
                 ON a.id = (
@@ -909,13 +931,19 @@ def load_all_players():
                     WHERE a2.server_id = t.server_id
                       AND a2.player_name = t.player_name
                       AND a2.updated_date <= t.snapshot_date
-                    ORDER BY a2.updated_date DESC, a2.id DESC
+                    ORDER BY
+                        a2.updated_date DESC,
+                        a2.id DESC
                     LIMIT 1
                 )
 
             UNION
 
-            SELECT COALESCE(a.normalized_player_name, h.player_name) AS normalized_player_name
+            SELECT
+                COALESCE(
+                    a.canonical_player_name,
+                    h.player_name
+                ) AS canonical_player_name
             FROM highest_hero_power h
             LEFT JOIN player_alias a
                 ON a.id = (
@@ -924,13 +952,19 @@ def load_all_players():
                     WHERE a2.server_id = h.server_id
                       AND a2.player_name = h.player_name
                       AND a2.updated_date <= h.snapshot_date
-                    ORDER BY a2.updated_date DESC, a2.id DESC
+                    ORDER BY
+                        a2.updated_date DESC,
+                        a2.id DESC
                     LIMIT 1
                 )
 
             UNION
 
-            SELECT COALESCE(a.normalized_player_name, e.player_name) AS normalized_player_name
+            SELECT
+                COALESCE(
+                    a.canonical_player_name,
+                    e.player_name
+                ) AS canonical_player_name
             FROM enemy_kills e
             LEFT JOIN player_alias a
                 ON a.id = (
@@ -939,14 +973,16 @@ def load_all_players():
                     WHERE a2.server_id = e.server_id
                       AND a2.player_name = e.player_name
                       AND a2.updated_date <= e.snapshot_date
-                    ORDER BY a2.updated_date DESC, a2.id DESC
+                    ORDER BY
+                        a2.updated_date DESC,
+                        a2.id DESC
                     LIMIT 1
                 )
         )
-        ORDER BY normalized_player_name
+        ORDER BY canonical_player_name
     """)
-    return df["normalized_player_name"].dropna().tolist()
 
+    return df["canonical_player_name"].tolist()
 
 def highlight_latest_selected_users(row):
     if (
@@ -1613,109 +1649,77 @@ BESTIE_KEYWORDS = ["juhong", "kaisar", "dobby", "dori"]
 
 
 def search_players_by_keyword(keyword):
-    keyword = keyword.strip().lower()
-
-    if not keyword:
-        return []
-
-    if keyword == "bestie":
-        keywords = BESTIE_KEYWORDS
-        search_column = "player_name"
-
-    elif keyword == "migration":
-        df = read_sql("""
-            SELECT DISTINCT normalized_player_name
-            FROM player_alias
-            WHERE migration_yn = 'Y'
-            ORDER BY normalized_player_name
-        """)
-
-        return (
-            df["normalized_player_name"]
-            .dropna()
-            .tolist()
-        )
-
-    else:
-        df = read_sql("""
-            WITH all_data AS (
-                SELECT server_id, snapshot_date, player_name, alliance_name
-                FROM total_hero_power
-
-                UNION ALL
-
-                SELECT server_id, snapshot_date, player_name, alliance_name
-                FROM highest_hero_power
-
-                UNION ALL
-
-                SELECT server_id, snapshot_date, player_name, alliance_name
-                FROM enemy_kills
-            ),
-            latest_date AS (
-                SELECT MAX(snapshot_date) AS snapshot_date
-                FROM all_data
-            ),
-            latest_data AS (
-                SELECT *
-                FROM all_data
-                WHERE snapshot_date = (
-                    SELECT snapshot_date
-                    FROM latest_date
-                )
-            )
-            SELECT DISTINCT
-                COALESCE(a.normalized_player_name, x.player_name) AS normalized_player_name
-            FROM latest_data x
+    df = read_sql("""
+        WITH all_data AS (
+            SELECT
+                COALESCE(
+                    a.canonical_player_name,
+                    t.player_name
+                ) AS normalized_player_name
+            FROM total_hero_power t
             LEFT JOIN player_alias a
                 ON a.id = (
                     SELECT a2.id
                     FROM player_alias a2
-                    WHERE a2.server_id = x.server_id
-                      AND a2.player_name = x.player_name
-                      AND a2.updated_date <= x.snapshot_date
-                    ORDER BY a2.updated_date DESC, a2.id DESC
+                    WHERE a2.server_id = t.server_id
+                      AND a2.player_name = t.player_name
+                      AND a2.updated_date <= t.snapshot_date
+                    ORDER BY
+                        a2.updated_date DESC,
+                        a2.id DESC
                     LIMIT 1
                 )
-            WHERE LOWER(x.alliance_name) LIKE ?
-            ORDER BY normalized_player_name
-        """, [f"%{keyword}%"])
 
-        alliance_players = (
-            df["normalized_player_name"]
-            .dropna()
-            .tolist()
+            UNION
+
+            SELECT
+                COALESCE(
+                    a.canonical_player_name,
+                    h.player_name
+                ) AS normalized_player_name
+            FROM highest_hero_power h
+            LEFT JOIN player_alias a
+                ON a.id = (
+                    SELECT a2.id
+                    FROM player_alias a2
+                    WHERE a2.server_id = h.server_id
+                      AND a2.player_name = h.player_name
+                      AND a2.updated_date <= h.snapshot_date
+                    ORDER BY
+                        a2.updated_date DESC,
+                        a2.id DESC
+                    LIMIT 1
+                )
+
+            UNION
+
+            SELECT
+                COALESCE(
+                    a.canonical_player_name,
+                    e.player_name
+                ) AS normalized_player_name
+            FROM enemy_kills e
+            LEFT JOIN player_alias a
+                ON a.id = (
+                    SELECT a2.id
+                    FROM player_alias a2
+                    WHERE a2.server_id = e.server_id
+                      AND a2.player_name = e.player_name
+                      AND a2.updated_date <= e.snapshot_date
+                    ORDER BY
+                        a2.updated_date DESC,
+                        a2.id DESC
+                    LIMIT 1
+                )
         )
 
-        if alliance_players:
-            return alliance_players
-
-        keywords = [keyword]
-        search_column = "player_name"
-
-    conditions = []
-    params = []
-
-    for kw in keywords:
-        conditions.append(f"""
-            LOWER({search_column}) LIKE ?
-        """)
-        params.append(f"%{kw.lower()}%")
-
-    where_sql = " OR ".join(conditions)
-
-    df = read_sql(f"""
         SELECT DISTINCT normalized_player_name
-        FROM player_alias
-        WHERE {where_sql}
+        FROM all_data
+        WHERE normalized_player_name LIKE ?
         ORDER BY normalized_player_name
-    """, params)
+    """, [f"%{keyword}%"])
 
-    return (
-        df["normalized_player_name"]
-        .dropna()
-        .tolist()
-    )
+    return df["normalized_player_name"].tolist()
 
 
 menu = st.sidebar.radio(
@@ -1728,9 +1732,9 @@ menu = st.sidebar.radio(
 
 HIGHLIGHT_COMMANDS = [
     "migration",
-    "tiki",
-    "ryt",
-    "fire",
+    "TIKI",
+    "RyT",
+    "Fire",
 ]
 
 all_players = load_all_players()

@@ -151,6 +151,11 @@ nav{gap:14px}nav button{font-size:14px}nav strong{margin-right:4px}#save{display
 html[lang="en"] .matchTimes>span{display:flex;flex-wrap:wrap;gap:0 6px;justify-content:space-between}html[lang="en"] .matchTimes b{margin:0}
 html[lang="en"] .dsControls button:has(.matchTimes){flex:1 1 260px}
 @media(max-width:630px){html[lang="en"] .weekRow{grid-template-columns:1fr}}
+
+#loginForm .loginOptions{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;margin:14px 0 6px}
+#loginForm .loginOptions label{display:flex;align-items:center;gap:6px;margin:0;min-height:30px;cursor:pointer;font-size:13px}
+#loginForm .loginOptions input[type=checkbox]{width:16px;height:16px;accent-color:#5d2de6;margin:0;cursor:pointer}
+#deviceHint{display:block;font-size:12px;line-height:1.5}
 </style>
 <body><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -160,6 +165,7 @@ html[lang="en"] .dsControls button:has(.matchTimes){flex:1 1 260px}
 <div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path  d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg><div><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><h1 id="loginTitle">연맹원 로그인</h1></div></div>
 <div class="fields"><label for="userId" id="idLabel">아이디 · 닉네임</label><input id="userId" required autocomplete="off" autocapitalize="none" spellcheck="false">
 <label for="passwd" id="passLabel">비밀번호</label><input id="passwd" type="password" required autocomplete="off">
+<div class="loginOptions"><label><input type="checkbox" id="rememberName"><span id="rememberNameLabel"></span></label><label><input type="checkbox" id="rememberSession"><span id="rememberSessionLabel"></span></label></div><small id="deviceHint"></small>
 <div id="loginError" role="alert"></div><button class="primary" id="submitLogin" type="submit">로그인</button></div></form></div>
 <div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="mapTab">시즌4 방어 배치</button><button id="desertTab">사막전</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option></select></nav></header>
 <main><div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path id="roof" d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg>
@@ -304,6 +310,10 @@ const loginWords=[
 ['เข้าสู่ระบบสมาชิก','ไอดี · ชื่อในเกม','รหัสผ่าน','เข้าสู่ระบบ','ออกจากระบบ','โปรดตรวจสอบชื่อหรือรหัสผ่าน'],
 ['Đăng nhập thành viên','ID · Tên trong game','Mật khẩu','Đăng nhập','Đăng xuất','Vui lòng kiểm tra tên hoặc mật khẩu.']]
 function loginLabels(){
+ $('rememberNameLabel').textContent=language?'Remember ID':'아이디 저장'
+ $('rememberSessionLabel').textContent=language?'Stay signed in for 30 days':'30일간 로그인 유지'
+ $('deviceHint').textContent=language?'Use these options only on a personal device.':'개인 기기에서만 사용해 주세요.'
+
  const labels=loginWords[language]
  ;['loginTitle','idLabel','passLabel','submitLogin','logout'].forEach((id,i)=>$(id).textContent=labels[i])
  $('loginLang').value=langs[language]
@@ -416,9 +426,92 @@ function refreshScreen(){
  else if(desert){if(week&&ds.phase===0&&desert===2)desert=1;dsRender()}
  else render()
 }
-function endSession(){
- token='';selfId=null;location.reload()
+const idPref='tiki.rememberedName',devicePref='tiki.sessionRef'
+let savedRef='',expiryTimer
+function storeName(name){
+ try{if(name)localStorage.setItem(idPref,name);else localStorage.removeItem(idPref)}catch{}
 }
+$('rememberName').onchange=()=>{if(!$('rememberName').checked)storeName('')}
+function deviceRecord(operation,ref,value){
+ return new Promise((resolve,reject)=>{
+  const open=indexedDB.open('tiki-device-v1',1)
+  open.onupgradeneeded=()=>open.result.createObjectStore('sessions')
+  open.onerror=open.onblocked=()=>reject(Error('storage'))
+  open.onsuccess=()=>{
+   const db=open.result
+   try{
+    const tx=db.transaction('sessions',operation==='read'?'readonly':'readwrite')
+    const store=tx.objectStore('sessions')
+    const req=operation==='read'?store.get(ref):operation==='save'?store.put(value,ref):store.delete(ref)
+    tx.oncomplete=()=>resolve(req.result)
+    tx.onabort=()=>reject(tx.error)
+   }catch(err){reject(err)}finally{db.close()}
+  }
+ })
+}
+async function forgetDevice(ref){
+ if(!ref)return
+ try{if(localStorage.getItem(devicePref)===ref)localStorage.removeItem(devicePref)}catch{}
+ try{await deviceRecord('delete',ref)}catch{}
+}
+async function persistDevice(session){
+ const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(session.token))
+ const ref=crypto.randomUUID()
+ await deviceRecord('save',ref,{key,iv,data,expires:session.expires})
+ try{localStorage.setItem(devicePref,ref);savedRef=ref}catch(e){await forgetDevice(ref);throw e}
+}
+function expiryAt(deadline){
+ clearTimeout(expiryTimer)
+ const left=deadline-Date.now()
+ if(left<=0){endSession();return}
+ expiryTimer=setTimeout(()=>expiryAt(deadline),Math.min(86400000,left))
+}
+function enterSite(packet){
+ hydrate(packet)
+ selfId=packet.memberId
+ $('userId').value='';$('loginError').textContent=''
+ $('currentName').textContent=data[selfId-1].n
+ $('login').hidden=true;$('app').hidden=false
+ switchTab(false);showNotices();window.scrollTo(0,0)
+ expiryAt(packet.expires)
+}
+async function restoreDevice(){
+ let ref
+ try{
+  const nick=localStorage.getItem(idPref)
+  if(nick){$('rememberName').checked=true;$('userId').value=nick}
+  ref=localStorage.getItem(devicePref)
+ }catch{return}
+ if(!ref)return
+ pending=true;$('loginForm').inert=true;$('submitLogin').disabled=true
+ try{
+  const record=await deviceRecord('read',ref)
+  if(!record||record.expires<=Date.now()){await forgetDevice(ref);return}
+  const decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv},record.key,record.data)
+  token=new TextDecoder().decode(decoded)
+  const packet=await api('/state?init=1')
+  if(localStorage.getItem(devicePref)!==ref){token='';return}
+  savedRef=ref;enterSite(packet)
+ }catch(err){
+  const authFailed=!token||err===401||err===403
+  token=''
+  if(authFailed)await forgetDevice(ref)
+  else $('loginError').textContent=S(2)
+ }finally{pending=false;$('loginForm').inert=false;$('submitLogin').disabled=false}
+}
+window.addEventListener('storage',e=>{
+ if(savedRef&&(e.key===devicePref||e.key===null)&&e.newValue!==savedRef)endSession()
+})
+async function endSession(){
+ const ref=savedRef
+ savedRef='';token='';selfId=null;$('app').hidden=true
+ clearTimeout(expiryTimer)
+ await forgetDevice(ref)
+ location.reload()
+}
+
 async function writeShared(path,body){
  if(pending||!token)return
  pending=true;$('app').inert=true;$('sync').textContent=S(0)
@@ -443,22 +536,24 @@ $('loginForm').onsubmit=async e=>{
  if(pending)return
  pending=true;$('submitLogin').disabled=true
  try{
-  const input={name:$('userId').value,password:$('passwd').value}
+  const input={name:$('userId').value,password:$('passwd').value,remember:$('rememberSession').checked}
   $('passwd').value=''
   const session=await api('/login',input)
   token=session.token
+  storeName($('rememberName').checked?input.name.trim():'')
+  try{await forgetDevice(localStorage.getItem(devicePref))}catch{}
   if(session.setup){showPassword(true,session.verifyAdmin);return}
-  hydrate(await api('/state?init=1'))
-  selfId=session.id
-  $('userId').value='';$('loginError').textContent=''
-  $('currentName').textContent=data[selfId-1].n
-  $('login').hidden=true;$('app').hidden=false
-  switchTab(false);showNotices();window.scrollTo(0,0)
+  const packet=await api('/state?init=1')
+  if(input.remember){
+   try{await persistDevice(session)}
+   catch{alert(language?'Device storage unavailable. This tab only.':'기기 저장소를 사용할 수 없어 이 탭에서만 로그인됩니다.')}
+  }
+  enterSite(packet)
  }catch(err){
   token='';$('loginError').textContent=err===401?loginWords[language][5]:S(err===429?4:2)
  }finally{pending=false;$('submitLogin').disabled=false}
 }
-$('logout').onclick=async()=>{try{await api('/logout',{})}finally{endSession()}}
+$('logout').onclick=async()=>{try{await api('/logout',{})}catch{}finally{await endSession()}}
 async function checkShared(){
  if(!token||!selfId||pending||checking||document.hidden||editing||selected>=0||desert===4||!$('postForm').hidden||$('newWeek')&&!$('newWeek').hidden)return
  const old=version
@@ -849,4 +944,5 @@ $('lang').onchange=()=>{language=langs.indexOf($('lang').value);try{localStorage
 
 switchTab(false)
 translate()
+restoreDevice()
 </script></body></html>

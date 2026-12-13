@@ -113,7 +113,7 @@ nav{gap:14px}nav button{font-size:14px}nav strong{margin-right:4px}#save{display
 .appNames{display:flex;flex-wrap:wrap;margin-top:8px;gap:5px;font-weight:400;font-size:13px;color:#615b73}
 .applicant{white-space:pre-wrap;background:#f2effb;padding:3px 7px;border-radius:6px;color:#392d5c}
 .applicant.myApp{background:#5d2de6;color:white}
-.weekRow:has(.appNames){align-items:start}
+.weekRow:has(.signupStats){align-items:start}
 
 #noticePanel{padding:22px}#noticeStorage{display:block;margin:12px 0 20px}#postForm{padding:16px;background:#f7f5ff;border-radius:12px;margin-bottom:20px}
 #postTitle,#postBody{display:block;width:100%;padding:12px;margin-bottom:12px;border:1px solid #dad5e9;font:inherit;border-radius:8px;resize:vertical}
@@ -1045,8 +1045,7 @@ function weekList(){
  const item=weeks[key],d=item.ds
  return '<button class="weekRow" onclick="selectWeek(\''+key+'\')"><strong>'+weekTitle(key)+'</strong>'+d.groups.map((g,t)=>{
  const ids=data.map((m,i)=>i+1).filter(id=>d.apps[id]===t&&!barred(id,key))
- const names=ids.map((id,i)=>'<span class="applicant '+(selfId===id?'myApp':'')+'">'+signupPerson(id,i)+'</span>')
- return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+matchSchedule(key,t)+'<small>'+(open?D(17)+' '+names.length:D(24)+' '+g.slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?signupStats(ids)+'<span class="appNames">'+(names.join('')||D(28))+'</span>':'')+'</span>'
+ return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+matchSchedule(key,t)+'<small>'+(open?D(17)+' '+ids.length:D(24)+' '+g.slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?signupStats(ids):'')+'</span>'
  }).join('')+'<b>'+W(open?5:4)+' →</b></button>'
  }).join('')
  }).join('')+'<p class="dsNote">'+(dsFailed?D(37):W(10))+'</p>'

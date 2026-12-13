@@ -164,7 +164,8 @@ html[lang="en"] .dsControls button:has(.matchTimes){flex:1 1 260px}
 #mapSwitch:before{content:"";display:block;background:white;border-radius:50%;width:20px;height:20px;transition:transform .2s}
 #mapSwitch:checked{background:#5d2de6}
 #mapSwitch:checked:before{transform:translateX(22px)}
-nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{column-gap:14px}html:not(:lang(ko)) .stats{flex-wrap:wrap} @media(max-width:700px){nav button{overflow-wrap:anywhere;font-size:13px}#lang{max-width:100%}.stats div{min-width:0}.stats span{height:auto!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}} </style>
+nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{column-gap:14px}html:not(:lang(ko)) .stats{flex-wrap:wrap} @media(max-width:700px){nav button{overflow-wrap:anywhere;font-size:13px}#lang{max-width:100%}.stats div{min-width:0}.stats span{height:auto!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}} #unitStats{padding:0 20px 16px;gap:9px}.unit{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:600;border-radius:9px;background:#f1eff8;color:#544d67;padding:5px 9px}.unit.Tank{background:#e1f5ef;color:#116046}.unit.Aircraft{background:#e7efff;color:#254caa}.unit.Missile{background:#ffedef;color:#a32949}button.unit{border:1px solid transparent;padding:8px 12px;font-size:13px}button.unit[aria-pressed=true]{outline:2px solid #622ee6}button.unit:hover{border-color:#9468eb}#list td,#list th{padding-inline:14px}@media(max-width:700px){#unitStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));padding-inline:10px}button.unit{white-space:normal;justify-content:center;font-size:12px;padding:8px 3px}}
+</style>
 <body><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
 <label><span id="newCaption"></span><input id="newPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
@@ -182,14 +183,14 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 <div style="width:100%;min-width:0;border-top:1px solid #e5e1f1;padding-top:16px">
 <h2 id="csvTitle"></h2><p id="csvHelp"></p>
 <label style="margin-top:12px"><span id="dayLabel"></span><input type="date" id="csvDay" required></label><input style="max-width:100%;margin:14px 0" type="file" id="csvFile" accept=".csv,.txt,.tsv">
-<textarea id="csvText" style="width:100%;border:1px solid #dad5e9;border-radius:8px;padding:12px" rows="4" placeholder="Name,Rank,T1 power,Total Hero Power"></textarea>
+<textarea id="csvText" style="width:100%;border:1px solid #dad5e9;border-radius:8px;padding:12px" rows="4" placeholder="Name,Rank,T1 power,Total Hero Power,T1 type"></textarea>
 <div class="row"><label><input type="checkbox" id="useHero"><span id="csvHero"></span></label><button class="end" id="csvCheck"></button><button hidden class="primary" id="csvApply"></button></div>
 <p role="status" id="csvMsg"></p><div id="csvRows" style="overflow:auto;max-height:50vh"></div></div></section><section hidden id="noticePanel"><div class="row"><h2 id="noticeCount"></h2><button class="primary end" id="newPost"></button></div>
 <small id="noticeStorage"></small>
 <form hidden id="postForm"><input id="postTitle" maxlength="140" required><textarea id="postBody" rows="7" maxlength="12000" required></textarea><div class="row"><span id="postError" role="alert"></span><button type="button" id="cancelPost" class="end"></button><button id="savePost" class="primary"></button></div></form><div id="posts"></div></section>
 <section id="desert" hidden></section><section id="regular"><div class="row tools"><h2 id="count"></h2><label id="dateBox" class="row"><b id="dateTitle"></b><select id="updated" style="color:#5223bf;font-weight:600;background-color:#f7f5ff"></select></label><button id="findMe" hidden></button><input id="query" class="end" type="search" placeholder="닉네임 검색" aria-label="닉네임 검색"><div class="row" id="filters"><select id="rank"><option value="">전체 등급</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select></div>
 <div class="row" id="maptools" hidden><button id="minus">−</button><button id="zoom"></button><button id="plus">＋</button><button id="undo">실행 취소</button><button id="reset">초기화</button></div></div>
-<div class="scroll" id="list"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<div class="row" id="unitStats"></div><div class="scroll" id="list"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <div id="map" hidden><div id="status"><div class="row"><b id="hint"></b><select id="chooser"></select><button id="clear">배치 해제</button><button id="cancel">선택 취소</button></div><small id="legend">두 자리를 차례로 누르거나 드래그하면 서로 바뀝니다.　🔴 방어·점령팀　🟨 귀등탑　🟪 연맹센터　🟩 TIKL 부캐　·　조명 25 × 25</small><div id="teams"></div></div><div id="viewport"><div id="wrap"><div id="board"></div></div></div></div></section></main></div>
 <script src="./config.js"></script><script>
 let data=[]
@@ -229,6 +230,42 @@ function syncAccess(){
 }
 function leaveSettings(){
  settingsOpen=false;$('settingsPanel').hidden=true;$('settingsTab').className=''
+}
+const unitKeys=['Tank','Aircraft','Missile']
+const unitLabels=[
+ ['1군 군종','전체 군종','전차','항공기','미사일','미입력'],
+ ['T1 type','All types','Tank','Aircraft','Missile','Unknown'],
+ ['一队兵种','全部兵种','坦克','飞机','导弹','未填写'],
+ ['ประเภททีม 1','ทุกประเภท','รถถัง','อากาศยาน','ขีปนาวุธ','ไม่ระบุ'],
+ ['Binh chủng đội 1','Tất cả','Xe tăng','Máy bay','Tên lửa','Chưa nhập'],
+ ['Tipo T1','Todos os tipos','Tanque','Aeronave','Míssil','Sem dados'],
+ ['一隊兵種','全部兵種','坦克','飛機','導彈','未填寫']
+]
+const unitIcon=k=>({Tank:'🛡️',Aircraft:'✈️',Missile:'🚀'})[k]||''
+const unitText=k=>unitLabels[language][unitKeys.includes(k)?unitKeys.indexOf(k)+2:5]
+const unitName=k=>(unitIcon(k)+' '+unitText(k)).trim()
+const unitBadge=k=>'<span class="unit '+(k||'unknown')+'">'+unitName(k)+'</span>'
+let unitFilter=''
+function unitStats(roster){
+ const box=$('unitStats')
+ box.hidden=mapping
+ if(mapping)return
+ const members=roster.filter(Boolean)
+ const keys=['',...unitKeys]
+ if(members.some(m=>!m.unit))keys.push('unknown')
+ if(!keys.includes(unitFilter))unitFilter=''
+ box.innerHTML=keys.map(k=>{
+  const count=k?members.filter(m=>(m.unit||'unknown')===k).length:members.length
+  const pct=members.length?(100*count/members.length).toLocaleString(langs[language],{maximumFractionDigits:1}):0
+  return '<button type="button" class="unit '+k+'" data-unit="'+k+'" aria-pressed="'+(unitFilter===k)+'">'+(k?unitName(k):unitLabels[language][1])+' <b>'+count+'</b>'+(k?' · '+pct+'%':'')+'</button>'
+ }).join('')
+}
+$('unitStats').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ unitFilter=unitFilter===b.dataset.unit?'':b.dataset.unit
+ render()
+ $('unitStats').querySelector('[data-unit="'+unitFilter+'"]')?.focus({preventScroll:true})
 }
 let rosterDate='',positions=[],reviewVersion,reviewRows=[]
 
@@ -274,8 +311,8 @@ function parseRoster(raw){
  check(!quoted&&rows.length>1)
  const headers=rows.shift().map(x=>x.toLowerCase())
  const col=(...names)=>names.map(x=>headers.indexOf(x)).find(i=>i>=0)
- const N=col('name','닉네임'),R=col('rank','등급'),T1=col('t1 power','1군 투력'),H=col('total hero power','총 영웅 투력',...($('useHero').checked?['hero power']:[]))
- check(N!=null&&(R!=null||T1!=null||H!=null))
+ const N=col('name','닉네임'),R=col('rank','등급'),U=col('t1 type','1군 군종'),T1=col('t1 power','1군 투력'),H=col('total hero power','총 영웅 투력',...($('useHero').checked?['hero power']:[]))
+ check(N!=null&&(R!=null||T1!=null||H!=null||U!=null))
  const seen=new Set(),key=s=>s.normalize().replace(/\s+/g,' ')
  const existing=new Map(data.filter(Boolean).map(m=>[key(m.n),m.id]))
  const result=rows.filter(r=>!(sep==='|'&&/^:?-+:?$/.test(r[N]))).map(r=>{
@@ -284,7 +321,9 @@ function parseRoster(raw){
   seen.add(key(n))
   function number(x){if(!x)return null;check(/^(\d+|\d{1,3}(,\d{3})+)$/.test(x));const y=Number(x.replaceAll(',',''));check(Number.isSafeInteger(y)&&y>0);return y}
   const rank=number(r[R]?.replace(/^r/i,''));check(!rank||rank<=5)
-  return {n,r:rank,h:number(r[H]),t:number(r[T1]),id:existing.get(key(n))??-1}
+  const unit=r[U]?unitKeys.find((key,i)=>key.toLowerCase()===r[U].toLowerCase()||unitLabels.some(l=>l[i+2]===r[U])):null
+  check(!r[U]||unit)
+  return {n,unit,r:rank,h:number(r[H]),t:number(r[T1]),id:existing.get(key(n))??-1}
  })
  check(result.length&&result.length<=300)
  return result
@@ -301,9 +340,9 @@ $('csvCheck').onclick=()=>{
   const old=data[x.id-1]
   const score=m=>['t','h'].reduce((s,k)=>s+(x[k]?(m[k]?Math.abs(m[k]-x[k])/x[k]:1):0),0)
   const choices=old?'':missing.slice().sort((a,b)=>score(a)-score(b)).map(m=>'<option value="'+m.id+'">'+escapeTeam(m.n)+' · '+fmt(m.t)+'</option>').join('')
-  return '<tr><td>'+escapeTeam(x.n)+'</td><td>'+(old?escapeTeam(old.n):'<select aria-label="'+label+'"><option value="-1">'+["보류","Skip","跳过","ข้าม","Bỏ qua","Ignorar","跳過"][language]+'</option><option value="0">'+["신규 계정","New account","新账号","บัญชีใหม่","Tài khoản mới","Nova conta","新帳號"][language]+'</option>'+choices+'</select>')+'</td><td>'+diff(old?.r,x.r,r=>'R'+r)+'</td><td>'+diff(old?.t,x.t)+'</td><td>'+diff(old?.h,x.h)+'</td></tr>'
+  return '<tr><td>'+escapeTeam(x.n)+'</td><td>'+(old?escapeTeam(old.n):'<select aria-label="'+label+'"><option value="-1">'+["보류","Skip","跳过","ข้าม","Bỏ qua","Ignorar","跳過"][language]+'</option><option value="0">'+["신규 계정","New account","新账号","บัญชีใหม่","Tài khoản mới","Nova conta","新帳號"][language]+'</option>'+choices+'</select>')+'</td><td>'+diff(old?.r,x.r,r=>'R'+r)+'</td><td>'+diff(old?.t,x.t)+'</td><td>'+diff(old?.h,x.h)+'</td><td>'+diff(old?.unit,x.unit,unitName)+'</td></tr>'
  }).join('')
- $('csvRows').innerHTML='<table><thead><tr><th>'+T(28)+'</th><th>'+label+'</th><th>'+T(29)+'</th><th>'+T(31)+'</th><th>'+T(30)+'</th></tr></thead><tbody>'+html+'</tbody></table>'
+ $('csvRows').innerHTML='<table><thead><tr><th>'+T(28)+'</th><th>'+label+'</th><th>'+T(29)+'</th><th>'+T(31)+'</th><th>'+T(30)+'</th><th>'+unitLabels[language][0]+'</th></tr></thead><tbody>'+html+'</tbody></table>'
  reviewRows=rows
  $('csvMsg').textContent=rows.length+["명 · 미일치 "," rows · unmatched ","人 · 未匹配 "," คน · ไม่ตรงกัน "," người · chưa khớp "," linhas · sem correspondência ","人 · 未匹配 "][language]+rows.filter(x=>x.id<0).length+["명 · 계정 후보는 투력이 가까운 순입니다."," · Candidates ordered by power similarity.","人 · 按战力接近程度排列。"," คน · เรียงตามพลังที่ใกล้กัน"," · Xếp theo lực chiến gần nhất."," · Ordenado por semelhança de poder.","人 · 按戰力接近程度排列。"][language]
  $('csvApply').hidden=false
@@ -382,7 +421,8 @@ function render(){
 
 let total=a.filter(id=>id&&id!==94).length
 $('stats').innerHTML=(mapping?[[T(19),total],[T(18),data.filter(Boolean).length-total],[T(20),94-a.filter(Boolean).length]]:[[T(21),roster.filter(Boolean).length],...(past?past.stats:summary).map((v,i)=>[powerLabels[language][i],fmt(v)])]).map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
-let rows=(mapping?mapPeople:roster).map((m,j)=>({...m,id:j+1,place:ranks[j+1],p:a.indexOf(j+1)})).filter(m=>match(m)&&(mapping||!$('rank').value||$('rank').value==='R'+m.r))
+unitStats(roster)
+let rows=(mapping?mapPeople:roster).map((m,j)=>({...m,id:j+1,place:ranks[j+1],p:a.indexOf(j+1)})).filter(m=>match(m)&&(mapping||!unitFilter||(m.unit||"unknown")===unitFilter)&&(mapping||!$('rank').value||$('rank').value==='R'+m.r))
 $('count').textContent=mapping?($('query').value?T(24)+' '+rows.length:T(25)):T(26)+' '+rows.length
 const picker=$('updated')
 $('dateBox').hidden=mapping; $('dateTitle').textContent=["명부 기준일","Roster date","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language]
@@ -392,9 +432,9 @@ if(!mapping&&!loadingDay){
  picker.value=archive?.day||rosterDate
 }
 if(mapping){draw();return}
-$('head').innerHTML='<tr>'+Object.entries({place:T(27),n:T(28),r:T(29),h:T(30),t:T(31),...(!past&&mapAccess()?{p:T(32)}:{})}).map(([k,v])=>'<th><button style="padding:0;background:none;border:0" onclick="order(\''+k+'\')">'+v+(k===sort?(dir===1?' ↑':' ↓'):' ↕')+'</button></th>').join('')+(!past&&isAdmin()?'<th>'+L(14)+'</th>':'')+'</tr>'
-rows.sort((x,y)=>sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
-$('body').innerHTML=rows.map(m=>`<tr${m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${m.n}${m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">R${m.r}</i></td><td>${fmt(m.h)}</td><td>${fmt(m.t)}</td>${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
+$('head').innerHTML='<tr>'+Object.entries({place:T(27),n:T(28),r:T(29),h:T(30),t:T(31),unit:unitLabels[language][0],...(!past&&mapAccess()?{p:T(32)}:{})}).map(([k,v])=>'<th><button style="padding:0;background:none;border:0" onclick="order(\''+k+'\')">'+v+(k===sort?(dir===1?' ↑':' ↓'):' ↕')+'</button></th>').join('')+(!past&&isAdmin()?'<th>'+L(14)+'</th>':'')+'</tr>'
+rows.sort((x,y)=>sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='unit'?unitText(x.unit).localeCompare(unitText(y.unit),langs[language]):sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
+$('body').innerHTML=rows.map(m=>`<tr${m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${m.n}${m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">R${m.r}</i></td><td>${fmt(m.h)}</td><td>${fmt(m.t)}</td><td>${unitBadge(m.unit)}</td>${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
 }
 function order(k){dir=k===sort?-dir:k==='n'||k==='place'?1:-1;sort=k;render()}
 function go(i,id){if(!mapAccess())return;mapping=true;selected=i;switchTab(true);if(i>=0)focusSlot(i);else{$('query').value=data[id-1].n;render();$('hint').textContent=isAdmin()?T(34):T(18)}}
@@ -425,7 +465,7 @@ for(let k of ['chooser','clear','cancel'])$(k).hidden=selected<0||(!isAdmin()&&k
 $('chooser').innerHTML='<option value="">'+T(37)+'</option>'+mapPeople.map((m,i)=>[i+1,a.indexOf(i+1),m.n]).sort((x,y)=>x[1]-y[1]).map(([id,p,n])=>`<option value="${id}">${coord(p)} · ${n}</option>`).join('')
 $('board').innerHTML=bg+slots.map(({x,y,c},i)=>{
 let id=a[i],m=mapPeople[id-1],l=['13, 51','13, 26','41, 38','38, 13'].includes(coord(i))
-return `<button draggable="${isAdmin()}" data-i="${i}" ${id===selfId?'data-self="'+selfLabels[language][0]+'" aria-current="true"':''} class="seat zone${c} ${id===selfId?'mine':''} ${i<15?'team':''} ${l?'light':''} ${id?'':'blank'} ${selected===i?'picked':''} ${$('query').value&&m&&!match(m)?'dim':''}" style="${pos(x,y)}--c:${colors[c]}" title="${teamNames[language][c]+' · '+(m?m.n+(m.r?' · R'+m.r:'')+' · '+fmt(m.t):T(20))}"><span>${l?'♜ ':''}${id===94?'':id?'#'+positions[id]:''}</span><b>${m?.n||'＋ '+T(20)}</b><span>${m?.t?fmt(m.t):id===94?'—':''}</span><em>${coord(i)}</em></button>`
+return `<button draggable="${isAdmin()}" data-i="${i}" ${id===selfId?'data-self="'+selfLabels[language][0]+'" aria-current="true"':''} class="seat zone${c} ${id===selfId?'mine':''} ${i<15?'team':''} ${l?'light':''} ${id?'':'blank'} ${selected===i?'picked':''} ${$('query').value&&m&&!match(m)?'dim':''}" style="${pos(x,y)}--c:${colors[c]}" title="${teamNames[language][c]+' · '+(m?m.n+(m.unit?' · '+unitText(m.unit):'')+(m.r?' · R'+m.r:'')+' · '+fmt(m.t):T(20))}"><span>${unitIcon(m?.unit)} ${l?'♜ ':''}${id===94?'':id?'#'+positions[id]:''}</span><b>${m?.n||'＋ '+T(20)}</b><span>${m?.t?fmt(m.t):id===94?'—':''}</span><em>${coord(i)}</em></button>`
 }).join('')
 resize()
 fitNames()
@@ -470,7 +510,7 @@ function centerMine(i){
 }
 $('findMe').onclick=()=>{
  $('query').value=''
- if(!mapping)$('rank').value=''
+ if(!mapping){$('rank').value='';unitFilter=''}
  selected=-1
  render()
  const i=a.indexOf(selfId)
@@ -806,7 +846,7 @@ let dsPeople=[]
 const dsInitial=Array.from({length:2},()=>Array.from({length:13},()=>[]))
 let ds={apps:{},groups:dsInitial.map(g=>g.map((r,i)=>Array.from({length:i===12?10:3},(_,j)=>r[j]||0)))},dsFailed=false
 
-const who=id=>dsPeople[id-1]?.n||'—',appIds=t=>data.map((_,i)=>i+1).filter(id=>ds.apps[id]===t&&!barred(id))
+const who=id=>dsPeople[id-1]?(unitIcon(dsPeople[id-1].unit)+' '+dsPeople[id-1].n).trim():'—',appIds=t=>data.map((_,i)=>i+1).filter(id=>ds.apps[id]===t&&!barred(id))
 function position(id){
  for(let t=0;t<2;t++){let k=ds.groups[t].findIndex(r=>r.includes(id));if(k>=0)return D(15+t)+' · '+D(2+k)}
  return T(18)
@@ -981,7 +1021,7 @@ function weekList(){
  return '<h3 class="weekGroup '+(open?'open':'')+'">'+label+' · '+matches.length+'</h3>'+matches.map(key=>{
  const item=weeks[key],d=item.ds
  return '<button class="weekRow" onclick="selectWeek(\''+key+'\')"><strong>'+weekTitle(key)+'</strong>'+d.groups.map((g,t)=>{
- const names=data.map((m,i)=>d.apps[i+1]===t&&!barred(i+1,key)?'<span class="applicant '+(selfId===i+1?'myApp':'')+'">'+m.n+'</span>':'').filter(Boolean)
+ const names=data.map((m,i)=>d.apps[i+1]===t&&!barred(i+1,key)?'<span class="applicant '+(selfId===i+1?'myApp':'')+'">'+who(i+1)+'</span>':'').filter(Boolean)
  return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+matchSchedule(key,t)+'<small>'+(open?D(17)+' '+names.length:D(24)+' '+g.slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?'<span class="appNames">'+(names.join('')||D(28))+'</span>':'')+'</span>'
  }).join('')+'<b>'+W(open?5:4)+' →</b></button>'
  }).join('')

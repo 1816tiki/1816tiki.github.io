@@ -165,7 +165,7 @@ html[lang="en"] .dsControls button:has(.matchTimes){flex:1 1 260px}
 #mapSwitch:checked{background:#5d2de6}
 #mapSwitch:checked:before{transform:translateX(22px)}
 nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{column-gap:14px}html:not(:lang(ko)) .stats{flex-wrap:wrap} @media(max-width:700px){nav button{overflow-wrap:anywhere;font-size:13px}#lang{max-width:100%}.stats div{min-width:0}.stats span{height:auto!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}} #unitStats{padding:0 20px 16px;gap:9px}.unit{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:600;border-radius:9px;background:#f1eff8;color:#544d67;padding:5px 9px}.unit.Tank{background:#e1f5ef;color:#116046}.unit.Aircraft{background:#e7efff;color:#254caa}.unit.Missile{background:#ffedef;color:#a32949}button.unit{border:1px solid transparent;padding:8px 12px;font-size:13px}button.unit[aria-pressed=true]{outline:2px solid #622ee6}button.unit:hover{border-color:#9468eb}#list td,#list th{padding-inline:14px}@media(max-width:700px){#unitStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));padding-inline:10px}button.unit{white-space:normal;justify-content:center;font-size:12px;padding:8px 3px}}
-.unitIcon{width:21px;height:21px;display:inline-block;vertical-align:middle;flex:none;object-fit:contain}.unit .unitIcon{width:23px;height:23px}.seat .unitIcon{width:16px;height:16px;vertical-align:middle}.dsName .unitIcon,.applicant .unitIcon{width:18px;height:18px}#desertTab{max-width:225px;white-space:normal;line-height:1.28;text-wrap:balance}@media(max-width:700px){#desertTab{max-width:100%;height:auto;min-height:48px;padding-block:6px}} </style>
+.unitIcon{width:21px;height:21px;display:inline-block;vertical-align:middle;flex:none;object-fit:contain}.unit .unitIcon{width:23px;height:23px}.seat .unitIcon{width:16px;height:16px;vertical-align:middle}.dsName .unitIcon,.applicant .unitIcon{width:18px;height:18px}#desertTab{max-width:225px;white-space:normal;line-height:1.28;text-wrap:balance}@media(max-width:700px){#desertTab{max-width:100%;height:auto;min-height:48px;padding-block:6px}} .signupStats{display:block;margin:10px 0 14px;padding:10px;border-radius:10px;background:#f6f4fc;color:#52496c;font-size:13px;font-weight:500}.signupAvg,.signupType{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.signupAvg em{font-style:normal;font-size:16px;color:#5424ce;font-weight:700}.signupBar{height:6px;display:flex;overflow:hidden;border-radius:5px;background:#e7e3f1;margin:9px 0}.signupType{margin-top:5px;font-variant-numeric:tabular-nums}.signupType>span{display:flex;align-items:center;gap:5px}.signupType .unitIcon{width:18px;height:18px}.signupType>span:first-child{border-left:3px solid var(--shade);padding-left:5px}.signupType>span:last-child{white-space:nowrap;margin-left:auto;font-weight:600}.signupType em{font-style:normal;color:#6e6486;min-width:48px;text-align:right}@media(max-width:630px){.weekRow:has(.signupStats){grid-template-columns:1fr}}</style>
 <body><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
 <label><span id="newCaption"></span><input id="newPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
@@ -1011,6 +1011,20 @@ function addWeek(event){
  weeks[key]={rivals:['dsA','dsB'].map(id=>escapeTeam($(id).value.trim())),ds:emptyBattle()}
  saveWeeks();selectWeek(key)
 }
+function signupStats(ids){
+ const members=ids.map(id=>data[id-1]).filter(Boolean)
+ const powers=members.map(m=>m.t).filter(t=>Number.isFinite(t)&&t>0)
+ const avg=powers.length?fmt(powers.reduce((sum,t)=>sum+t,0)/powers.length):'—'
+ const groups=[...unitKeys,'unknown'].map((k,i)=>{
+  const count=members.filter(m=>(m.unit||'unknown')===k).length
+  const ratio=members.length?count/members.length:0
+  const pct=members.length?ratio.toLocaleString(langs[language],{style:'percent',maximumFractionDigits:1}):'—'
+  return {k,count,pct,ratio,color:['#279678','#4e7ce3','#ef6479','#9e95ad'][i]}
+ }).filter(g=>g.count||g.k!=='unknown')
+ const bar=groups.map(g=>'<span style="width:'+g.ratio*100+'%;background:'+g.color+'"></span>').join('')
+ const lines=groups.map(g=>'<span class="signupType" style="--shade:'+g.color+'"><span>'+unitName(g.k)+'</span><span>'+g.count+' <em>'+g.pct+'</em></span></span>').join('')
+ return '<span class="signupStats"><span class="signupAvg">'+powerLabels[language][2]+'<em>'+avg+'</em></span><span class="signupBar" aria-hidden="true">'+bar+'</span>'+lines+'</span>'
+}
 function weekList(){
  const keys=Object.keys(weeks).sort().reverse()
  $('stats').innerHTML=''
@@ -1022,8 +1036,9 @@ function weekList(){
  return '<h3 class="weekGroup '+(open?'open':'')+'">'+label+' · '+matches.length+'</h3>'+matches.map(key=>{
  const item=weeks[key],d=item.ds
  return '<button class="weekRow" onclick="selectWeek(\''+key+'\')"><strong>'+weekTitle(key)+'</strong>'+d.groups.map((g,t)=>{
- const names=data.map((m,i)=>d.apps[i+1]===t&&!barred(i+1,key)?'<span class="applicant '+(selfId===i+1?'myApp':'')+'">'+who(i+1)+'</span>':'').filter(Boolean)
- return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+matchSchedule(key,t)+'<small>'+(open?D(17)+' '+names.length:D(24)+' '+g.slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?'<span class="appNames">'+(names.join('')||D(28))+'</span>':'')+'</span>'
+ const ids=data.map((m,i)=>i+1).filter(id=>d.apps[id]===t&&!barred(id,key))
+ const names=ids.map(id=>'<span class="applicant '+(selfId===id?'myApp':'')+'">'+who(id)+'</span>')
+ return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+matchSchedule(key,t)+'<small>'+(open?D(17)+' '+names.length:D(24)+' '+g.slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?signupStats(ids)+'<span class="appNames">'+(names.join('')||D(28))+'</span>':'')+'</span>'
  }).join('')+'<b>'+W(open?5:4)+' →</b></button>'
  }).join('')
  }).join('')+'<p class="dsNote">'+(dsFailed?D(37):W(10))+'</p>'
@@ -1064,11 +1079,11 @@ function dsRender(){
  if(dsFailed)out+='<p class="penalty">'+D(37)+'</p>'
  if(ds.phase===0)out+='<p class="dsNote">'+P(9)+'</p>'
  if(desert===3){
- $('desert').innerHTML=out+'<div class="dsGrid">'+rivals.map((r,t)=>'<article class="dsCard"><h2>'+D(15+t)+' · vs. '+r+'</h2>'+matchSchedule(week,t)+'<p>'+D(17)+' '+count(t)+' · '+D(24)+' '+ds.groups[t].slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+ds.groups[t][12].filter(Boolean).length+'</p></article>').join('')+'</div><ol class="guide"><li>'+W(8)+'</li><li>'+(ds.phase===0?P(9):W(9))+'</li></ol><p>'+D(27)+'</p>';return
+ $('desert').innerHTML=out+'<div class="dsGrid">'+rivals.map((r,t)=>'<article class="dsCard"><h2>'+D(15+t)+' · vs. '+r+'</h2>'+matchSchedule(week,t)+'<p>'+D(17)+' '+count(t)+' · '+D(24)+' '+ds.groups[t].slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+ds.groups[t][12].filter(Boolean).length+'</p>'+signupStats(appIds(t))+'</article>').join('')+'</div><ol class="guide"><li>'+W(8)+'</li><li>'+(ds.phase===0?P(9):W(9))+'</li></ol><p>'+D(27)+'</p>';return
  }
  out+='<div class="row dsTop"><h2>'+D(desert-1)+'</h2></div>'
  if(desert===1){
- out+='<div class="dsGrid">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div>${matchSchedule(week,t)}${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}<h3>${D(17)} · ${count(t)}</h3>${appIds(t).map(id=>'<div class="dsName '+(id===selfId?'own':'')+'">'+who(id)+'<small>R'+data[id-1].r+' · '+fmt(data[id-1].t)+'</small>'+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
+ out+='<div class="dsGrid">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div>${matchSchedule(week,t)}${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}<h3>${D(17)} · ${count(t)}</h3>${signupStats(appIds(t))}${appIds(t).map(id=>'<div class="dsName '+(id===selfId?'own':'')+'">'+who(id)+'<small>R'+data[id-1].r+' · '+fmt(data[id-1].t)+'</small>'+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
  }else{
  out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}${matchSchedule(week,t)}</button>`).join('')+ (!isAdmin()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+A(3)+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':'<button class="end" onclick="if(isAdmin()){editing=!editing;dsRender()}">'+D(editing?26:25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'
  const waiting=appIds(team).filter(id=>!ds.groups.flat(2).includes(id))

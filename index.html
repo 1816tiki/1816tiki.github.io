@@ -181,13 +181,13 @@ html[lang="en"] .dsControls button:has(.matchTimes){flex:1 1 260px}
 <section hidden id="settingsPanel"><div><h2 id="mapOption"></h2><p id="mapHelp"></p></div><label><span id="mapState"></span><input type="checkbox" role="switch" id="mapSwitch" aria-labelledby="mapOption"></label>
 <div style="width:100%;min-width:0;border-top:1px solid #e5e1f1;padding-top:16px">
 <h2 id="csvTitle"></h2><p id="csvHelp"></p>
-<input style="max-width:100%;margin:14px 0" type="file" id="csvFile" accept=".csv,.txt,.tsv">
+<label style="margin-top:12px"><span id="dayLabel"></span><input type="date" id="csvDay" required></label><input style="max-width:100%;margin:14px 0" type="file" id="csvFile" accept=".csv,.txt,.tsv">
 <textarea id="csvText" style="width:100%;border:1px solid #dad5e9;border-radius:8px;padding:12px" rows="4" placeholder="Name,Rank,T1 power,Total Hero Power"></textarea>
 <div class="row"><label><input type="checkbox" id="useHero"><span id="csvHero"></span></label><button class="end" id="csvCheck"></button><button hidden class="primary" id="csvApply"></button></div>
 <p role="status" id="csvMsg"></p><div id="csvRows" style="overflow:auto;max-height:50vh"></div></div></section><section hidden id="noticePanel"><div class="row"><h2 id="noticeCount"></h2><button class="primary end" id="newPost"></button></div>
 <small id="noticeStorage"></small>
 <form hidden id="postForm"><input id="postTitle" maxlength="140" required><textarea id="postBody" rows="7" maxlength="12000" required></textarea><div class="row"><span id="postError" role="alert"></span><button type="button" id="cancelPost" class="end"></button><button id="savePost" class="primary"></button></div></form><div id="posts"></div></section>
-<section id="desert" hidden></section><section id="regular"><div class="row tools"><div><h2 id="count"></h2><small id="updated"></small></div><button id="findMe" hidden></button><input id="query" class="end" type="search" placeholder="닉네임 검색" aria-label="닉네임 검색"><div class="row" id="filters"><select id="rank"><option value="">전체 등급</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select></div>
+<section id="desert" hidden></section><section id="regular"><div class="row tools"><h2 id="count"></h2><label id="dateBox" class="row"><b id="dateTitle"></b><select id="updated" style="color:#5223bf;font-weight:600;background-color:#f7f5ff"></select></label><button id="findMe" hidden></button><input id="query" class="end" type="search" placeholder="닉네임 검색" aria-label="닉네임 검색"><div class="row" id="filters"><select id="rank"><option value="">전체 등급</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select></div>
 <div class="row" id="maptools" hidden><button id="minus">−</button><button id="zoom"></button><button id="plus">＋</button><button id="undo">실행 취소</button><button id="reset">초기화</button></div></div>
 <div class="scroll" id="list"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <div id="map" hidden><div id="status"><div class="row"><b id="hint"></b><select id="chooser"></select><button id="clear">배치 해제</button><button id="cancel">선택 취소</button></div><small id="legend">두 자리를 차례로 누르거나 드래그하면 서로 바뀝니다.　🔴 방어·점령팀　🟨 귀등탑　🟪 연맹센터　🟩 TIKL 부캐　·　조명 25 × 25</small><div id="teams"></div></div><div id="viewport"><div id="wrap"><div id="board"></div></div></div></div></section></main></div>
@@ -233,6 +233,12 @@ function leaveSettings(){
 let rosterDate='',positions=[],reviewVersion,reviewRows=[]
 const trCSV=(ko,en)=>language?en:ko
 function csvLabels(){
+ $('dayLabel').textContent=trCSV('명부 기준일','Roster date')
+ const field=$('csvDay')
+ if(!field.value||field.min!==rosterDate){
+  field.min=rosterDate
+  field.value=rosterDate?new Date(Date.parse(rosterDate)+7*86400000).toISOString().slice(0,10):new Date(Date.now()+32400000).toISOString().slice(0,10)
+ }
  $('csvTitle').textContent=trCSV('연맹원 CSV 일괄 업데이트','Update roster from CSV')
  $('csvHelp').textContent=trCSV('UTF-8 CSV 또는 표를 붙여넣으세요. 빈 값과 누락된 계정은 유지합니다. 닉네임 변경 시 로그인 ID도 변경됩니다. 신규 계정은 등급과 1군 투력이 필요합니다.','Upload UTF-8 CSV or paste a table. Blank values and missing accounts are retained. Renaming changes the login ID. New accounts require rank and T1 power.')
  $('csvCheck').textContent=trCSV('변경 내역 확인','Preview')
@@ -312,10 +318,12 @@ $('csvApply').onclick=async()=>{
  if(version!==reviewVersion)return msg(trCSV('변경 내역을 다시 확인하세요.','Refresh preview.'))
  if(!rows.length||ids.length!==new Set(ids).size||rows.some(x=>!x.id&&(!x.r||!x.t)||x.r&&(x.r===5)!==(data[x.id-1]?.r===5)))return msg(trCSV('중복 계정, 신규 등급·투력, R5 변경 여부를 확인하세요.','Check duplicate accounts, required values and R5 changes.'))
  const changes=rows.filter(x=>data[x.id-1]?.n!==x.n).map(x=>(data[x.id-1]?.n||'NEW')+' → '+x.n)
- if(!confirm(rows.length+trCSV('명 반영 · 로그인 변경 및 신규 계정 ',' rows · login changes and new accounts ')+changes.length+'\n'+changes.join('\n')))return
+ const day=$('csvDay').value
+ if(!$('csvDay').reportValidity())return
+ if(!confirm(day+(day===rosterDate?trCSV(' · 같은 날짜의 명부 갱신',' · Replace this date'):'')+'\n'+rows.length+trCSV('명 반영 · 로그인 변경 및 신규 계정 ',' rows · login changes and new accounts ')+changes.length+'\n'+changes.join('\n')))return
  pending=true;$('app').inert=true
  try{
-  await api('/import',{version,rows})
+  await api('/import',{version,rows,day});archive=null
   clearReview();$('csvText').value=''
   hydrate(await api('/state?init=1'));refreshScreen()
   msg(trCSV('반영 완료 · ','Updated · ')+rosterDate)
@@ -348,21 +356,45 @@ $('mapSwitch').onchange=async()=>{
  if(settingsOpen)renderSettings()
 }
 
+let dates=[],archive=null,loadingDay=''
+$('updated').onchange=async()=>{
+ const day=$('updated').value
+ archive=null
+ if(sort==='p'){sort='t';dir=-1}
+ if(day===rosterDate){loadingDay='';render();return}
+ loadingDay=day
+ $('updated').disabled=true
+ try{
+  const rows=await api('/roster?day='+encodeURIComponent(day))
+  const list=[],ranks=[]
+  rows.sort((a,b)=>b.t-a.t||a.id-b.id).forEach((m,i)=>{list[m.id-1]=m;ranks[m.id]=i+1})
+  const values=rows.map(m=>m.t)
+  archive={day,list,ranks,stats:[Math.max(...values),Math.min(...values),Math.round(values.reduce((s,v)=>s+v,0)/values.length)]}
+ }catch(e){if(e===401)endSession();else alert(language?'Unable to load roster.':'명부를 불러오지 못했습니다.')}
+ finally{loadingDay='';$('updated').disabled=false;if(!$('regular').hidden)render()}
+}
 function render(){
+ const past=!mapping&&archive, roster=past?past.list:data,ranks=past?past.ranks:positions
  const mine=$('findMe'),place=a.indexOf(selfId),labels=selfLabels[language]
- mine.hidden=!selfId
+ mine.hidden=!selfId||!roster[selfId-1]
  mine.disabled=mapping&&place<0
- mine.textContent=!selfId?'':mapping?labels[2]+' · '+coord(place):labels[1]+' #'+positions[selfId]
+ mine.textContent=!selfId?'':mapping?labels[2]+' · '+coord(place):labels[1]+' #'+ranks[selfId]
 
 let total=a.filter(id=>id&&id!==94).length
-$('stats').innerHTML=(mapping?[[T(19),total],[T(18),data.filter(Boolean).length-total],[T(20),94-a.filter(Boolean).length]]:[[T(21),data.filter(Boolean).length],...summary.map((v,i)=>[powerLabels[language][i],fmt(v)])]).map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
-let rows=(mapping?mapPeople:data).map((m,j)=>({...m,id:j+1,place:positions[j+1],p:a.indexOf(j+1)})).filter(m=>match(m)&&(mapping||!$('rank').value||$('rank').value==='R'+m.r))
+$('stats').innerHTML=(mapping?[[T(19),total],[T(18),data.filter(Boolean).length-total],[T(20),94-a.filter(Boolean).length]]:[[T(21),roster.filter(Boolean).length],...(past?past.stats:summary).map((v,i)=>[powerLabels[language][i],fmt(v)])]).map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
+let rows=(mapping?mapPeople:roster).map((m,j)=>({...m,id:j+1,place:ranks[j+1],p:a.indexOf(j+1)})).filter(m=>match(m)&&(mapping||!$('rank').value||$('rank').value==='R'+m.r))
 $('count').textContent=mapping?($('query').value?T(24)+' '+rows.length:T(25)):T(26)+' '+rows.length
-$('updated').hidden=mapping||!rosterDate;$('updated').textContent=(language?'Last updated · ':'마지막 업데이트 · ')+rosterDate
+const picker=$('updated')
+$('dateBox').hidden=mapping; $('dateTitle').textContent=language?'Roster date':'명부 기준일'
+picker.setAttribute('aria-label',language?'Roster date':'명부 기준일')
+if(!mapping&&!loadingDay){
+ picker.replaceChildren(...dates.map(day=>new Option(day+(day===rosterDate?(language?' · Latest':' · 최신'):''),day)))
+ picker.value=archive?.day||rosterDate
+}
 if(mapping){draw();return}
-$('head').innerHTML='<tr>'+Object.entries({place:T(27),n:T(28),r:T(29),h:T(30),t:T(31),...(mapAccess()?{p:T(32)}:{})}).map(([k,v])=>'<th><button style="padding:0;background:none;border:0" onclick="order(\''+k+'\')">'+v+(k===sort?(dir===1?' ↑':' ↓'):' ↕')+'</button></th>').join('')+(isAdmin()?'<th>'+L(14)+'</th>':'')+'</tr>'
+$('head').innerHTML='<tr>'+Object.entries({place:T(27),n:T(28),r:T(29),h:T(30),t:T(31),...(!past&&mapAccess()?{p:T(32)}:{})}).map(([k,v])=>'<th><button style="padding:0;background:none;border:0" onclick="order(\''+k+'\')">'+v+(k===sort?(dir===1?' ↑':' ↓'):' ↕')+'</button></th>').join('')+(!past&&isAdmin()?'<th>'+L(14)+'</th>':'')+'</tr>'
 rows.sort((x,y)=>sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
-$('body').innerHTML=rows.map(m=>`<tr${m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${m.n}${m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">R${m.r}</i></td><td>${fmt(m.h)}</td><td>${fmt(m.t)}</td>${mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${isAdmin()?'<td>'+(m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
+$('body').innerHTML=rows.map(m=>`<tr${m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${m.n}${m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">R${m.r}</i></td><td>${fmt(m.h)}</td><td>${fmt(m.t)}</td>${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
 }
 function order(k){dir=k===sort?-dir:k==='n'||k==='place'?1:-1;sort=k;render()}
 function go(i,id){if(!mapAccess())return;mapping=true;selected=i;switchTab(true);if(i>=0)focusSlot(i);else{$('query').value=data[id-1].n;render();$('hint').textContent=isAdmin()?T(34):T(18)}}
@@ -572,7 +604,7 @@ function hydrate(packet){
  version=packet.version
  const state=packet.state
  selfId=packet.memberId;publicMap=state.publicMap===true;mapPeople=data.slice();packet.mapExtra.forEach((m,i)=>mapPeople[93+i]=m)
- rosterDate=packet.rosterDate||'';$('currentName').textContent=data[selfId-1].n;syncAccess()
+ rosterDate=packet.rosterDate||'';dates=packet.dates||[rosterDate];$('currentName').textContent=data[selfId-1].n;syncAccess()
  a=state.a;posts=state.posts;weeks=state.weeks
  if(week&&weeks[week]){ds=weeks[week].ds;rivals=weeks[week].rivals}
  else{week=null;ds=weeks[firstWeek].ds}

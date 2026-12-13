@@ -917,9 +917,18 @@ function matchSchedule(key,t){
  const start=matchTimes[key]?.[t]
  if(!start)return ''
  const instant=new Date(start)
- if(language>1){
-  const labels=[,,['服务器时间','韩国时间'],['เวลาเซิร์ฟเวอร์','เวลาเกาหลี'],['Giờ máy chủ','Giờ Hàn Quốc'],['Servidor','Coreia'],['伺服器時間','韓國時間']][language]
-  return '<span class="matchTimes">'+['Etc/GMT+2','Asia/Seoul'].map((timeZone,i)=>'<span>'+labels[i]+' · '+new Intl.DateTimeFormat(langs[language],{timeZone,weekday:'short',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(instant)+'</span>').join('')+'</span>'
+ const region={
+  'zh-CN':['服务器时间','韩国时间','北京时间','Asia/Shanghai'],
+  'th':['เวลาเซิร์ฟเวอร์','เวลาเกาหลี','เวลาไทย','Asia/Bangkok'],
+  'vi':['Giờ máy chủ','Giờ Hàn Quốc','Giờ Việt Nam','Asia/Ho_Chi_Minh'],
+  'pt-BR':['Servidor','Coreia','Brasília','America/Sao_Paulo'],
+  'zh-HK':['伺服器時間','韓國時間','香港時間','Asia/Hong_Kong']
+ }[langs[language]]
+ if(region){
+  return '<span class="matchTimes">'+['Etc/GMT+2','Asia/Seoul',region[3]].map((timeZone,i)=>{
+   const local=new Intl.DateTimeFormat(langs[language],{timeZone,weekday:'short',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(instant)
+   return '<span><b>'+region[i]+'</b> '+local+'</span>'
+  }).join('')+'</span>'
  }
  const zones=language===0?[['서버 시간','Etc/GMT+2'],['한국 시간','Asia/Seoul']]:
  [['Server time','Etc/GMT+2'],['Korea (KST)','Asia/Seoul'],['Pacific','America/Los_Angeles'],['Eastern','America/New_York']]

@@ -141,6 +141,13 @@ nav{gap:14px}nav button{font-size:14px}nav strong{margin-right:4px}#save{display
 .dsCard .dsName{flex-wrap:wrap}.appEdits{gap:6px;margin-left:auto}
 #account{flex-wrap:wrap}
 @media(max-width:1300px){nav{gap:10px}nav #account{order:5;flex:1 0 100%;justify-content:flex-end;margin:0 0 8px}}
+
+.matchTimes{display:grid;gap:4px;margin:10px 0 4px;color:#33275e;font-size:13px;font-weight:500;line-height:1.5;text-align:left}
+.matchTimes b{color:#602bd4;margin-right:5px;font-weight:600}
+.matchTimes>span:nth-child(2) b{color:#645980}
+.dsCard .matchTimes{background:#f6f3ff;border-radius:8px;padding:10px}
+.dsControls .primary .matchTimes,.dsControls .primary .matchTimes b{color:white}
+@media(max-width:700px){.matchTimes{font-size:12px}.matchTimes b{display:block}.dsControls .matchTimes b{display:inline}}
 </style>
 <body><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -617,6 +624,19 @@ function changePhase(next){
  if(next===2&&(!ds.groups.flat(2).some(Boolean)||!confirm(P(6)+'?')))return
  ds.phase=next;saveWeeks();openDesert(next===0?1:2);editing=next===1;dsRender()
 }
+const matchTimes={'2026-12-3':['2026-12-18T20:00:00+09:00','2026-12-19T10:00:00+09:00']}
+function matchSchedule(key,t){
+ const start=matchTimes[key]?.[t]
+ if(!start)return ''
+ const labels=[['한국 시간','서버 시간'],['Korea (KST)','Server time'],['韩国时间','服务器时间'],['เวลาเกาหลี','เวลาเซิร์ฟเวอร์'],['Giờ Hàn Quốc','Giờ máy chủ']][language]
+ return '<span class="matchTimes">'+[9,-2].map((offset,i)=>{
+ const date=new Date(Date.parse(start)+offset*3600000)
+ const day=new Intl.DateTimeFormat(langs[language],{weekday:'short',timeZone:'UTC'}).format(date)
+ const hour=date.getUTCHours(),min=String(date.getUTCMinutes()).padStart(2,'0')
+ const clock=language===0?(hour<12?'오전 ':'오후 ')+(hour%12||12)+'시'+(min==='00'?'':' '+min+'분'):String(hour).padStart(2,'0')+':'+min
+ return '<span><b>'+labels[i]+'</b> '+(date.getUTCMonth()+1)+'/'+date.getUTCDate()+' ('+day+') '+clock+'</span>'
+ }).join('')+'</span>'
+}
 function weekTitle(key){
  const [y,m,w]=key.split('-').map(Number)
  return [y+'년 '+m+'월 '+w+'주차',m+'/'+y+' · Week '+w,y+'年'+m+'月第'+w+'周',m+'/'+y+' · สัปดาห์ '+w,'Tháng '+m+'/'+y+' · Tuần '+w][language]
@@ -657,7 +677,7 @@ function weekList(){
  const item=weeks[key],d=item.ds
  return '<button class="weekRow" onclick="selectWeek(\''+key+'\')"><strong>'+weekTitle(key)+'</strong>'+d.groups.map((g,t)=>{
  const names=data.map((m,i)=>d.apps[i+1]===t&&!barred(i+1,key)?'<span class="applicant '+(selfId===i+1?'myApp':'')+'">'+m.n+'</span>':'').filter(Boolean)
- return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+'<small>'+(open?D(17)+' '+names.length:D(24)+' '+g.slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?'<span class="appNames">'+(names.join('')||D(28))+'</span>':'')+'</span>'
+ return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+matchSchedule(key,t)+'<small>'+(open?D(17)+' '+names.length:D(24)+' '+g.slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?'<span class="appNames">'+(names.join('')||D(28))+'</span>':'')+'</span>'
  }).join('')+'<b>'+W(open?5:4)+' →</b></button>'
  }).join('')
  }).join('')+'<p class="dsNote">'+(dsFailed?D(37):W(10))+'</p>'
@@ -697,13 +717,13 @@ function dsRender(){
  if(dsFailed)out+='<p class="penalty">'+D(37)+'</p>'
  if(ds.phase===0)out+='<p class="dsNote">'+P(9)+'</p>'
  if(desert===3){
- $('desert').innerHTML=out+'<div class="dsGrid">'+rivals.map((r,t)=>'<article class="dsCard"><h2>'+D(15+t)+' · vs. '+r+'</h2><p>'+D(17)+' '+count(t)+' · '+D(24)+' '+ds.groups[t].slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+ds.groups[t][12].filter(Boolean).length+'</p></article>').join('')+'</div><ol class="guide"><li>'+W(8)+'</li><li>'+(ds.phase===0?P(9):W(9))+'</li></ol><p>'+D(27)+'</p>';return
+ $('desert').innerHTML=out+'<div class="dsGrid">'+rivals.map((r,t)=>'<article class="dsCard"><h2>'+D(15+t)+' · vs. '+r+'</h2>'+matchSchedule(week,t)+'<p>'+D(17)+' '+count(t)+' · '+D(24)+' '+ds.groups[t].slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+ds.groups[t][12].filter(Boolean).length+'</p></article>').join('')+'</div><ol class="guide"><li>'+W(8)+'</li><li>'+(ds.phase===0?P(9):W(9))+'</li></ol><p>'+D(27)+'</p>';return
  }
  out+='<div class="row dsTop"><h2>'+D(desert-1)+'</h2></div>'
  if(desert===1){
- out+='<div class="dsGrid">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div>${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}<h3>${D(17)} · ${count(t)}</h3>${appIds(t).map(id=>'<div class="dsName '+(id===selfId?'own':'')+'">'+who(id)+'<small>R'+data[id-1].r+' · '+fmt(data[id-1].t)+'</small>'+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
+ out+='<div class="dsGrid">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div>${matchSchedule(week,t)}${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}<h3>${D(17)} · ${count(t)}</h3>${appIds(t).map(id=>'<div class="dsName '+(id===selfId?'own':'')+'">'+who(id)+'<small>R'+data[id-1].r+' · '+fmt(data[id-1].t)+'</small>'+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
  }else{
- out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}</button>`).join('')+ (!isAdmin()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+A(3)+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':'<button class="end" onclick="if(isAdmin()){editing=!editing;dsRender()}">'+D(editing?26:25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'
+ out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}${matchSchedule(week,t)}</button>`).join('')+ (!isAdmin()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+A(3)+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':'<button class="end" onclick="if(isAdmin()){editing=!editing;dsRender()}">'+D(editing?26:25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'
  const waiting=appIds(team).filter(id=>!ds.groups.flat(2).includes(id))
  if(waiting.length)out+='<p>'+P(8)+' ('+waiting.length+') · '+waiting.map(who).join(', ')+'</p>'
  if(editing)out+='<p>'+D(38)+'</p>'

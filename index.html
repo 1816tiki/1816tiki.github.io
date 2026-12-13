@@ -164,18 +164,18 @@ html[lang="en"] .dsControls button:has(.matchTimes){flex:1 1 260px}
 #mapSwitch:before{content:"";display:block;background:white;border-radius:50%;width:20px;height:20px;transition:transform .2s}
 #mapSwitch:checked{background:#5d2de6}
 #mapSwitch:checked:before{transform:translateX(22px)}
-</style>
+nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{column-gap:14px}html:not(:lang(ko)) .stats{flex-wrap:wrap} @media(max-width:700px){nav button{overflow-wrap:anywhere;font-size:13px}#lang{max-width:100%}.stats div{min-width:0}.stats span{height:auto!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}} </style>
 <body><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
 <label><span id="newCaption"></span><input id="newPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
 <label><span id="repeatCaption"></span><input id="repeatPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
-<p id="pwError" role="alert"></p><div class="row"><button type="button" id="pwCancel"></button><button id="pwSave" class="primary"></button></div></form></dialog><div id="sync" role="status" style="position:fixed;top:8px;right:10px;z-index:99;background:white;color:#5524cb"></div><div id="login"><select id="loginLang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option></select><form id="loginForm" autocomplete="off">
+<p id="pwError" role="alert"></p><div class="row"><button type="button" id="pwCancel"></button><button id="pwSave" class="primary"></button></div></form></dialog><div id="sync" role="status" style="position:fixed;top:8px;right:10px;z-index:99;background:white;color:#5524cb"></div><div id="login"><select id="loginLang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="pt-BR">Português (Brasil)</option><option value="zh-HK">繁體中文（香港）</option></select><form id="loginForm" autocomplete="off">
 <div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path  d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg><div><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><h1 id="loginTitle">연맹원 로그인</h1></div></div>
 <div class="fields"><label for="userId" id="idLabel">아이디 · 닉네임</label><input id="userId" required autocomplete="off" autocapitalize="none" spellcheck="false">
 <label for="passwd" id="passLabel">비밀번호</label><input id="passwd" type="password" required autocomplete="off">
 <div class="loginOptions"><label><input type="checkbox" id="rememberName"><span id="rememberNameLabel"></span></label><label><input type="checkbox" id="rememberSession"><span id="rememberSessionLabel"></span></label></div><small id="deviceHint"></small>
 <div id="loginError" role="alert"></div><button class="primary" id="submitLogin" type="submit">로그인</button></div></form></div>
-<div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="mapTab">시즌4 방어 배치</button><button id="desertTab">사막전</button><button id="settingsTab" hidden>R5 설정</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option></select></nav></header>
+<div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="mapTab">시즌4 방어 배치</button><button id="desertTab">사막전</button><button id="settingsTab" hidden>R5 설정</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="pt-BR">Português (Brasil)</option><option value="zh-HK">繁體中文（香港）</option></select></nav></header>
 <main><div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path id="roof" d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg>
 <div><div class="tag">TIKI　/　SEASON 04</div><h1 id="title">연맹원 명단</h1><div class="stats" id="stats"></div></div></div>
 <section hidden id="settingsPanel"><div><h2 id="mapOption"></h2><p id="mapHelp"></p></div><label><span id="mapState"></span><input type="checkbox" role="switch" id="mapSwitch" aria-labelledby="mapOption"></label>
@@ -193,7 +193,7 @@ html[lang="en"] .dsControls button:has(.matchTimes){flex:1 1 260px}
 <div id="map" hidden><div id="status"><div class="row"><b id="hint"></b><select id="chooser"></select><button id="clear">배치 해제</button><button id="cancel">선택 취소</button></div><small id="legend">두 자리를 차례로 누르거나 드래그하면 서로 바뀝니다.　🔴 방어·점령팀　🟨 귀등탑　🟪 연맹센터　🟩 TIKL 부캐　·　조명 25 × 25</small><div id="teams"></div></div><div id="viewport"><div id="wrap"><div id="board"></div></div></div></div></section></main></div>
 <script src="./config.js"></script><script>
 let data=[]
-const words=[["연맹원 명단","Members","联盟成员","สมาชิกพันธมิตร","Thành viên"],["시즌4 방어 배치","Season 4 Defense","第4赛季防守布阵","แผนป้องกันซีซัน 4","Phòng thủ mùa 4"],["공용 데이터","Shared data","共享数据","ข้อมูลร่วม","Dữ liệu chung"],["닉네임 검색","Search by name","搜索昵称","ค้นหาชื่อ","Tìm theo tên"],["전체 등급","All ranks","全部等级","ทุกระดับ","Tất cả cấp bậc"],[],["실행 취소","Undo","撤销","เลิกทำ","Hoàn tác"],["초기화","Reset","重置","รีเซ็ต","Đặt lại"],[],["배치 해제","Unassign","移出阵位","นำออก","Gỡ vị trí"],["선택 취소","Cancel","取消","ยกเลิก","Hủy"],["두 자리를 차례로 누르거나 드래그하면 서로 바뀝니다.","Tap two positions or drag to swap.","依次点击两个位置或拖动即可交换。","แตะสองตำแหน่งหรือลากเพื่อสลับที่","Chạm hai vị trí hoặc kéo để hoán đổi."],["방어·점령팀","Defense & capture","防守与占领队","ทีมป้องกันและยึดพื้นที่","Đội phòng thủ và chiếm đóng"],["귀등탑","Lighthouse","灯塔","ประภาคาร","Hải đăng"],["연맹센터","Alliance Center","联盟中心","ศูนย์พันธมิตร","Trung tâm liên minh"],["부캐","Alt","小号","ตัวรอง","Acc phụ"],["조명","Light","照明","แสงสว่าง","Chiếu sáng"],["미입력","No data","未填写","ไม่มีข้อมูล","Chưa nhập"],["미배치","Unassigned","未布阵","ยังไม่จัด","Chưa xếp"],["배치 완료","Assigned","已布阵","จัดแล้ว","Đã xếp"],["빈자리","Vacant","空位","ที่ว่าง","Chỗ trống"],["전체 연맹원","Members","成员总数","สมาชิกทั้งหมด","Tổng thành viên"],["1군 투력 합계","Total T1 power","一队总战力","พลังรวมทีม 1","Tổng lực chiến đội 1"],["총 영웅 투력 입력","Hero power recorded","已录入英雄战力","บันทึกพลังฮีโร่แล้ว","Đã nhập lực chiến tướng"],["검색","Results","搜索结果","ผลการค้นหา","Kết quả"],["방어 배치도","Defense map","防守布阵图","แผนที่ป้องกัน","Sơ đồ phòng thủ"],["연맹원","Members","成员","สมาชิก","Thành viên"],["1군 순위","T1 rank","一队排名","อันดับทีม 1","Hạng đội 1"],["닉네임","Name","昵称","ชื่อ","Tên"],["등급","Rank","等级","ระดับ","Cấp bậc"],["총 영웅 투력","Total hero power","英雄总战力","พลังฮีโร่ทั้งหมด","Tổng lực chiến tướng"],["1군 투력","T1 power","一队战力","พลังทีม 1","Lực chiến đội 1"],["배치 좌표","Position","坐标","พิกัด","Tọa độ"],["검색 결과가 없습니다.","No results found.","没有找到结果。","ไม่พบผลลัพธ์","Không có kết quả."],["미배치 · 원하는 자리를 선택한 뒤 목록에서 이름을 지정하세요.","Select a position, then choose the name from the list.","请选择位置，然后从列表中选择成员。","เลือกตำแหน่งแล้วเลือกชื่อจากรายการ","Chọn vị trí rồi chọn tên trong danh sách."],["1레벨 자원 요새","Lv. 1 Resource Stronghold","1级资源要塞","ป้อมทรัพยากรระดับ 1","Pháo đài tài nguyên cấp 1"],["기지를 선택하세요","Select a base","请选择基地","เลือกฐาน","Chọn căn cứ"],["연맹원 지정 / 교환","Assign or swap a member","分配或交换成员","เลือกหรือสลับสมาชิก","Xếp hoặc đổi thành viên"],["자동 저장 실패","Autosave failed","自动保存失败","บันทึกอัตโนมัติไม่สำเร็จ","Lỗi tự lưu"],["이 파일의 처음 배치로 돌아갈까요?","Restore the original layout of this file?","恢复此文件的初始布局？","คืนค่าแผนผังเดิมของไฟล์นี้หรือไม่","Khôi phục sơ đồ ban đầu của tệp này?"],["화면 너비에 맞추기","Fit to width","适应宽度","พอดีความกว้าง","Vừa chiều rộng"]],langs=['ko','en']
+const words=[["연맹원 명단","Members","联盟成员","สมาชิกพันธมิตร","Thành viên"],["시즌4 방어 배치","Season 4 Defense","第4赛季防守布阵","แผนป้องกันซีซัน 4","Phòng thủ mùa 4"],["공용 데이터","Shared data","共享数据","ข้อมูลร่วม","Dữ liệu chung"],["닉네임 검색","Search by name","搜索昵称","ค้นหาชื่อ","Tìm theo tên"],["전체 등급","All ranks","全部等级","ทุกระดับ","Tất cả cấp bậc"],[],["실행 취소","Undo","撤销","เลิกทำ","Hoàn tác"],["초기화","Reset","重置","รีเซ็ต","Đặt lại"],[],["배치 해제","Unassign","移出阵位","นำออก","Gỡ vị trí"],["선택 취소","Cancel","取消","ยกเลิก","Hủy"],["두 자리를 차례로 누르거나 드래그하면 서로 바뀝니다.","Tap two positions or drag to swap.","依次点击两个位置或拖动即可交换。","แตะสองตำแหน่งหรือลากเพื่อสลับที่","Chạm hai vị trí hoặc kéo để hoán đổi."],["방어·점령팀","Defense & capture","防守与占领队","ทีมป้องกันและยึดพื้นที่","Đội phòng thủ và chiếm đóng"],["귀등탑","Lighthouse","灯塔","ประภาคาร","Hải đăng"],["연맹센터","Alliance Center","联盟中心","ศูนย์พันธมิตร","Trung tâm liên minh"],["부캐","Alt","小号","ตัวรอง","Acc phụ"],["조명","Light","照明","แสงสว่าง","Chiếu sáng"],["미입력","No data","未填写","ไม่มีข้อมูล","Chưa nhập"],["미배치","Unassigned","未布阵","ยังไม่จัด","Chưa xếp"],["배치 완료","Assigned","已布阵","จัดแล้ว","Đã xếp"],["빈자리","Vacant","空位","ที่ว่าง","Chỗ trống"],["전체 연맹원","Members","成员总数","สมาชิกทั้งหมด","Tổng thành viên"],["1군 투력 합계","Total T1 power","一队总战力","พลังรวมทีม 1","Tổng lực chiến đội 1"],["총 영웅 투력 입력","Hero power recorded","已录入英雄战力","บันทึกพลังฮีโร่แล้ว","Đã nhập lực chiến tướng"],["검색","Results","搜索结果","ผลการค้นหา","Kết quả"],["방어 배치도","Defense map","防守布阵图","แผนที่ป้องกัน","Sơ đồ phòng thủ"],["연맹원","Members","成员","สมาชิก","Thành viên"],["1군 순위","T1 rank","一队排名","อันดับทีม 1","Hạng đội 1"],["닉네임","Name","昵称","ชื่อ","Tên"],["등급","Rank","等级","ระดับ","Cấp bậc"],["총 영웅 투력","Total hero power","英雄总战力","พลังฮีโร่ทั้งหมด","Tổng lực chiến tướng"],["1군 투력","T1 power","一队战力","พลังทีม 1","Lực chiến đội 1"],["배치 좌표","Position","坐标","พิกัด","Tọa độ"],["검색 결과가 없습니다.","No results found.","没有找到结果。","ไม่พบผลลัพธ์","Không có kết quả."],["미배치 · 원하는 자리를 선택한 뒤 목록에서 이름을 지정하세요.","Select a position, then choose the name from the list.","请选择位置，然后从列表中选择成员。","เลือกตำแหน่งแล้วเลือกชื่อจากรายการ","Chọn vị trí rồi chọn tên trong danh sách."],["1레벨 자원 요새","Lv. 1 Resource Stronghold","1级资源要塞","ป้อมทรัพยากรระดับ 1","Pháo đài tài nguyên cấp 1"],["기지를 선택하세요","Select a base","请选择基地","เลือกฐาน","Chọn căn cứ"],["연맹원 지정 / 교환","Assign or swap a member","分配或交换成员","เลือกหรือสลับสมาชิก","Xếp hoặc đổi thành viên"],["자동 저장 실패","Autosave failed","自动保存失败","บันทึกอัตโนมัติไม่สำเร็จ","Lỗi tự lưu"],["이 파일의 처음 배치로 돌아갈까요?","Restore the original layout of this file?","恢复此文件的初始布局？","คืนค่าแผนผังเดิมของไฟล์นี้หรือไม่","Khôi phục sơ đồ ban đầu của tệp này?"],["화면 너비에 맞추기","Fit to width","适应宽度","พอดีความกว้าง","Vừa chiều rộng"]],langs=['ko','en','zh-CN','th','vi','pt-BR','zh-HK']
 let language=0
 const T=i=>words[i][language]
 const $=id=>document.getElementById(id),fmt=x=>x?(x/1e6).toFixed(2)+'M':T(17),slots=[],initial=[],colors=['#187453','#b73641','#ffda56','#285abd'];
@@ -216,7 +216,7 @@ let selfId=null
 const selfLabels=[['나','내 순위','내 기지'],['Me','My rank','My base'],['我','我的排名','我的基地'],['ฉัน','อันดับของฉัน','ฐานของฉัน'],['Tôi','Hạng của tôi','Căn cứ của tôi']]
 let settingsOpen=false,publicMap=false
 const mapAccess=()=>!!selfId&&(isAdmin()||publicMap)
-const settingsLabel=()=>language?'R5 settings':'R5 설정'
+const settingsLabel=()=>["R5 설정","R5 settings","R5设置","ตั้งค่า R5","Cài đặt R5","Configurações R5","R5設定"][language]
 function syncAccess(){
  $('settingsTab').hidden=!isAdmin()
  $('settingsTab').textContent=settingsLabel()
@@ -231,19 +231,19 @@ function leaveSettings(){
  settingsOpen=false;$('settingsPanel').hidden=true;$('settingsTab').className=''
 }
 let rosterDate='',positions=[],reviewVersion,reviewRows=[]
-const trCSV=(ko,en)=>language?en:ko
+
 function csvLabels(){
- $('dayLabel').textContent=trCSV('명부 기준일','Roster date')
+ $('dayLabel').textContent=["명부 기준일","Roster date","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language]
  const field=$('csvDay')
  if(!field.value||field.min!==rosterDate){
   field.min=rosterDate
   field.value=rosterDate?new Date(Date.parse(rosterDate)+7*86400000).toISOString().slice(0,10):new Date(Date.now()+32400000).toISOString().slice(0,10)
  }
- $('csvTitle').textContent=trCSV('연맹원 CSV 일괄 업데이트','Update roster from CSV')
- $('csvHelp').textContent=trCSV('UTF-8 CSV 또는 표를 붙여넣으세요. 빈 값과 누락된 계정은 유지합니다. 닉네임 변경 시 로그인 ID도 변경됩니다. 신규 계정은 등급과 1군 투력이 필요합니다.','Upload UTF-8 CSV or paste a table. Blank values and missing accounts are retained. Renaming changes the login ID. New accounts require rank and T1 power.')
- $('csvCheck').textContent=trCSV('변경 내역 확인','Preview')
- $('csvApply').textContent=trCSV('선택한 변경 반영','Apply changes')
- $('csvHero').textContent=trCSV('Hero power도 총 영웅 투력으로 사용','Use Hero power as total hero power')
+ $('csvTitle').textContent=["연맹원 CSV 일괄 업데이트","Update roster from CSV","批量更新成员 CSV","อัปเดตสมาชิกด้วย CSV","Cập nhật thành viên bằng CSV","Atualizar membros via CSV","批量更新成員 CSV"][language]
+ $('csvHelp').textContent=["UTF-8 CSV 또는 표를 붙여넣으세요. 빈 값과 누락된 계정은 유지합니다. 닉네임 변경 시 로그인 ID도 변경됩니다. 신규 계정은 등급과 1군 투력이 필요합니다.","Upload UTF-8 CSV or paste a table. Blank values and missing accounts are retained. Renaming changes the login ID. New accounts require rank and T1 power.","上传 UTF-8 CSV 或粘贴表格。保留空值和遗漏账号。改名会更改登录账号。新成员需填写等级和一队战力。","อัปโหลด CSV UTF-8 หรือวางตาราง ช่องว่างและบัญชีที่ไม่ได้ระบุจะคงเดิม เปลี่ยนชื่อจะเปลี่ยนไอดีด้วย บัญชีใหม่ต้องมียศและพลังทีม 1","Tải CSV UTF-8 hoặc dán bảng. Giữ nguyên ô trống và tài khoản bị thiếu. Đổi tên sẽ đổi ID đăng nhập. Tài khoản mới cần cấp và lực chiến đội 1.","Envie CSV UTF-8 ou cole a tabela. Campos vazios e contas ausentes são preservados. Renomear muda o ID de acesso. Novas contas exigem cargo e poder T1.","上傳 UTF-8 CSV 或粘貼表格。保留空值和遺漏帳號。改名會更改登入帳號。新成員需填寫等級和一隊戰力。"][language]
+ $('csvCheck').textContent=["변경 내역 확인","Preview","预览","ดูตัวอย่าง","Xem trước","Prévia","預覽"][language]
+ $('csvApply').textContent=["선택한 변경 반영","Apply changes","应用更改","บันทึกการเปลี่ยนแปลง","Áp dụng thay đổi","Aplicar alterações","應用更改"][language]
+ $('csvHero').textContent=["Hero power도 총 영웅 투력으로 사용","Use Hero power as total hero power","用 Hero power 作为英雄总战力","ใช้ Hero power เป็นพลังฮีโร่รวม","Dùng Hero power làm tổng lực chiến anh hùng","Usar Hero power como poder total dos heróis","用 Hero power 作為英雄總戰力"][language]
 }
 function clearReview(){
  reviewRows=[];$('csvRows').replaceChildren();$('csvApply').hidden=true;$('csvMsg').textContent=''
@@ -256,7 +256,7 @@ $('csvFile').onchange=async e=>{
  e.target.value=''
 }
 function parseRoster(raw){
- const bad=trCSV('열 이름, 중복 닉네임, 숫자 또는 파일 인코딩을 확인하세요.','Check columns, duplicate names, numbers and encoding.')
+ const bad=["열 이름, 중복 닉네임, 숫자 또는 파일 인코딩을 확인하세요.","Check columns, duplicate names, numbers and encoding.","请检查列名、重复昵称、数字和编码。","ตรวจคอลัมน์ ชื่อซ้ำ ตัวเลขและการเข้ารหัส","Kiểm tra cột, tên trùng, số và mã hóa.","Confira colunas, nomes duplicados, números e codificação.","請檢查列名、重複暱稱、數字和編碼。"][language]
  const check=v=>{if(!v)throw bad}
  raw=raw.trim().replace(/\r\n?/g,'\n')
  check(raw.length<1500000&&!raw.includes('\ufffd'))
@@ -295,17 +295,17 @@ $('csvCheck').onclick=()=>{
  const rows=parseRoster($('csvText').value)
  reviewVersion=version
  const missing=data.filter(m=>!rows.some(x=>x.id===m.id))
- const label=trCSV('로그인 계정','Login account')
+ const label=["로그인 계정","Login account","登录账号","บัญชีเข้าสู่ระบบ","Tài khoản","Conta","登入帳號"][language]
  const diff=(old,v,format=fmt)=>v==null||old===v?'—':(old?format(old)+' → ':'')+format(v)
  const html=rows.map(x=>{
   const old=data[x.id-1]
   const score=m=>['t','h'].reduce((s,k)=>s+(x[k]?(m[k]?Math.abs(m[k]-x[k])/x[k]:1):0),0)
   const choices=old?'':missing.slice().sort((a,b)=>score(a)-score(b)).map(m=>'<option value="'+m.id+'">'+escapeTeam(m.n)+' · '+fmt(m.t)+'</option>').join('')
-  return '<tr><td>'+escapeTeam(x.n)+'</td><td>'+(old?escapeTeam(old.n):'<select aria-label="'+label+'"><option value="-1">'+trCSV('보류','Skip')+'</option><option value="0">'+trCSV('신규 계정','New account')+'</option>'+choices+'</select>')+'</td><td>'+diff(old?.r,x.r,r=>'R'+r)+'</td><td>'+diff(old?.t,x.t)+'</td><td>'+diff(old?.h,x.h)+'</td></tr>'
+  return '<tr><td>'+escapeTeam(x.n)+'</td><td>'+(old?escapeTeam(old.n):'<select aria-label="'+label+'"><option value="-1">'+["보류","Skip","跳过","ข้าม","Bỏ qua","Ignorar","跳過"][language]+'</option><option value="0">'+["신규 계정","New account","新账号","บัญชีใหม่","Tài khoản mới","Nova conta","新帳號"][language]+'</option>'+choices+'</select>')+'</td><td>'+diff(old?.r,x.r,r=>'R'+r)+'</td><td>'+diff(old?.t,x.t)+'</td><td>'+diff(old?.h,x.h)+'</td></tr>'
  }).join('')
- $('csvRows').innerHTML='<table><thead><tr><th>Name</th><th>'+label+'</th><th>Rank</th><th>T1</th><th>Total Hero Power</th></tr></thead><tbody>'+html+'</tbody></table>'
+ $('csvRows').innerHTML='<table><thead><tr><th>'+T(28)+'</th><th>'+label+'</th><th>'+T(29)+'</th><th>'+T(31)+'</th><th>'+T(30)+'</th></tr></thead><tbody>'+html+'</tbody></table>'
  reviewRows=rows
- $('csvMsg').textContent=rows.length+trCSV('명 · 미일치 ',' rows · unmatched ')+rows.filter(x=>x.id<0).length+trCSV('명 · 계정 후보는 투력이 가까운 순입니다.',' · Candidates ordered by power similarity.')
+ $('csvMsg').textContent=rows.length+["명 · 미일치 "," rows · unmatched ","人 · 未匹配 "," คน · ไม่ตรงกัน "," người · chưa khớp "," linhas · sem correspondência ","人 · 未匹配 "][language]+rows.filter(x=>x.id<0).length+["명 · 계정 후보는 투력이 가까운 순입니다."," · Candidates ordered by power similarity.","人 · 按战力接近程度排列。"," คน · เรียงตามพลังที่ใกล้กัน"," · Xếp theo lực chiến gần nhất."," · Ordenado por semelhança de poder.","人 · 按戰力接近程度排列。"][language]
  $('csvApply').hidden=false
  }catch(e){$('csvMsg').textContent=String(e)}
 }
@@ -315,19 +315,19 @@ $('csvApply').onclick=async()=>{
  const rows=reviewRows.map(x=>({...x,id:x.id<0?+selects.shift().value:x.id})).filter(x=>x.id>=0)
  const ids=rows.map(x=>x.id).filter(Boolean)
  const msg=s=>$('csvMsg').textContent=s
- if(version!==reviewVersion)return msg(trCSV('변경 내역을 다시 확인하세요.','Refresh preview.'))
- if(!rows.length||ids.length!==new Set(ids).size||rows.some(x=>!x.id&&(!x.r||!x.t)||x.r&&(x.r===5)!==(data[x.id-1]?.r===5)))return msg(trCSV('중복 계정, 신규 등급·투력, R5 변경 여부를 확인하세요.','Check duplicate accounts, required values and R5 changes.'))
+ if(version!==reviewVersion)return msg(["변경 내역을 다시 확인하세요.","Refresh preview.","请刷新预览。","รีเฟรชตัวอย่าง","Làm mới bản xem trước.","Atualize a prévia.","請重新整理預覽。"][language])
+ if(!rows.length||ids.length!==new Set(ids).size||rows.some(x=>!x.id&&(!x.r||!x.t)||x.r&&(x.r===5)!==(data[x.id-1]?.r===5)))return msg(["중복 계정, 신규 등급·투력, R5 변경 여부를 확인하세요.","Check duplicate accounts, required values and R5 changes.","检查重复账号、必填项和R5更改。","ตรวจบัญชีซ้ำ ข้อมูลที่จำเป็น และการเปลี่ยน R5","Kiểm tra tài khoản trùng, trường bắt buộc và thay đổi R5.","Confira contas duplicadas, campos obrigatórios e alterações de R5.","檢查重複帳號、必填項和R5更改。"][language])
  const changes=rows.filter(x=>data[x.id-1]?.n!==x.n).map(x=>(data[x.id-1]?.n||'NEW')+' → '+x.n)
  const day=$('csvDay').value
  if(!$('csvDay').reportValidity())return
- if(!confirm(day+(day===rosterDate?trCSV(' · 같은 날짜의 명부 갱신',' · Replace this date'):'')+'\n'+rows.length+trCSV('명 반영 · 로그인 변경 및 신규 계정 ',' rows · login changes and new accounts ')+changes.length+'\n'+changes.join('\n')))return
+ if(!confirm(day+(day===rosterDate?[" · 같은 날짜의 명부 갱신"," · Replace this date"," · 更新当天名单"," · แทนที่รายชื่อวันนี้"," · Thay danh sách ngày này"," · Substituir nesta data"," · 更新當天名單"][language]:'')+'\n'+rows.length+["명 반영 · 로그인 변경 및 신규 계정 "," rows · login changes and new accounts ","人 · 登录变更和新账号 "," คน · เปลี่ยนไอดีและบัญชีใหม่ "," người · ID đổi và tài khoản mới "," linhas · IDs alterados e contas novas ","人 · 登入變更和新帳號 "][language]+changes.length+'\n'+changes.join('\n')))return
  pending=true;$('app').inert=true
  try{
   await api('/import',{version,rows,day});archive=null
   clearReview();$('csvText').value=''
   hydrate(await api('/state?init=1'));refreshScreen()
-  msg(trCSV('반영 완료 · ','Updated · ')+rosterDate)
- }catch(e){msg(trCSV('명부를 새로고침하고 결과를 확인하세요. ','Refresh and check the roster. ')+e)}
+  msg(["반영 완료 · ","Updated · ","已更新 · ","อัปเดตแล้ว · ","Đã cập nhật · ","Atualizado · ","已更新 · "][language]+rosterDate)
+ }catch(e){msg(["명부를 새로고침하고 결과를 확인하세요. ","Refresh and check the roster. ","刷新并检查名单。","รีเฟรชและตรวจรายชื่อ","Tải lại và kiểm tra danh sách.","Atualize e confira a lista.","重新整理並檢查名單。"][language]+e)}
  finally{pending=false;$('app').inert=false}
 }
 
@@ -336,10 +336,10 @@ function renderSettings(){
  if(!isAdmin())return
  $('title').textContent=settingsLabel();document.title='TIKI · '+settingsLabel()
  $('stats').innerHTML=''
- $('mapOption').textContent=language?'Show Season 4 defense map to members':'일반 연맹원에게 시즌4 방어 배치 공개'
- $('mapHelp').textContent=language?'Members can view the map and coordinates. Only R5 can edit positions.':'공개하면 연맹원이 배치도와 명단의 기지 좌표를 볼 수 있습니다. 배치 변경은 R5만 가능합니다.'
+ $('mapOption').textContent=["일반 연맹원에게 시즌4 방어 배치 공개","Show Season 4 defense map to members","向成员公开第4赛季防守布阵","แสดงแผนป้องกันซีซัน 4 แก่สมาชิก","Hiện bản đồ phòng thủ mùa 4 cho thành viên","Mostrar mapa de defesa da temporada 4 aos membros","向成員公開第4賽季防守佈陣"][language]
+ $('mapHelp').textContent=["공개하면 연맹원이 배치도와 명단의 기지 좌표를 볼 수 있습니다. 배치 변경은 R5만 가능합니다.","Members can view the map and coordinates. Only R5 can edit positions.","成员可查看地图和坐标。仅R5可编辑。","สมาชิกดูแผนที่และพิกัดได้ เฉพาะ R5 แก้ไขได้","Thành viên có thể xem bản đồ và tọa độ. Chỉ R5 được sửa.","Membros podem ver o mapa e as coordenadas. Só R5 pode editar.","成員可查看地圖和座標。僅R5可編輯。"][language]
  $('mapSwitch').checked=publicMap
- $('mapState').textContent=publicMap?(language?'Visible to members':'연맹원 공개 중'):(language?'R5 only':'R5만 열람')
+ $('mapState').textContent=publicMap?(["연맹원 공개 중","Visible to members","成员可见","สมาชิกมองเห็น","Thành viên xem được","Visível aos membros","成員可見"][language]):(["R5만 열람","R5 only","仅R5","เฉพาะ R5","Chỉ R5","Somente R5","僅R5"][language])
 }
 $('settingsTab').onclick=()=>{
  if(!isAdmin())return
@@ -370,7 +370,7 @@ $('updated').onchange=async()=>{
   rows.sort((a,b)=>b.t-a.t||a.id-b.id).forEach((m,i)=>{list[m.id-1]=m;ranks[m.id]=i+1})
   const values=rows.map(m=>m.t)
   archive={day,list,ranks,stats:[Math.max(...values),Math.min(...values),Math.round(values.reduce((s,v)=>s+v,0)/values.length)]}
- }catch(e){if(e===401)endSession();else alert(language?'Unable to load roster.':'명부를 불러오지 못했습니다.')}
+ }catch(e){if(e===401)endSession();else alert(["명부를 불러오지 못했습니다.","Unable to load roster.","无法加载名单。","โหลดรายชื่อไม่ได้","Không tải được danh sách.","Erro ao carregar lista.","無法加載名單。"][language])}
  finally{loadingDay='';$('updated').disabled=false;if(!$('regular').hidden)render()}
 }
 function render(){
@@ -385,10 +385,10 @@ $('stats').innerHTML=(mapping?[[T(19),total],[T(18),data.filter(Boolean).length-
 let rows=(mapping?mapPeople:roster).map((m,j)=>({...m,id:j+1,place:ranks[j+1],p:a.indexOf(j+1)})).filter(m=>match(m)&&(mapping||!$('rank').value||$('rank').value==='R'+m.r))
 $('count').textContent=mapping?($('query').value?T(24)+' '+rows.length:T(25)):T(26)+' '+rows.length
 const picker=$('updated')
-$('dateBox').hidden=mapping; $('dateTitle').textContent=language?'Roster date':'명부 기준일'
-picker.setAttribute('aria-label',language?'Roster date':'명부 기준일')
+$('dateBox').hidden=mapping; $('dateTitle').textContent=["명부 기준일","Roster date","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language]
+picker.setAttribute('aria-label',["명부 기준일","Roster date","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language])
 if(!mapping&&!loadingDay){
- picker.replaceChildren(...dates.map(day=>new Option(day+(day===rosterDate?(language?' · Latest':' · 최신'):''),day)))
+ picker.replaceChildren(...dates.map(day=>new Option(day+(day===rosterDate?([" · 최신"," · Latest"," · 最新"," · ล่าสุด"," · Mới nhất"," · Atual"," · 最新"][language]):''),day)))
  picker.value=archive?.day||rosterDate
 }
 if(mapping){draw();return}
@@ -494,9 +494,9 @@ const loginWords=[
 ['เข้าสู่ระบบสมาชิก','ไอดี · ชื่อในเกม','รหัสผ่าน','เข้าสู่ระบบ','ออกจากระบบ','โปรดตรวจสอบชื่อหรือรหัสผ่าน'],
 ['Đăng nhập thành viên','ID · Tên trong game','Mật khẩu','Đăng nhập','Đăng xuất','Vui lòng kiểm tra tên hoặc mật khẩu.']]
 function loginLabels(){
- $('rememberNameLabel').textContent=language?'Remember ID':'아이디 저장'
- $('rememberSessionLabel').textContent=language?'Stay signed in for 30 days':'30일간 로그인 유지'
- $('deviceHint').textContent=language?'Use these options only on a personal device.':'개인 기기에서만 사용해 주세요.'
+ $('rememberNameLabel').textContent=["아이디 저장","Remember ID","记住账号","จำไอดี","Nhớ ID","Lembrar ID","記住帳號"][language]
+ $('rememberSessionLabel').textContent=["30일간 로그인 유지","Stay signed in for 30 days","保持登录30天","เข้าสู่ระบบไว้ 30 วัน","Duy trì đăng nhập 30 ngày","Manter acesso por 30 dias","保持登入30天"][language]
+ $('deviceHint').textContent=["개인 기기에서만 사용해 주세요.","Use these options only on a personal device.","仅在个人设备上使用。","ใช้เฉพาะอุปกรณ์ส่วนตัว","Chỉ dùng trên thiết bị cá nhân.","Use apenas em dispositivo pessoal.","僅在個人設備上使用。"][language]
 
  const labels=loginWords[language]
  ;['loginTitle','idLabel','passLabel','submitLogin','logout'].forEach((id,i)=>$(id).textContent=labels[i])
@@ -736,7 +736,7 @@ $('loginForm').onsubmit=async e=>{
   const packet=await api('/state?init=1')
   if(input.remember){
    try{await persistDevice(session)}
-   catch{alert(language?'Device storage unavailable. This tab only.':'기기 저장소를 사용할 수 없어 이 탭에서만 로그인됩니다.')}
+   catch{alert(["기기 저장소를 사용할 수 없어 이 탭에서만 로그인됩니다.","Device storage unavailable. This tab only.","存储不可用，仅限此标签页。","บันทึกไม่ได้ ใช้ได้เฉพาะแท็บนี้","Không lưu được. Chỉ dùng trong thẻ này.","Sem armazenamento. Apenas nesta aba.","存儲不可用，僅限此標籤頁。"][language])}
   }
   enterSite(packet)
  }catch(err){
@@ -917,6 +917,10 @@ function matchSchedule(key,t){
  const start=matchTimes[key]?.[t]
  if(!start)return ''
  const instant=new Date(start)
+ if(language>1){
+  const labels=[,,['服务器时间','韩国时间'],['เวลาเซิร์ฟเวอร์','เวลาเกาหลี'],['Giờ máy chủ','Giờ Hàn Quốc'],['Servidor','Coreia'],['伺服器時間','韓國時間']][language]
+  return '<span class="matchTimes">'+['Etc/GMT+2','Asia/Seoul'].map((timeZone,i)=>'<span>'+labels[i]+' · '+new Intl.DateTimeFormat(langs[language],{timeZone,weekday:'short',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(instant)+'</span>').join('')+'</span>'
+ }
  const zones=language===0?[['서버 시간','Etc/GMT+2'],['한국 시간','Asia/Seoul']]:
  [['Server time','Etc/GMT+2'],['Korea (KST)','Asia/Seoul'],['Pacific','America/Los_Angeles'],['Eastern','America/New_York']]
  return '<span class="matchTimes">'+zones.map(([label,timeZone])=>{
@@ -930,7 +934,7 @@ function matchSchedule(key,t){
 }
 function weekTitle(key){
  const [y,m,w]=key.split('-').map(Number)
- return [y+'년 '+m+'월 '+w+'주차',m+'/'+y+' · Week '+w,y+'年'+m+'月第'+w+'周',m+'/'+y+' · สัปดาห์ '+w,'Tháng '+m+'/'+y+' · Tuần '+w][language]
+ return [y+'년 '+m+'월 '+w+'주차',m+'/'+y+' · Week '+w,y+'年'+m+'月第'+w+'周',m+'/'+y+' · สัปดาห์ '+w,'Tháng '+m+'/'+y+' · Tuần '+w,m+'/'+y+' · Semana '+w,y+'年'+m+'月第'+w+'週'][language]
 }
 function escapeTeam(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')||'—'}
 function saveWeeks(){saveField('weeks',weeks)}
@@ -964,7 +968,7 @@ function weekList(){
  <input id="dsA" maxlength="48" placeholder="${D(15)} · ${W(6)}"><input id="dsB" maxlength="48" placeholder="${D(16)} · ${W(6)}"><button class="primary">${W(2)}</button><span id="weekError" role="alert"></span></form>`:''}`+
  [true,false].map(open=>{
  const matches=keys.filter(key=>(weeks[key].ds.phase===0)===open)
- const label=open?P(0):['진행 완료','Completed','已完成','เสร็จสิ้น','Đã hoàn tất'][language]
+ const label=open?P(0):['진행 완료','Completed','已完成','เสร็จสิ้น','Đã hoàn tất','Concluída','已完成'][language]
  return '<h3 class="weekGroup '+(open?'open':'')+'">'+label+' · '+matches.length+'</h3>'+matches.map(key=>{
  const item=weeks[key],d=item.ds
  return '<button class="weekRow" onclick="selectWeek(\''+key+'\')"><strong>'+weekTitle(key)+'</strong>'+d.groups.map((g,t)=>{
@@ -1133,6 +1137,18 @@ function translate(){
  $('legend').textContent='▦ 3 × 3　·　'+T(11)+'　🔴 '+T(12)+'　♜ '+T(13)+'　🟪 '+T(14)+'　🟩 TIKL '+T(15)+'　·　'+T(16)+' 25 × 25'
  if(settingsOpen)renderSettings();else if(noticesOpen)renderNotices();else if(desert)dsRender();else render()
 }
+words.forEach((row,i)=>{if(row.length)row.push(["Membros","Defesa da temporada 4","Dados compartilhados","Buscar apelido","Todos os cargos","","Desfazer","Restaurar","","Remover da posição","Cancelar","Toque em duas posições ou arraste para trocar.","Defesa e captura","Farol","Centro da aliança","Conta extra","Luz","Sem dados","Sem posição","Posicionados","Vagas","Membros","Poder T1 total","Poder dos heróis registrado","Resultados","Mapa de defesa","Membros","Posição T1","Apelido","Cargo","Poder total dos heróis","Poder T1","Posição","Nenhum resultado.","Escolha uma posição e depois um membro na lista.","Fortaleza de recursos Nv. 1","Selecione uma base","Atribuir ou trocar um membro","Falha ao salvar","Restaurar as posições originais?","Ajustar à largura"][i],["聯盟成員","第4賽季防守佈陣","共享資料","搜索暱稱","全部等級","","撤銷","重置","","移出陣位","取消","依次點擊兩個位置或拖動即可交換。","防守與佔領隊","燈塔","聯盟中心","小號","照明","未填寫","未佈陣","已佈陣","空位","成員總數","一隊總戰力","已錄入英雄戰力","搜索結果","防守佈陣圖","成員","一隊排名","暱稱","等級","英雄總戰力","一隊戰力","座標","沒有找到結果。","請選擇位置，然後從列表中選擇成員。","1級資源要塞","請選擇基地","分配或交換成員","自動保存失敗","恢復此文件的初始佈局？","適應寬度"][i])})
+loginWords.push(["Acesso de membros","ID · Apelido","Senha","Entrar","Sair","Confira seu apelido ou senha."],["成員登入","帳號 · 暱稱","密碼","登入","登出","請檢查暱稱或密碼。"])
+teamNames.push(["Equipe verde","Equipe vermelha","Equipe amarela","Equipe azul"],["綠隊","紅隊","黃隊","藍隊"])
+selfLabels.push(["Eu","Minha posição","Minha base"],["我","我的排名","我的基地"])
+powerLabels.push(["Maior poder T1","Menor poder T1","Média de poder T1"],["一隊最高戰力","一隊最低戰力","一隊平均戰力"])
+accountStrings.forEach((row,i)=>{if(row.length)row.push(["Alterar senha","Senha atual","Senha anterior do administrador","Nova senha","Confirmar nova senha","Use ao menos 8 caracteres. Não reutilize a senha inicial.","As senhas não coincidem.","Senha alterada. Entre novamente.","Redefinir senha","Encerrar a sessão deste membro e redefinir a senha?","Senha redefinida","Remover","Remover inscrição?","Trocar de equipe?","Conta","Altere a senha inicial para continuar.","Confira a senha anterior."][i],["修改密碼","當前密碼","原管理員密碼","新密碼","確認新密碼","請設置至少8位的新密碼，不能使用初始密碼。","兩次密碼不一致。","密碼已修改，請重新登入。","重置密碼","退出該成員的登入並重置密碼？","密碼已重置","移除報名","移除報名？","更換隊伍？","賬户管理","請先修改初始密碼。","請檢查原密碼。"][i])})
+syncText.forEach((row,i)=>{if(row.length)row.push(["Salvando…","Dados atualizados. Confira e tente novamente.","Erro de conexão ou ao salvar.","Dados compartilhados","Tente novamente em um minuto."][i],["保存中…","資料已更新，請重試。","連接或保存失敗。","共享資料","請稍後再試。"][i])})
+dsWords.forEach((row,i)=>{if(row.length)row.push(["Inscrição","Formação","Centro de informações","Arsenal","Hospital de campanha 4","Refinaria 1","Silo nuclear","Hospital de campanha 2","Hospital de campanha 1","Refinaria 2","Hospital de campanha 3","Fábrica de mercenários","Centro científico","Função livre","Reservas","Equipe A","Equipe B","Inscritos","Minha inscrição","Sem inscrição","Inscrever-se","Cancelar inscrição","Inscrito","Trocar de equipe","Titulares","Editar formação","Concluir","A administração define as posições após as inscrições.","Ainda não há inscrições.","Minha posição","Dez 2026 · Semana 2","Geração de pontos","ATQ/DEF/PV aliados","Cura 15 soldados a cada 10 s","ATQ/DEF/PV inimigos","Tempo de espera para mover a base","Fora da lista","Ao recarregar, as alterações serão perdidas.","Libere a posição anterior antes de reatribuir o membro."][i],["沙漠戰報名","沙漠戰佈陣","信息中心","軍械庫","戰地醫院 4","煉油廠 1","核彈井","戰地醫院 2","戰地醫院 1","煉油廠 2","戰地醫院 3","傭兵工廠","科技中心","自由行動","替補","A組","B組","報名成員","我的報名","未報名","報名","取消報名","已報名","換組","首發","編輯佈陣","完成","報名後由管理員分配。","暫無報名。","我的位置","2026年12月第2周","積分產出","友軍攻防血","每10秒治療15名傷兵","敵軍攻防血","遷城冷卻","不在名單","無法保存，重新整理後更改將丟失。","請先移除原位置再重新分配。"][i])})
+weekWords.forEach((row,i)=>{if(row.length)row.push(["Tempestade no Deserto","Partidas semanais","Adicionar semana","Guia","Formação","Inscrição","Adversário","Semana já cadastrada.","Escolha uma equipe em Inscrição. Você pode trocar ou cancelar.","Confira as posições e reservas em Formação. Seu nome aparece em roxo.","Compartilhado com membros","Semana"][i],["沙漠戰","每週對戰","添加周次","説明","佈陣","報名","對手","該周已存在。","在報名頁選擇隊伍，可換組或取消。","佈陣頁可查看據點和替補，紫色標出你的位置。","聯盟共享","周次"][i])})
+phaseLabels.forEach((row,i)=>{if(row.length)row.push(["Inscrições abertas","Em preparação","Formação concluída","Encerrar inscrições e definir posições","Reabrir inscrições","Inscrições encerradas.","Confirmar formação","Reabrir apaga as posições e mantém as inscrições.","Inscritos sem posição","A formação fica disponível após o fim das inscrições."][i],["報名中","佈陣中","佈陣完成","截止報名並開始佈陣","重新開放報名","報名已截止。","確認佈陣","重新報名將清空佈陣，保留報名。","未分配成員","報名截止後開放佈陣。"][i])})
+attText.forEach((row,i)=>{if(row.length)row.push(["Presença","Ausente","Encerrar partida e registrar faltas","Corrigir faltas","Marque apenas quem faltou. Essas pessoas não poderão se inscrever na próxima partida.","Inscrição bloqueada","Você faltou na partida anterior e não pode se inscrever nesta rodada.","Próxima partida","Inscrições ou posições a remover","Salvar presença?","Encerrada","Nenhum","Titulares","Reservas","As formações confirmadas serão mantidas."][i],["出勤確認","缺席","結束比賽並記錄缺席","修改缺席記錄","僅勾選缺席者，限制其下一次報名。","禁止報名","上次缺席，本次無法報名。","下一場","將移除的報名及位置","保存記錄？","已結束","無","首發名單","替補名單","已確定的佈陣不變。"][i])})
+postWords.forEach((row,i)=>{if(row.length)row.push(["Avisos","Novo aviso","Nenhum aviso.","Título","Mensagem","Salvar","Editar","Excluir","Excluir este aviso?","Somente leitura","Compartilhado com membros","Informe o título e a mensagem."][i],["公告","發佈公告","暫無公告。","標題","內容","保存","編輯","刪除","刪除此公告？","僅查看","聯盟共享","請輸入標題和內容。"][i])})
 try{language=Math.max(0,langs.indexOf(localStorage.getItem('tiki-lang')))}catch{}
 $('lang').onchange=()=>{language=langs.indexOf($('lang').value);try{localStorage.setItem('tiki-lang',langs[language])}catch{}translate()}
 

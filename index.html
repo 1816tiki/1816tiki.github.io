@@ -156,6 +156,14 @@ html[lang="en"] .dsControls button:has(.matchTimes){flex:1 1 260px}
 #loginForm .loginOptions label{display:flex;align-items:center;gap:6px;margin:0;min-height:30px;cursor:pointer;font-size:13px}
 #loginForm .loginOptions input[type=checkbox]{width:16px;height:16px;accent-color:#5d2de6;margin:0;cursor:pointer}
 #deviceHint{display:block;font-size:12px;line-height:1.5}
+
+#settingsPanel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:26px;gap:20px}
+#settingsPanel p{color:#645b7b;line-height:1.7;margin:8px 0 0}
+#settingsPanel label{display:flex;align-items:center;gap:12px;font-weight:bold;color:#5324ca;cursor:pointer}
+#mapSwitch{appearance:none;cursor:pointer;width:50px;height:28px;border:none;background:#827c94;border-radius:30px;padding:4px;margin:0}
+#mapSwitch:before{content:"";display:block;background:white;border-radius:50%;width:20px;height:20px;transition:transform .2s}
+#mapSwitch:checked{background:#5d2de6}
+#mapSwitch:checked:before{transform:translateX(22px)}
 </style>
 <body><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -167,10 +175,10 @@ html[lang="en"] .dsControls button:has(.matchTimes){flex:1 1 260px}
 <label for="passwd" id="passLabel">비밀번호</label><input id="passwd" type="password" required autocomplete="off">
 <div class="loginOptions"><label><input type="checkbox" id="rememberName"><span id="rememberNameLabel"></span></label><label><input type="checkbox" id="rememberSession"><span id="rememberSessionLabel"></span></label></div><small id="deviceHint"></small>
 <div id="loginError" role="alert"></div><button class="primary" id="submitLogin" type="submit">로그인</button></div></form></div>
-<div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="mapTab">시즌4 방어 배치</button><button id="desertTab">사막전</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option></select></nav></header>
+<div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="mapTab">시즌4 방어 배치</button><button id="desertTab">사막전</button><button id="settingsTab" hidden>R5 설정</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option></select></nav></header>
 <main><div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path id="roof" d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg>
 <div><div class="tag">TIKI　/　SEASON 04</div><h1 id="title">연맹원 명단</h1><div class="stats" id="stats"></div></div></div>
-<section hidden id="noticePanel"><div class="row"><h2 id="noticeCount"></h2><button class="primary end" id="newPost"></button></div>
+<section hidden id="settingsPanel"><div><h2 id="mapOption"></h2><p id="mapHelp"></p></div><label><span id="mapState"></span><input type="checkbox" role="switch" id="mapSwitch" aria-labelledby="mapOption"></label></section><section hidden id="noticePanel"><div class="row"><h2 id="noticeCount"></h2><button class="primary end" id="newPost"></button></div>
 <small id="noticeStorage"></small>
 <form hidden id="postForm"><input id="postTitle" maxlength="140" required><textarea id="postBody" rows="7" maxlength="12000" required></textarea><div class="row"><span id="postError" role="alert"></span><button type="button" id="cancelPost" class="end"></button><button id="savePost" class="primary"></button></div></form><div id="posts"></div></section>
 <section id="desert" hidden></section><section id="regular"><div class="row tools"><h2 id="count"></h2><button id="findMe" hidden></button><input id="query" class="end" type="search" placeholder="닉네임 검색" aria-label="닉네임 검색"><div class="row" id="filters"><select id="rank"><option value="">전체 등급</option><option>R5</option><option>R4</option><option>R3</option><option>R1</option></select></div>
@@ -200,6 +208,46 @@ const powerLabels=[['1군 투력 최고','1군 투력 최저','1군 투력 평�
 let summary=[0,0,0]
 let selfId=null
 const selfLabels=[['나','내 순위','내 기지'],['Me','My rank','My base'],['我','我的排名','我的基地'],['ฉัน','อันดับของฉัน','ฐานของฉัน'],['Tôi','Hạng của tôi','Căn cứ của tôi']]
+let settingsOpen=false,publicMap=false
+const mapAccess=()=>!!selfId&&(isAdmin()||publicMap)
+const settingsLabel=()=>language?'R5 settings':'R5 설정'
+function syncAccess(){
+ $('settingsTab').hidden=!isAdmin()
+ $('settingsTab').textContent=settingsLabel()
+ $('mapTab').hidden=!mapAccess()
+ if(!mapAccess()){
+  selected=-1
+  for(const id of ['board','chooser','teams','hint','body','head'])$(id).innerHTML=''
+  if(sort==='p'){sort='t';dir=-1}
+ }
+}
+function leaveSettings(){
+ settingsOpen=false;$('settingsPanel').hidden=true;$('settingsTab').className=''
+}
+function renderSettings(){
+ if(!isAdmin())return
+ $('title').textContent=settingsLabel();document.title='TIKI · '+settingsLabel()
+ $('stats').innerHTML=''
+ $('mapOption').textContent=language?'Show Season 4 defense map to members':'일반 연맹원에게 시즌4 방어 배치 공개'
+ $('mapHelp').textContent=language?'Members can view the map and coordinates. Only R5 can edit positions.':'공개하면 연맹원이 배치도와 명단의 기지 좌표를 볼 수 있습니다. 배치 변경은 R5만 가능합니다.'
+ $('mapSwitch').checked=publicMap
+ $('mapState').textContent=publicMap?(language?'Visible to members':'연맹원 공개 중'):(language?'R5 only':'R5만 열람')
+}
+$('settingsTab').onclick=()=>{
+ if(!isAdmin())return
+ leaveNotices();desert=0;mapping=false;selected=-1;editing=false
+ $('regular').hidden=$('desert').hidden=true
+ for(const id of ['listTab','mapTab','desertTab'])$(id).className=''
+ settingsOpen=true;$('settingsPanel').hidden=false;$('settingsTab').className='on'
+ renderSettings()
+}
+$('mapSwitch').onchange=async()=>{
+ const next=$('mapSwitch').checked
+ if(!isAdmin()||pending||!settingsOpen){$('mapSwitch').checked=publicMap;return}
+ if(await saveField('publicMap',next))publicMap=next
+ if(settingsOpen)renderSettings()
+}
+
 function render(){
  const mine=$('findMe'),place=a.indexOf(selfId),labels=selfLabels[language]
  mine.hidden=!selfId
@@ -211,13 +259,15 @@ $('stats').innerHTML=(mapping?[[T(19),total],[T(18),93-total],[T(20),94-a.filter
 let rows=(mapping?mapPeople:data).map((m,j)=>({...m,id:j+1,p:a.indexOf(j+1)})).filter(m=>match(m)&&(mapping||!$('rank').value||$('rank').value==='R'+m.r))
 $('count').textContent=mapping?($('query').value?T(24)+' '+rows.length:T(25)):T(26)+' '+rows.length
 if(mapping){draw();return}
-$('head').innerHTML='<tr>'+Object.entries({id:T(27),n:T(28),r:T(29),h:T(30),t:T(31),p:T(32)}).map(([k,v])=>'<th><button style="padding:0;background:none;border:0" onclick="order(\''+k+'\')">'+v+(k===sort?(dir===1?' ↑':' ↓'):' ↕')+'</button></th>').join('')+(isAdmin()?'<th>'+L(14)+'</th>':'')+'</tr>'
+$('head').innerHTML='<tr>'+Object.entries({id:T(27),n:T(28),r:T(29),h:T(30),t:T(31),...(mapAccess()?{p:T(32)}:{})}).map(([k,v])=>'<th><button style="padding:0;background:none;border:0" onclick="order(\''+k+'\')">'+v+(k===sort?(dir===1?' ↑':' ↓'):' ↕')+'</button></th>').join('')+(isAdmin()?'<th>'+L(14)+'</th>':'')+'</tr>'
 rows.sort((x,y)=>sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
-$('body').innerHTML=rows.map(m=>`<tr${m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.id}</td><td>${m.n}${m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">R${m.r}</i></td><td>${fmt(m.h)}</td><td>${fmt(m.t)}</td><td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>${isAdmin()?'<td>'+(m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
+$('body').innerHTML=rows.map(m=>`<tr${m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.id}</td><td>${m.n}${m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">R${m.r}</i></td><td>${fmt(m.h)}</td><td>${fmt(m.t)}</td>${mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${isAdmin()?'<td>'+(m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
 }
 function order(k){dir=k===sort?-dir:k==='n'||k==='id'?1:-1;sort=k;render()}
-function go(i,id){mapping=true;selected=i;switchTab(true);if(i>=0)focusSlot(i);else{$('query').value=data[id-1].n;render();$('hint').textContent=isAdmin()?T(34):T(18)}}
+function go(i,id){if(!mapAccess())return;mapping=true;selected=i;switchTab(true);if(i>=0)focusSlot(i);else{$('query').value=data[id-1].n;render();$('hint').textContent=isAdmin()?T(34):T(18)}}
 function switchTab(b){
+ if(b&&!mapAccess())return
+ leaveSettings()
  leaveNotices()
  desert=0;editing=false;$('regular').hidden=false;$('desert').hidden=true;$('desert').innerHTML=''
  $('desertTab').className=''
@@ -228,7 +278,7 @@ function makeBg(){let bg=towers.map(([x,y],i)=>`<div class="zone" style="${pos(x
 for(let [x,y,w,n] of [[33,33,13*cell,T(35)],[4,4,9*cell,'TIKI '+T(14)],[20,4,9*cell,'TIKL '+T(14)]])bg+=`<div class="fort" style="${pos(x,y,w,w)}${x===33?'':'background:#eae1fc;color:#644c88;border-color:#997aca'}">♜<br>${n}<br>${x}, ${y}</div>`
 for(let [x,y] of [[28,48],[28,43],[31,40],[36,40],[26,38],[26,33],[26,28],[31,26],[36,26],[12,7],[12,3],...[3,8,13,18,23].flatMap(v=>[[v,12],[53,v],[58,v]])])bg+=`<div class="alt" style="${pos(x,y)}">TIKL ${T(15)}<br>${x}, ${y}</div>`
 return bg}
-function draw(){let bg=makeBg()
+function draw(){if(!mapAccess())return;let bg=makeBg()
 $('undo').hidden=$('reset').hidden=!isAdmin()
 $('legend').textContent='▦ 3 × 3　·　'+(isAdmin()?T(11):N(9))+'　🔴 '+T(12)+'　♜ '+T(13)+'　🟪 '+T(14)+'　🟩 TIKL '+T(15)+'　·　'+T(16)+' 25 × 25'
 $('teams').innerHTML=towers.map(([x,y],c)=>{
@@ -275,6 +325,7 @@ $('cancel').onclick=()=>{selected=-1;draw()}
 $('undo').onclick=()=>{if(!isAdmin())return;if(historyStack.length)commit(historyStack.pop(),false)}
 $('reset').onclick=()=>{if(!isAdmin())return;if(confirm(T(39)))commit(base.slice())}
 $('listTab').onclick=()=>switchTab(false);$('mapTab').onclick=()=>{
+ if(!mapAccess())return
  switchTab(true)
  const i=a.indexOf(selfId)
  if(i>=0)centerMine(i)
@@ -417,12 +468,14 @@ function hydrate(packet){
  }
  version=packet.version
  const state=packet.state
+ selfId=packet.memberId;publicMap=state.publicMap===true;mapPeople=[...data,...packet.mapExtra];syncAccess()
  a=state.a;posts=state.posts;weeks=state.weeks
  if(week&&weeks[week]){ds=weeks[week].ds;rivals=weeks[week].rivals}
  else{week=null;ds=weeks[firstWeek].ds}
 }
 function refreshScreen(){
- if(noticesOpen)renderNotices()
+ if(mapping&&!mapAccess()){switchTab(false);return}
+ if(settingsOpen)renderSettings();else if(noticesOpen)renderNotices()
  else if(desert){if(week&&ds.phase===0&&desert===2)desert=1;dsRender()}
  else render()
 }
@@ -519,11 +572,12 @@ async function writeShared(path,body){
   const result=await api(path,body)
   if(path==='/apply'){hydrate(await api('/state'));refreshScreen()}
   else version=result.version
+  return true
   $('sync').textContent=''
  }catch(error){
   if(error===401)return endSession()
   try{hydrate(await api('/state'));historyStack.length=0;selected=-1;editing=false;editingPost=-1
-   if(noticesOpen){leaveNotices();showNotices()}else if(desert)showWeeks();else render()
+   if(settingsOpen)renderSettings();else if(noticesOpen){leaveNotices();showNotices()}else if(desert)showWeeks();else render()
    $('sync').textContent='';alert(S(error===409?1:2))
   }catch{alert(S(2));endSession()}
  }finally{pending=false;$('app').inert=false}
@@ -555,13 +609,13 @@ $('loginForm').onsubmit=async e=>{
 }
 $('logout').onclick=async()=>{try{await api('/logout',{})}catch{}finally{await endSession()}}
 async function checkShared(){
- if(!token||!selfId||pending||checking||document.hidden||editing||selected>=0||desert===4||!$('postForm').hidden||$('newWeek')&&!$('newWeek').hidden)return
+ if(!token||!selfId||pending||checking||document.hidden||editing||(selected>=0&&isAdmin())||desert===4||!$('postForm').hidden||$('newWeek')&&!$('newWeek').hidden)return
  const old=version
  checking=true
  try{
   const latest=await api('/version');$('sync').textContent='';if(latest.version===old)return
   const packet=await api('/state')
-  if(!pending&&old===version&&packet.version>version&&!editing&&selected<0&&desert!==4&&$('postForm').hidden&&(!$('newWeek')||$('newWeek').hidden)){
+  if(!pending&&old===version&&packet.version>version&&!editing&&(!isAdmin()||selected<0)&&desert!==4&&$('postForm').hidden&&(!$('newWeek')||$('newWeek').hidden)){
    hydrate(packet);historyStack.length=0;refreshScreen()
   }
  }catch(err){if(err===401)endSession();else $('sync').textContent=S(2)}
@@ -746,6 +800,7 @@ function escapeTeam(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').r
 function saveWeeks(){saveField('weeks',weeks)}
 function dsSave(){saveWeeks();dsRender()}
 function showWeeks(){
+ leaveSettings()
  leaveNotices()
  week=null;editing=false;desert=2;selected=-1;mapping=false
  $('regular').hidden=true;$('desert').hidden=false
@@ -795,6 +850,7 @@ function dsAssign(k,j,id){
  ds.groups[team][k][j]=id;dsSave()
 }
 function openDesert(n){
+ leaveSettings()
  leaveNotices()
  if(n===4&&(!isAdmin()||ds.phase!==2))n=2;if(n===2&&ds.phase===0)n=1;desert=n;editing=false;selected=-1;mapping=false
  team=ds.apps[selfId]??(ds.groups[1].flat().includes(selfId)?1:0)
@@ -867,6 +923,7 @@ function leaveNotices(){
  $('postTitle').value=$('postBody').value=$('postError').textContent=''
 }
 function showNotices(){
+ leaveSettings()
  if(!selfId)return
  noticesOpen=true;desert=0;mapping=false;editing=false;selected=-1
  $('regular').hidden=$('desert').hidden=true
@@ -919,6 +976,7 @@ $('cancelPost').onclick=closePost
 
 
 function translate(){
+ syncAccess()
  $('passwordMenu').textContent=L(0)
  $('noticeTab').textContent=N(0)
  $('desertTab').textContent=W(0)
@@ -937,7 +995,7 @@ function translate(){
 
 
  $('legend').textContent='▦ 3 × 3　·　'+T(11)+'　🔴 '+T(12)+'　♜ '+T(13)+'　🟪 '+T(14)+'　🟩 TIKL '+T(15)+'　·　'+T(16)+' 25 × 25'
- if(noticesOpen)renderNotices();else if(desert)dsRender();else render()
+ if(settingsOpen)renderSettings();else if(noticesOpen)renderNotices();else if(desert)dsRender();else render()
 }
 try{language=Math.max(0,langs.indexOf(localStorage.getItem('tiki-lang')))}catch{}
 $('lang').onchange=()=>{language=langs.indexOf($('lang').value);try{localStorage.setItem('tiki-lang',langs[language])}catch{}translate()}

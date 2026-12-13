@@ -130,13 +130,28 @@ nav{gap:14px}nav button{font-size:14px}nav strong{margin-right:4px}#save{display
 .attLine:has(:checked),.penalty{color:#972541;background:#fff0f4;border-radius:8px}
 .penalty{padding:12px;line-height:1.7}
 .attFooter{position:sticky;bottom:0;background:white;padding:14px 0;border-top:1px solid #e8e2fa}
+
+#pwPanel{width:min(410px,94vw);border:0;border-radius:16px;color:#211c36;padding:26px;box-shadow:0 12px 60px #25144b30}
+#pwPanel::backdrop{background:#21123e88}
+#pwPanel label{display:block;font-weight:600;margin:14px 0}
+#pwPanel input{display:block;margin-top:6px;width:100%;font-size:16px}
+#pwHint{line-height:1.65;color:#625a79}
+#pwError,.appEdits button:last-child{color:#ac2446}
+#passwordMenu,.appEdits button{font-size:13px;padding:7px 9px}
+.dsCard .dsName{flex-wrap:wrap}.appEdits{gap:6px;margin-left:auto}
+#account{flex-wrap:wrap}
+@media(max-width:1300px){nav{gap:10px}nav #account{order:5;flex:1 0 100%;justify-content:flex-end;margin:0 0 8px}}
 </style>
-<body><div id="sync" role="status" style="position:fixed;top:8px;right:10px;z-index:99;background:white;color:#5524cb"></div><div id="login"><select id="loginLang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option></select><form id="loginForm" autocomplete="off">
+<body><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
+<label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
+<label><span id="newCaption"></span><input id="newPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+<label><span id="repeatCaption"></span><input id="repeatPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+<p id="pwError" role="alert"></p><div class="row"><button type="button" id="pwCancel"></button><button id="pwSave" class="primary"></button></div></form></dialog><div id="sync" role="status" style="position:fixed;top:8px;right:10px;z-index:99;background:white;color:#5524cb"></div><div id="login"><select id="loginLang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option></select><form id="loginForm" autocomplete="off">
 <div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path  d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg><div><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><h1 id="loginTitle">연맹원 로그인</h1></div></div>
 <div class="fields"><label for="userId" id="idLabel">아이디 · 닉네임</label><input id="userId" required autocomplete="off" autocapitalize="none" spellcheck="false">
 <label for="passwd" id="passLabel">비밀번호</label><input id="passwd" type="password" required autocomplete="off">
 <div id="loginError" role="alert"></div><button class="primary" id="submitLogin" type="submit">로그인</button></div></form></div>
-<div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="mapTab">시즌4 방어 배치</button><button id="desertTab">사막전</button><div id="account"><b id="currentName"></b><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option></select></nav></header>
+<div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="mapTab">시즌4 방어 배치</button><button id="desertTab">사막전</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option></select></nav></header>
 <main><div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path id="roof" d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg>
 <div><div class="tag">TIKI　/　SEASON 04</div><h1 id="title">연맹원 명단</h1><div class="stats" id="stats"></div></div></div>
 <section hidden id="noticePanel"><div class="row"><h2 id="noticeCount"></h2><button class="primary end" id="newPost"></button></div>
@@ -180,9 +195,9 @@ $('stats').innerHTML=(mapping?[[T(19),total],[T(18),93-total],[T(20),94-a.filter
 let rows=(mapping?mapPeople:data).map((m,j)=>({...m,id:j+1,p:a.indexOf(j+1)})).filter(m=>match(m)&&(mapping||!$('rank').value||$('rank').value==='R'+m.r))
 $('count').textContent=mapping?($('query').value?T(24)+' '+rows.length:T(25)):T(26)+' '+rows.length
 if(mapping){draw();return}
-$('head').innerHTML='<tr>'+Object.entries({id:T(27),n:T(28),r:T(29),h:T(30),t:T(31),p:T(32)}).map(([k,v])=>'<th><button style="padding:0;background:none;border:0" onclick="order(\''+k+'\')">'+v+(k===sort?(dir===1?' ↑':' ↓'):' ↕')+'</button></th>').join('')+'</tr>'
+$('head').innerHTML='<tr>'+Object.entries({id:T(27),n:T(28),r:T(29),h:T(30),t:T(31),p:T(32)}).map(([k,v])=>'<th><button style="padding:0;background:none;border:0" onclick="order(\''+k+'\')">'+v+(k===sort?(dir===1?' ↑':' ↓'):' ↕')+'</button></th>').join('')+(isAdmin()?'<th>'+L(14)+'</th>':'')+'</tr>'
 rows.sort((x,y)=>sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
-$('body').innerHTML=rows.map(m=>`<tr${m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.id}</td><td>${m.n}${m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">R${m.r}</i></td><td>${fmt(m.h)}</td><td>${fmt(m.t)}</td><td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td></tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
+$('body').innerHTML=rows.map(m=>`<tr${m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.id}</td><td>${m.n}${m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">R${m.r}</i></td><td>${fmt(m.h)}</td><td>${fmt(m.t)}</td><td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>${isAdmin()?'<td>'+(m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
 }
 function order(k){dir=k===sort?-dir:k==='n'||k==='id'?1:-1;sort=k;render()}
 function go(i,id){mapping=true;selected=i;switchTab(true);if(i>=0)focusSlot(i);else{$('query').value=data[id-1].n;render();$('hint').textContent=isAdmin()?T(34):T(18)}}
@@ -286,6 +301,77 @@ function loginLabels(){
  if($('app').hidden)document.title='TIKI · '+labels[0]
 }
 function cleanName(s){return s.normalize('NFC').trim().replace(/\s+/g,' ')}
+const accountStrings=[
+['비밀번호 변경','Change password','修改密码','เปลี่ยนรหัสผ่าน','Đổi mật khẩu'],
+['현재 비밀번호','Current password','当前密码','รหัสผ่านปัจจุบัน','Mật khẩu hiện tại'],
+['기존 관리자 비밀번호','Previous administrator password','原管理员密码','รหัสผ่านผู้ดูแลเดิม','Mật khẩu quản trị cũ'],
+['새 비밀번호','New password','新密码','รหัสผ่านใหม่','Mật khẩu mới'],
+['새 비밀번호 확인','Confirm new password','确认新密码','ยืนยันรหัสผ่านใหม่','Xác nhận mật khẩu mới'],
+['새 비밀번호를 8자 이상으로 설정해 주세요. 초기 비밀번호는 재사용할 수 없습니다.','Use at least 8 characters. Do not reuse the initial password.','请设置至少8位的新密码，不能使用初始密码。','ใช้ 8 ตัวอักษรขึ้นไป ห้ามใช้รหัสเริ่มต้นซ้ำ','Dùng ít nhất 8 ký tự. Không dùng lại mật khẩu ban đầu.'],
+['새 비밀번호가 일치하지 않습니다.','Passwords do not match.','两次密码不一致。','รหัสผ่านไม่ตรงกัน','Mật khẩu không khớp.'],
+['비밀번호가 변경됐습니다. 새 비밀번호로 다시 로그인하세요.','Password changed. Sign in again.','密码已修改，请重新登录。','เปลี่ยนแล้ว กรุณาเข้าสู่ระบบใหม่','Đã đổi mật khẩu. Hãy đăng nhập lại.'],
+['비밀번호 초기화','Reset password','重置密码','รีเซ็ตรหัสผ่าน','Đặt lại mật khẩu'],
+['해당 회원을 로그아웃하고 초기 비밀번호로 되돌릴까요?','Sign this member out and reset their password?','退出该成员的登录并重置密码？','ออกจากระบบสมาชิกและรีเซ็ตรหัสผ่านหรือไม่','Đăng xuất và đặt lại mật khẩu của thành viên này?'],
+['초기화 완료','Password reset','密码已重置','รีเซ็ตแล้ว','Đã đặt lại'],
+['신청 제외','Remove','移除报名','นำออก','Loại đăng ký'],
+['신청을 제외할까요?','Remove registration?','移除报名？','ยกเลิกการสมัครหรือไม่','Loại đăng ký?'],
+['조를 변경할까요?','Switch team?','更换队伍？','เปลี่ยนทีมหรือไม่','Đổi đội?'],
+['계정 관리','Account','账户管理','บัญชี','Tài khoản'],
+['계속하려면 초기 비밀번호를 변경하세요.','Change your initial password to continue.','请先修改初始密码。','กรุณาเปลี่ยนรหัสผ่านเริ่มต้น','Hãy đổi mật khẩu ban đầu.'],
+['기존 비밀번호를 확인해 주세요.','Verify your previous password.','请检查原密码。','ตรวจรหัสเดิม','Kiểm tra mật khẩu cũ.']]
+const L=i=>accountStrings[i][language]
+let setupOnly=false
+function showPassword(setup=false,proof=false){
+ setupOnly=setup
+ $('pwForm').reset()
+ $('pwTitle').textContent=L(0)
+ $('pwHint').textContent=(setup?L(15)+' ':'')+L(5)
+ $('currentBox').hidden=setup&&!proof
+ $('oldPw').required=!$('currentBox').hidden
+ $('oldCaption').textContent=L(proof?2:1)
+ $('newCaption').textContent=L(3);$('repeatCaption').textContent=L(4)
+ $('pwSave').textContent=L(0);$('pwCancel').textContent=T(10);$('pwError').textContent=''
+ $('pwPanel').showModal()
+}
+$('passwordMenu').onclick=()=>showPassword()
+$('pwPanel').onclose=()=>{
+ $('pwForm').reset()
+ if(setupOnly&&token){api('/logout',{}).catch(()=>{});token=''}
+ setupOnly=false
+}
+$('pwCancel').onclick=()=>$('pwPanel').close()
+$('pwForm').onsubmit=async e=>{
+ e.preventDefault()
+ if(pending)return
+ if($('newPw').value!==$('repeatPw').value){$('pwError').textContent=L(6);return}
+ pending=true;$('pwSave').disabled=$('pwCancel').disabled=true
+ try{
+  await api('/password',{current:$('oldPw').value,password:$('newPw').value})
+  token='';$('pwPanel').close();alert(L(7));endSession()
+ }catch(err){
+  if(err===401)return endSession()
+  $('pwError').textContent=err===422?L(5):err===403?L(16):S(2)
+ }finally{pending=false;$('pwSave').disabled=$('pwCancel').disabled=false}
+}
+$('pwPanel').oncancel=e=>{if(pending)e.preventDefault()}
+async function resetUser(id){
+ if(!isAdmin()||id===selfId||pending||!confirm(data[id-1].n+' · '+L(9)))return
+ pending=true
+ try{await api('/reset',{id});alert(data[id-1].n+' · '+L(10))}
+ catch(err){if(err===401)endSession();else alert(S(2))}
+ finally{pending=false}
+}
+function applicantActions(id,t){
+ if(!isAdmin()||ds.phase!==0)return ''
+ return '<div class="row appEdits"><button onclick="moveApp('+id+','+(1-t)+')">→ '+D(16-t)+'</button><button onclick="moveApp('+id+',-1)">'+L(11)+'</button></div>'
+}
+function moveApp(memberId,team){
+ if(!isAdmin()||ds.phase!==0||pending)return
+ const previous=ds.apps[memberId]
+ if(previous==null||!confirm(who(memberId)+' · '+(team===-1?L(12):D(15+previous)+' → '+D(15+team)+' · '+L(13))))return
+ writeShared('/apply',{week,team,memberId,previous})
+}
+
 let token='',version=0,pending=false,checking=false
 const apiRoot=window.TIKI_API||'/api'
 const syncText=[
@@ -351,6 +437,7 @@ $('loginForm').onsubmit=async e=>{
   $('passwd').value=''
   const session=await api('/login',input)
   token=session.token
+  if(session.setup){showPassword(true,session.verifyAdmin);return}
   hydrate(await api('/state?init=1'))
   selfId=session.id
   $('userId').value='';$('loginError').textContent=''
@@ -614,7 +701,7 @@ function dsRender(){
  }
  out+='<div class="row dsTop"><h2>'+D(desert-1)+'</h2></div>'
  if(desert===1){
- out+='<div class="dsGrid">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div>${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}<h3>${D(17)} · ${count(t)}</h3>${appIds(t).map(id=>'<div class="dsName '+(id===selfId?'own':'')+'">'+who(id)+'<small>R'+data[id-1].r+' · '+fmt(data[id-1].t)+'</small></div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
+ out+='<div class="dsGrid">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div>${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}<h3>${D(17)} · ${count(t)}</h3>${appIds(t).map(id=>'<div class="dsName '+(id===selfId?'own':'')+'">'+who(id)+'<small>R'+data[id-1].r+' · '+fmt(data[id-1].t)+'</small>'+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
  }else{
  out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}</button>`).join('')+ (!isAdmin()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+A(3)+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':'<button class="end" onclick="if(isAdmin()){editing=!editing;dsRender()}">'+D(editing?26:25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'
  const waiting=appIds(team).filter(id=>!ds.groups.flat(2).includes(id))
@@ -711,6 +798,7 @@ $('cancelPost').onclick=closePost
 
 
 function translate(){
+ $('passwordMenu').textContent=L(0)
  $('noticeTab').textContent=N(0)
  $('desertTab').textContent=W(0)
 

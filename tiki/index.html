@@ -144,7 +144,7 @@ nav{gap:14px}nav button{font-size:14px}nav strong{margin-right:4px}#save{display
 
 .matchTimes{display:grid;gap:4px;margin:10px 0 4px;color:#33275e;font-size:13px;font-weight:500;line-height:1.5;text-align:left}
 .matchTimes b{color:#602bd4;margin-right:5px;font-weight:600}
-.matchTimes>span:nth-child(2) b{color:#645980}
+.matchTimes>span:first-child b{color:#645980}
 .dsCard .matchTimes{background:#f6f3ff;border-radius:8px;padding:10px}
 .dsControls .primary .matchTimes,.dsControls .primary .matchTimes b{color:white}
 @media(max-width:700px){.matchTimes{font-size:12px}.matchTimes b{display:block}.dsControls .matchTimes b{display:inline}}
@@ -632,8 +632,8 @@ function matchSchedule(key,t){
  const start=matchTimes[key]?.[t]
  if(!start)return ''
  const instant=new Date(start)
- const zones=language===0?[['한국 시간','Asia/Seoul'],['서버 시간','Etc/GMT+2']]:
- [['Korea (KST)','Asia/Seoul'],['Server time','Etc/GMT+2'],['Pacific','America/Los_Angeles'],['Central','America/Chicago'],['Eastern','America/New_York']]
+ const zones=language===0?[['서버 시간','Etc/GMT+2'],['한국 시간','Asia/Seoul']]:
+ [['Server time','Etc/GMT+2'],['Korea (KST)','Asia/Seoul'],['Pacific','America/Los_Angeles'],['Eastern','America/New_York']]
  return '<span class="matchTimes">'+zones.map(([label,timeZone])=>{
  const fields=new Intl.DateTimeFormat('en-US',{timeZone,month:'numeric',day:'numeric',weekday:'short',hour:'numeric',minute:'2-digit',hour12:true,timeZoneName:'short'}).formatToParts(instant)
  const f=Object.fromEntries(fields.map(part=>[part.type,part.value]))

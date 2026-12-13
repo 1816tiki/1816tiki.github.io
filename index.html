@@ -196,7 +196,7 @@ let data=[]
 const words=[["연맹원 명단","Members","联盟成员","สมาชิกพันธมิตร","Thành viên"],["시즌4 방어 배치","Season 4 Defense","第4赛季防守布阵","แผนป้องกันซีซัน 4","Phòng thủ mùa 4"],["공용 데이터","Shared data","共享数据","ข้อมูลร่วม","Dữ liệu chung"],["닉네임 검색","Search by name","搜索昵称","ค้นหาชื่อ","Tìm theo tên"],["전체 등급","All ranks","全部等级","ทุกระดับ","Tất cả cấp bậc"],[],["실행 취소","Undo","撤销","เลิกทำ","Hoàn tác"],["초기화","Reset","重置","รีเซ็ต","Đặt lại"],[],["배치 해제","Unassign","移出阵位","นำออก","Gỡ vị trí"],["선택 취소","Cancel","取消","ยกเลิก","Hủy"],["두 자리를 차례로 누르거나 드래그하면 서로 바뀝니다.","Tap two positions or drag to swap.","依次点击两个位置或拖动即可交换。","แตะสองตำแหน่งหรือลากเพื่อสลับที่","Chạm hai vị trí hoặc kéo để hoán đổi."],["방어·점령팀","Defense & capture","防守与占领队","ทีมป้องกันและยึดพื้นที่","Đội phòng thủ và chiếm đóng"],["귀등탑","Lighthouse","灯塔","ประภาคาร","Hải đăng"],["연맹센터","Alliance Center","联盟中心","ศูนย์พันธมิตร","Trung tâm liên minh"],["부캐","Alt","小号","ตัวรอง","Acc phụ"],["조명","Light","照明","แสงสว่าง","Chiếu sáng"],["미입력","No data","未填写","ไม่มีข้อมูล","Chưa nhập"],["미배치","Unassigned","未布阵","ยังไม่จัด","Chưa xếp"],["배치 완료","Assigned","已布阵","จัดแล้ว","Đã xếp"],["빈자리","Vacant","空位","ที่ว่าง","Chỗ trống"],["전체 연맹원","Members","成员总数","สมาชิกทั้งหมด","Tổng thành viên"],["1군 투력 합계","Total T1 power","一队总战力","พลังรวมทีม 1","Tổng lực chiến đội 1"],["총 영웅 투력 입력","Hero power recorded","已录入英雄战力","บันทึกพลังฮีโร่แล้ว","Đã nhập lực chiến tướng"],["검색","Results","搜索结果","ผลการค้นหา","Kết quả"],["방어 배치도","Defense map","防守布阵图","แผนที่ป้องกัน","Sơ đồ phòng thủ"],["연맹원","Members","成员","สมาชิก","Thành viên"],["1군 순위","T1 rank","一队排名","อันดับทีม 1","Hạng đội 1"],["닉네임","Name","昵称","ชื่อ","Tên"],["등급","Rank","等级","ระดับ","Cấp bậc"],["총 영웅 투력","Total hero power","英雄总战力","พลังฮีโร่ทั้งหมด","Tổng lực chiến tướng"],["1군 투력","T1 power","一队战力","พลังทีม 1","Lực chiến đội 1"],["배치 좌표","Position","坐标","พิกัด","Tọa độ"],["검색 결과가 없습니다.","No results found.","没有找到结果。","ไม่พบผลลัพธ์","Không có kết quả."],["미배치 · 원하는 자리를 선택한 뒤 목록에서 이름을 지정하세요.","Select a position, then choose the name from the list.","请选择位置，然后从列表中选择成员。","เลือกตำแหน่งแล้วเลือกชื่อจากรายการ","Chọn vị trí rồi chọn tên trong danh sách."],["1레벨 자원 요새","Lv. 1 Resource Stronghold","1级资源要塞","ป้อมทรัพยากรระดับ 1","Pháo đài tài nguyên cấp 1"],["기지를 선택하세요","Select a base","请选择基地","เลือกฐาน","Chọn căn cứ"],["연맹원 지정 / 교환","Assign or swap a member","分配或交换成员","เลือกหรือสลับสมาชิก","Xếp hoặc đổi thành viên"],["자동 저장 실패","Autosave failed","自动保存失败","บันทึกอัตโนมัติไม่สำเร็จ","Lỗi tự lưu"],["이 파일의 처음 배치로 돌아갈까요?","Restore the original layout of this file?","恢复此文件的初始布局？","คืนค่าแผนผังเดิมของไฟล์นี้หรือไม่","Khôi phục sơ đồ ban đầu của tệp này?"],["화면 너비에 맞추기","Fit to width","适应宽度","พอดีความกว้าง","Vừa chiều rộng"]],langs=['ko','en']
 let language=0
 const T=i=>words[i][language]
-const $=id=>document.getElementById(id),fmt=x=>x?x.toLocaleString('en-US'):T(17),slots=[],initial=[],colors=['#187453','#b73641','#ffda56','#285abd'];
+const $=id=>document.getElementById(id),fmt=x=>x?(x/1e6).toFixed(2)+'M':T(17),slots=[],initial=[],colors=['#187453','#b73641','#ffda56','#285abd'];
 let mapPeople=[]
 const teamNames=[['그린 팀','레드 팀','옐로 팀','블루 팀'],['Green Team','Red Team','Yellow Team','Blue Team'],['绿队','红队','黄队','蓝队'],['ทีมเขียว','ทีมแดง','ทีมเหลือง','ทีมฟ้า'],['Đội xanh lá','Đội đỏ','Đội vàng','Đội xanh dương']]
 const towers=[[13,51],[13,26],[41,38],[38,13]]
@@ -290,12 +290,12 @@ $('csvCheck').onclick=()=>{
  reviewVersion=version
  const missing=data.filter(m=>!rows.some(x=>x.id===m.id))
  const label=trCSV('로그인 계정','Login account')
- const diff=(old,v)=>v==null||old===v?'—':(old?fmt(old)+' → ':'')+fmt(v)
+ const diff=(old,v,format=fmt)=>v==null||old===v?'—':(old?format(old)+' → ':'')+format(v)
  const html=rows.map(x=>{
   const old=data[x.id-1]
   const score=m=>['t','h'].reduce((s,k)=>s+(x[k]?(m[k]?Math.abs(m[k]-x[k])/x[k]:1):0),0)
   const choices=old?'':missing.slice().sort((a,b)=>score(a)-score(b)).map(m=>'<option value="'+m.id+'">'+escapeTeam(m.n)+' · '+fmt(m.t)+'</option>').join('')
-  return '<tr><td>'+escapeTeam(x.n)+'</td><td>'+(old?escapeTeam(old.n):'<select aria-label="'+label+'"><option value="-1">'+trCSV('보류','Skip')+'</option><option value="0">'+trCSV('신규 계정','New account')+'</option>'+choices+'</select>')+'</td><td>'+diff(old?.r,x.r)+'</td><td>'+diff(old?.t,x.t)+'</td><td>'+diff(old?.h,x.h)+'</td></tr>'
+  return '<tr><td>'+escapeTeam(x.n)+'</td><td>'+(old?escapeTeam(old.n):'<select aria-label="'+label+'"><option value="-1">'+trCSV('보류','Skip')+'</option><option value="0">'+trCSV('신규 계정','New account')+'</option>'+choices+'</select>')+'</td><td>'+diff(old?.r,x.r,r=>'R'+r)+'</td><td>'+diff(old?.t,x.t)+'</td><td>'+diff(old?.h,x.h)+'</td></tr>'
  }).join('')
  $('csvRows').innerHTML='<table><thead><tr><th>Name</th><th>'+label+'</th><th>Rank</th><th>T1</th><th>Total Hero Power</th></tr></thead><tbody>'+html+'</tbody></table>'
  reviewRows=rows
@@ -393,7 +393,7 @@ for(let k of ['chooser','clear','cancel'])$(k).hidden=selected<0||(!isAdmin()&&k
 $('chooser').innerHTML='<option value="">'+T(37)+'</option>'+mapPeople.map((m,i)=>[i+1,a.indexOf(i+1),m.n]).sort((x,y)=>x[1]-y[1]).map(([id,p,n])=>`<option value="${id}">${coord(p)} · ${n}</option>`).join('')
 $('board').innerHTML=bg+slots.map(({x,y,c},i)=>{
 let id=a[i],m=mapPeople[id-1],l=['13, 51','13, 26','41, 38','38, 13'].includes(coord(i))
-return `<button draggable="${isAdmin()}" data-i="${i}" ${id===selfId?'data-self="'+selfLabels[language][0]+'" aria-current="true"':''} class="seat zone${c} ${id===selfId?'mine':''} ${i<15?'team':''} ${l?'light':''} ${id?'':'blank'} ${selected===i?'picked':''} ${$('query').value&&m&&!match(m)?'dim':''}" style="${pos(x,y)}--c:${colors[c]}" title="${teamNames[language][c]+' · '+(m?m.n+(m.r?' · R'+m.r:'')+' · '+fmt(m.t):T(20))}"><span>${l?'♜ ':''}${id===94?'':id?'#'+positions[id]:''}</span><b>${m?.n||'＋ '+T(20)}</b><span>${m?.t?(m.t/1e6).toFixed(2)+'M':id===94?'—':''}</span><em>${coord(i)}</em></button>`
+return `<button draggable="${isAdmin()}" data-i="${i}" ${id===selfId?'data-self="'+selfLabels[language][0]+'" aria-current="true"':''} class="seat zone${c} ${id===selfId?'mine':''} ${i<15?'team':''} ${l?'light':''} ${id?'':'blank'} ${selected===i?'picked':''} ${$('query').value&&m&&!match(m)?'dim':''}" style="${pos(x,y)}--c:${colors[c]}" title="${teamNames[language][c]+' · '+(m?m.n+(m.r?' · R'+m.r:'')+' · '+fmt(m.t):T(20))}"><span>${l?'♜ ':''}${id===94?'':id?'#'+positions[id]:''}</span><b>${m?.n||'＋ '+T(20)}</b><span>${m?.t?fmt(m.t):id===94?'—':''}</span><em>${coord(i)}</em></button>`
 }).join('')
 resize()
 fitNames()
@@ -993,7 +993,7 @@ function dsRender(){
  const choices=free.map(id=>'<option value="'+id+'">'+(ds.apps[id]!=null?D(15+ds.apps[id])+' · ':'')+who(id)+'</option>').join('')
  out+='<div class="dsBoard">'+g.map((r,k)=>{
  const active=r.filter(Boolean),power=active.reduce((s,id)=>s+(dsPeople[id-1].h||0),0),missing=active.some(id=>!dsPeople[id-1].h)
- return `<article class="facility f${k} ${r.includes(selfId)?'home':''}"><h3>${D(k+2)}</h3>${r.map((id,j)=>editing?`<select aria-label="${D(k+2)} ${j+1}" onchange="dsAssign(${k},${j},Number(this.value))"><option value="0">—</option>${id?'<option selected value="'+id+'">'+who(id)+'</option>':''}${choices}</select>`:`<div class="dsName ${id===selfId?'own':''}">${who(id)}${id===selfId?'<i>'+selfLabels[language][0]+'</i>':[94,95].includes(id)?'<small>'+D(36)+'</small>':''}</div>`).join('')}<small>${notes[k]}</small>${active.length&&k!==12?'<b>THP · '+(missing?'—':(power/1e6).toFixed(1)+' M')+'</b>':''}</article>`
+ return `<article class="facility f${k} ${r.includes(selfId)?'home':''}"><h3>${D(k+2)}</h3>${r.map((id,j)=>editing?`<select aria-label="${D(k+2)} ${j+1}" onchange="dsAssign(${k},${j},Number(this.value))"><option value="0">—</option>${id?'<option selected value="'+id+'">'+who(id)+'</option>':''}${choices}</select>`:`<div class="dsName ${id===selfId?'own':''}">${who(id)}${id===selfId?'<i>'+selfLabels[language][0]+'</i>':[94,95].includes(id)?'<small>'+D(36)+'</small>':''}</div>`).join('')}<small>${notes[k]}</small>${active.length&&k!==12?'<b>THP · '+(missing?'—':fmt(power))+'</b>':''}</article>`
  }).join('')+'</div>'
  }
  if(isAdmin()&&desert===1&&ds.phase===0)out+='<p><button class="primary" onclick="changePhase(1)" '+(Object.keys(ds.apps).length?'':'disabled')+'>'+P(3)+'</button></p>'

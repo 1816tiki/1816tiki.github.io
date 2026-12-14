@@ -241,6 +241,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 @media(max-width:480px){.lineSlot{padding:2px}.moveHandle{font-size:11px;padding:4px 2px;gap:3px}.lineSlot select{width:25px}.moveHandle .grip{padding-right:2px}}
 .deadline{display:block;color:#5e5673;font-size:13px;line-height:1.6;font-weight:500;letter-spacing:0}.timer{display:block;color:#602bd4;font-variant-numeric:tabular-nums}.timer[data-ended=true]{color:#ac3148}#deadlineEdit{margin:10px 0 15px;padding:10px 14px;background:#f6f3ff;border-radius:10px}#deadlineEdit summary{color:#5427c8;font-weight:700;cursor:pointer}#deadlineEdit form{margin-top:10px}#deadlineEdit input{max-width:100%}.weekRow strong{display:block}.weekRow .deadline{margin-top:10px}.lineSlot select{appearance:none;background:#f3f0fc;text-align:center}
 .rivalGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.rivalBox{border:1px solid #e4def3;border-radius:10px;padding:12px;overflow-wrap:anywhere}.rivalBox summary,#rivalDialog summary{cursor:pointer;color:#5327bb;font-weight:bold}.rivalBody{padding-top:10px;font-size:13px}.rivalLine{display:grid;grid-template-columns:20px 1.4fr 1fr 1fr 1fr;gap:5px;padding:8px 0;border-bottom:1px solid #eeeaf8;align-items:center}.rivalBody button{margin-top:12px}#rivalDialog{width:min(720px,96vw);border:0;border-radius:14px;color:#281b48;padding:18px}#rivalDialog::backdrop{background:#19113770}#rivalDialog details{margin:14px 0}#rivalCsv{width:100%}.rivalInputs{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:5px;margin:6px 0;font-size:13px;overflow-wrap:anywhere}.rivalInputs>*{width:100%;min-width:0;padding:7px 4px}#rivalError{color:#a72946}@media(max-width:860px){.rivalGrid{grid-template-columns:1fr}.rivalLine{font-size:12px;grid-template-columns:16px 1.2fr .9fr 1fr 1fr}}@media(max-width:540px){#rivalDialog{padding:12px}#rivalFields .rivalInputs{grid-template-columns:1fr 1fr;background:#f4f1fc;padding:8px;border-radius:8px}#rivalName{max-width:100%}}
+.allianceFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.allianceFields label{font-size:13px;font-weight:600;color:#5a5170}.allianceFields input{display:block;width:100%;min-width:0;margin-top:5px;padding:10px;font-size:14px}#newWeek details{width:100%;border:1px solid #e6e1f2;padding:12px;border-radius:10px}#newWeek summary{cursor:pointer;color:#5928ce;font-weight:600}.allianceSummary{display:block;margin-top:7px;color:#675f7d;font-size:13px;font-weight:400;overflow-wrap:anywhere}.allianceSummary b{color:#5024b7}#rivalForm h3{font-size:15px;margin:19px 0 6px}#rivalForm p{font-size:13px;margin:5px 0}@media(max-width:420px){.allianceFields{gap:8px}.allianceFields input{font-size:13px;padding:8px}.allianceFields label:last-child{grid-column:1/-1}}
 </style>
 <body><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -1231,7 +1232,9 @@ function addWeek(event){
  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return
  const key=month+'-'+$('dsNum').value
  if(weeks[key]){$('weekError').textContent=W(7);return}
- weeks[key]={rivals:['dsA','dsB'].map(id=>escapeTeam($(id).value.trim())),ds:emptyBattle()}
+ let alliances
+ try{alliances=['dsA','dsB'].map(id=>readAlliance(id,true))}catch{$('weekError').textContent=AL(4);return}
+ weeks[key]={rivals:alliances.map(allianceTitle),ds:{...emptyBattle(),alliances}}
  saveWeeks();selectWeek(key)
 }
 let serverOffset=0
@@ -1245,18 +1248,62 @@ const rivalCopy=[
  ['對手','編輯對手','暫無資料','一隊戰力排名 · 輸入數字或M','匯入 CSV 前10名','檢查暱稱和一隊戰力，暱稱不可重複。','儲存該組對手資料？']
 ]
 const R=i=>rivalCopy[language][i]
+const allianceLabels=[
+ ['서버명','연맹명','연맹 인원수','총전투력','연맹명과 인원수, 총전투력을 확인하세요.'],
+ ['Server','Alliance name','Members','Total power','Check alliance name, member count and total power.'],
+ ['服务器','同盟名称','同盟人数','总战力','请检查同盟名称、人数和总战力。'],
+ ['เซิร์ฟเวอร์','ชื่อพันธมิตร','จำนวนสมาชิก','พลังรบรวม','ตรวจชื่อ จำนวนสมาชิกและพลังรบรวม'],
+ ['Máy chủ','Tên liên minh','Số thành viên','Tổng lực chiến','Kiểm tra tên, số thành viên và tổng lực chiến.'],
+ ['Servidor','Aliança','Membros','Poder total','Confira o nome, o número de membros e o poder total.'],
+ ['伺服器','同盟名稱','同盟人數','總戰力','請檢查同盟名稱、人數和總戰力。']
+]
+const AL=i=>allianceLabels[language][i]
+function allianceFields(prefix){
+ return '<div class="allianceFields">'+['Server','Name','Count','Power'].map((key,i)=>'<label>'+AL(i)+'<input id="'+prefix+key+'" '+['maxlength="48"','maxlength="48"','type="number" min="1" step="1" inputmode="numeric"','maxlength="32" placeholder="12500M / 12.5B"'][i]+'></label>').join('')+'</div>'
+}
+function readAlliance(prefix,optional=false){
+ const [server,name,count,raw]=['Server','Name','Count','Power'].map(k=>$(prefix+k).value.trim())
+ if(optional&&!server&&!name&&!count&&!raw)return null
+ if(!name||/[<>]/.test(server+name)||count&&(!/^\d+$/.test(count)||!Number.isSafeInteger(+count)||+count<1))throw Error()
+ let total=null
+ if(raw){
+  const parts=raw.match(/^(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d+))?\s*([MB])?$/i)
+  if(!parts)throw Error()
+  const zeros=({M:6,B:9})[parts[3]?.toUpperCase()]||0,decimal=parts[2]||''
+  if(decimal.length>zeros)throw Error()
+  total=Number(parts[1].replaceAll(',','')+decimal.padEnd(zeros,'0'))
+  if(!Number.isSafeInteger(total)||total<1)throw Error()
+ }
+ return {server,name,count:count?Number(count):null,total}
+}
+function allianceInfo(item,t){
+ if(item.ds.alliances?.[t])return item.ds.alliances[t]
+ const text=(item.rivals[t]||'').replace(/^—$/,'').replaceAll('&quot;','"').replaceAll('&amp;','&')
+ const parts=text.match(/^(#?\d+)\s+(.+)$/)
+ return {server:parts?.[1]||'',name:parts?.[2]||text,count:null,total:null}
+}
+function allianceTitle(info){
+ return info?escapeTeam([info.server,info.name].filter(Boolean).join(' ')):'—'
+}
+function allianceSummary(item,t){
+ const info=allianceInfo(item,t)
+ if(!info.count&&!info.total)return ''
+ return '<span class="allianceSummary">'+AL(2)+' <b>'+(info.count||'—')+'</b> · '+AL(3)+' <b>'+(info.total?fmt(info.total):'—')+'</b></span>'
+}
 function opponentPanel(){
  return '<div class="rivalGrid">'+[0,1].map(t=>{
   const list=ds.scouts?.[t]||[]
-  return '<details class="rivalBox"><summary>'+D(15+t)+' · '+R(0)+' · '+(rivals[t]||'—')+' · TOP 10</summary><div class="rivalBody">'+(list.length?'<div class="rivalLine"><b>#</b><b>'+T(28)+'</b><b>'+unitLabels[language][0]+'</b><b>'+T(31)+'</b><b>'+T(30)+'</b></div>'+list.map((m,i)=>'<div class="rivalLine"><b>'+(i+1)+'</b><span>'+escapeTeam(m.n)+'</span><span>'+unitText(m.unit)+'</span><b>'+fmt(m.t)+'</b><span>'+fmt(m.h)+'</span></div>').join(''):'<p>'+R(2)+'</p>')+(isAdmin()?'<button type="button" onclick="editOpponent('+t+')">'+R(1)+'</button>':'')+'</div></details>'
+  return '<details class="rivalBox"><summary>'+D(15+t)+' · '+R(0)+' · '+(rivals[t]||'—')+' · TOP 10'+allianceSummary(weeks[week],t)+'</summary><div class="rivalBody">'+(list.length?'<div class="rivalLine"><b>#</b><b>'+T(28)+'</b><b>'+unitLabels[language][0]+'</b><b>'+T(31)+'</b><b>'+T(30)+'</b></div>'+list.map((m,i)=>'<div class="rivalLine"><b>'+(i+1)+'</b><span>'+escapeTeam(m.n)+'</span><span>'+unitText(m.unit)+'</span><b>'+fmt(m.t)+'</b><span>'+fmt(m.h)+'</span></div>').join(''):'<p>'+R(2)+'</p>')+(isAdmin()?'<button type="button" onclick="editOpponent('+t+')">'+R(1)+'</button>':'')+'</div></details>'
  }).join('')+'</div>'
 }
 let opponentIndex=0
 function editOpponent(t){
  if(!isAdmin()||!week||pending||originalGroups&&!leaveLineup())return
  opponentIndex=t
- $('rivalDialog').innerHTML='<form id="rivalForm"><h2>'+D(15+t)+' · '+R(1)+'</h2><p>'+R(3)+'</p><label>'+R(0)+' <input maxlength="48" id="rivalName" required></label><details><summary>CSV</summary><textarea id="rivalCsv" rows="4" placeholder="Name,T1 type,T1 power,Total Hero Power"></textarea><button type="button" id="rivalLoad">'+R(4)+'</button></details><div class="rivalInputs"><b>'+T(28)+'</b><b>'+unitLabels[language][0]+'</b><b>'+T(31)+'</b><b>'+T(30)+'</b></div><div id="rivalFields"></div><p id="rivalError" role="alert"></p><div class="row"><button class="end" type="button" id="cancelRival">'+T(10)+'</button><button class="primary">'+N(5)+'</button></div></form>'
- $('rivalName').value=(rivals[t]||'').replace(/^—$/,'').replaceAll('&quot;','"').replaceAll('&amp;','&')
+ $('rivalDialog').innerHTML='<form id="rivalForm"><h2>'+D(15+t)+' · '+R(1)+'</h2>'+allianceFields('rival')+'<h3>TOP 10</h3><p>'+R(3)+'</p><details><summary>CSV</summary><textarea id="rivalCsv" rows="4" placeholder="Name,T1 type,T1 power,Total Hero Power"></textarea><button type="button" id="rivalLoad">'+R(4)+'</button></details><div class="rivalInputs"><b>'+T(28)+'</b><b>'+unitLabels[language][0]+'</b><b>'+T(31)+'</b><b>'+T(30)+'</b></div><div id="rivalFields"></div><p id="rivalError" role="alert"></p><div class="row"><button class="end" type="button" id="cancelRival">'+T(10)+'</button><button class="primary">'+N(5)+'</button></div></form>'
+ const info=allianceInfo(weeks[week],t)
+ $('rivalName').value=info.name;$('rivalName').required=true
+ $('rivalServer').value=info.server;$('rivalCount').value=info.count||'';$('rivalPower').value=info.total||''
  function populate(rows){
   $('rivalFields').replaceChildren()
   for(let i=0;i<10;i++){
@@ -1283,7 +1330,9 @@ function editOpponent(t){
 async function saveOpponent(e){
  e.preventDefault()
  if(!isAdmin()||pending||!week)return
- const t=opponentIndex,seen=new Set(),rows=[],name=$('rivalName').value.trim()
+ const t=opponentIndex,seen=new Set(),rows=[]
+ let info
+ try{info=readAlliance('rival')}catch{$('rivalError').textContent=AL(4);return}
  function power(value){
   if(!value)return null
   const v=value.replaceAll(',','')
@@ -1293,7 +1342,7 @@ async function saveOpponent(e){
   return n
  }
  try{
-  if(!name||/[<>]/.test(name))throw Error()
+
   for(const row of $('rivalFields').children){
    const [n,unit,t1,h]=Array.from(row.children,x=>x.value.trim())
    if(!n&&!unit&&!t1&&!h)continue
@@ -1304,7 +1353,9 @@ async function saveOpponent(e){
  }catch{$('rivalError').textContent=R(5);return}
  if(!confirm(R(6)))return
  const next=JSON.parse(JSON.stringify(weeks)),item=next[week]
- item.rivals[t]=escapeTeam(name)
+ item.ds.alliances??=[null,null]
+ item.ds.alliances[t]=info
+ item.rivals[t]=allianceTitle(info)
  item.ds.scouts??=[[],[]]
  item.ds.scouts[t]=rows.sort((a,b)=>b.t-a.t)
  $('rivalDialog').close()
@@ -1530,7 +1581,7 @@ function weekList(){
  const keys=Object.keys(weeks).sort().reverse()
  $('stats').innerHTML=''
  $('desert').innerHTML=`<div class="row dsTop"><h2>${W(1)} · ${keys.length}</h2>${isAdmin()?`<button class="primary end" onclick="$('newWeek').hidden=!$('newWeek').hidden">＋ ${W(2)}</button>`:''}</div>${isAdmin()?`<form hidden id="newWeek" class="row" onsubmit="addWeek(event)"><input id="dsMonth" type="month" required value="${keys[0].slice(0,7)}"><select id="dsNum">${[1,2,3,4,5].map(i=>'<option value="'+i+'">'+W(11)+' '+i+'</option>').join('')}</select>
- <input id="dsA" maxlength="48" placeholder="${D(15)} · ${W(6)}"><input id="dsB" maxlength="48" placeholder="${D(16)} · ${W(6)}"><button class="primary">${W(2)}</button><span id="weekError" role="alert"></span></form>`:''}`+
+ <details><summary>${D(15)} · ${W(6)}</summary>${allianceFields("dsA")}</details><details><summary>${D(16)} · ${W(6)}</summary>${allianceFields("dsB")}</details><button class="primary">${W(2)}</button><span id="weekError" role="alert"></span></form>`:''}`+
  [true,null,false].map(state=>{
  const open=state!==false
  const matches=keys.filter(key=>{const d=weeks[key].ds;return (d.phase!==0?false:expired(d)?null:true)===state})
@@ -1540,7 +1591,7 @@ function weekList(){
  const item=weeks[key],d=item.ds
  return '<button class="weekRow" onclick="selectWeek(\''+key+'\')"><strong>'+weekTitle(key)+deadlineView(d)+'</strong>'+d.groups.map((g,t)=>{
  const ids=data.map((m,i)=>i+1).filter(id=>d.apps[id]===t&&!barred(id,key))
- return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+matchSchedule(key,t)+'<small>'+(open?D(17)+' '+ids.length:D(24)+' '+g.slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?signupStats(ids):'')+'</span>'
+ return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+allianceSummary(item,t)+matchSchedule(key,t)+'<small>'+(open?D(17)+' '+ids.length:D(24)+' '+g.slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?signupStats(ids):'')+'</span>'
  }).join('')+'<b>'+W(open?5:4)+' →</b></button>'
  }).join('')
  }).join('')+'<p class="dsNote">'+(dsFailed?D(37):W(10))+'</p>'

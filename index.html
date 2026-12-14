@@ -166,6 +166,42 @@ html[lang="en"] .dsControls button:has(.matchTimes){flex:1 1 260px}
 #mapSwitch:checked:before{transform:translateX(22px)}
 nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{column-gap:14px}html:not(:lang(ko)) .stats{flex-wrap:wrap} @media(max-width:700px){nav button{overflow-wrap:anywhere;font-size:13px}#lang{max-width:100%}.stats div{min-width:0}.stats span{height:auto!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}} #unitStats{padding:0 20px 16px;gap:9px}.unit{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:600;border-radius:9px;background:#f1eff8;color:#544d67;padding:5px 9px}.unit.Tank{background:#e1f5ef;color:#116046}.unit.Aircraft{background:#e7efff;color:#254caa}.unit.Missile{background:#ffedef;color:#a32949}button.unit{border:1px solid transparent;padding:8px 12px;font-size:13px}button.unit[aria-pressed=true]{outline:2px solid #622ee6}button.unit:hover{border-color:#9468eb}#list td,#list th{padding-inline:14px}@media(max-width:700px){#unitStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));padding-inline:10px}button.unit{white-space:normal;justify-content:center;font-size:12px;padding:8px 3px}}
 .unitIcon{fill:#602ddb;pointer-events:none;width:21px;height:21px;display:inline-block;vertical-align:middle;flex:none;object-fit:contain}.unit .unitIcon{width:23px;height:23px}.seat .unitIcon{width:16px;height:16px;vertical-align:middle;fill:#f2eaff}.seat.zone2 .unitIcon{fill:#5122be}.dsName .unitIcon,.applicant .unitIcon{width:18px;height:18px}#desertTab{max-width:225px;white-space:normal;line-height:1.28;text-wrap:balance}@media(max-width:700px){#desertTab{max-width:100%;height:auto;min-height:48px;padding-block:6px}} .signupStats{display:block;margin:10px 0 14px;padding:10px;border-radius:10px;background:#f6f4fc;color:#52496c;font-size:13px;font-weight:500}.signupAvg,.signupType{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.signupAvg em{font-style:normal;font-size:16px;color:#5424ce;font-weight:700}.signupBar{height:6px;display:flex;overflow:hidden;border-radius:5px;background:#e7e3f1;margin:9px 0}.signupType{margin-top:5px;font-variant-numeric:tabular-nums}.signupType>span{display:flex;align-items:center;gap:5px}.signupType .unitIcon{width:18px;height:18px}.signupType>span:first-child{border-left:3px solid var(--shade);padding-left:5px}.signupType>span:last-child{white-space:nowrap;margin-left:auto;font-weight:600}.signupType em{font-style:normal;color:#6e6486;min-width:48px;text-align:right}@media(max-width:630px){.weekRow:has(.signupStats){grid-template-columns:1fr}}#body .unit{background:transparent;color:#5325bc;padding:0;font-size:14px;gap:9px;vertical-align:middle}#body td:nth-child(6),#head th:nth-child(6){text-align:left}#body td:nth-child(6){padding-block:9px}#unitStats button.unit{background:#f6f3ff;color:#5129ad;border:0}#unitStats button.unit[aria-pressed=true]{background:#eae2ff} .appNo{display:inline-block;flex:none;min-width:2ch;text-align:right;font-size:13px;font-weight:700;color:#6342b5;font-variant-numeric:tabular-nums}.appPerson{display:flex;flex:1;min-width:0;align-items:center;flex-wrap:wrap;gap:3px 10px;justify-content:space-between;overflow-wrap:anywhere}.appPerson>span:first-child{white-space:pre-wrap}.appInfo{font-size:12px;font-weight:500;color:#61577b;font-variant-numeric:tabular-nums}.dsCard .signupRow,.facility .dsName,.applicant{gap:8px;text-align:left}.applicant{display:flex;align-items:center;width:100%;padding:6px}.applicant.myApp .appInfo,.applicant.myApp .appNo{color:inherit}.appNames .appInfo,.facility .appInfo{font-size:11px}.facility .appPerson{align-items:flex-start;flex-direction:column}.facility .dsName{padding-inline:5px}.attLine .appPerson{flex-direction:column;align-items:flex-start}@media(max-width:540px){.signupRow .appPerson{flex-direction:column;align-items:flex-start}.signupRow .appEdits{max-width:100%}}
+#waiting{background:#fff;border:1px dashed #a28edb;border-radius:12px;margin:12px 0;padding:12px;color:#5525b9}
+#waiting.over{background:#ece4ff;outline:2px solid #7044d8}
+.queueList{display:flex;gap:7px;flex-wrap:wrap;max-height:148px;overflow:auto}
+.queueList button{margin-top:6px;padding:7px 10px;font-size:13px;cursor:grab}
+.queueList button[aria-pressed=true]{background:#5d2de6;color:white}
+#status select{max-width:100%}
+#board .seat.zone2:not(.blank){color:white;background:#996600}
+#board .seat.zone2 .unitIcon{fill:white}
+#board .seat.zone2.blank{color:#664000}
+#mobileSort{display:none}
+@media(max-width:1000px){
+#list table,#list tbody{display:block;width:100%;min-width:0}
+#list #head{display:none}
+#mobileSort{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+#sortField{min-width:0;max-width:100%}
+#filters{flex-wrap:wrap;min-width:0;max-width:100%}
+#list #body tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:9px 8px;padding:14px 16px;border-top:1px solid #ede9f5}
+#list #body tr.mine{background:#efe9ff;box-shadow:inset 4px 0 #5d2de6}
+#list #body tr td{padding:0;border:none;box-shadow:none;width:auto;white-space:normal;overflow-wrap:anywhere;text-align:left;min-width:0;background:transparent}
+#list #body td:nth-child(1){font-size:12px}
+#list #body td:nth-child(1):not([colspan])::before{content:'#'}
+#list #body td:nth-child(2){white-space:pre-wrap}
+#list #body td:nth-child(6){grid-area:1/4}
+#list #body td:nth-child(4){grid-area:2/1/3/3}
+#list #body td:nth-child(5){grid-area:2/3/3/5;text-align:right}
+#list #body td[data-caption]::before{content:attr(data-caption);display:block;font-size:11px;font-weight:500;color:#726985;margin-bottom:3px}
+#list #body td:nth-child(7){grid-column:1/3}
+#list #body td:nth-child(8){grid-column:3/5;text-align:right}
+#list #body td button{white-space:normal;max-width:100%;font-size:12px}
+#list #body td[colspan]{grid-column:1/-1}
+#list #body .unit{font-size:13px;white-space:normal}
+#regular .tools>*{max-width:100%}
+#unitStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#unitStats button{flex-wrap:wrap;overflow-wrap:anywhere;min-width:0}
+#regular .tools{gap:10px;padding:14px}
+}
 </style>
 <body><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -189,16 +225,16 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 <p role="status" id="csvMsg"></p><div id="csvRows" style="overflow:auto;max-height:50vh"></div></div></section><section hidden id="noticePanel"><div class="row"><h2 id="noticeCount"></h2><button class="primary end" id="newPost"></button></div>
 <small id="noticeStorage"></small>
 <form hidden id="postForm"><input id="postTitle" maxlength="140" required><textarea id="postBody" rows="7" maxlength="12000" required></textarea><div class="row"><span id="postError" role="alert"></span><button type="button" id="cancelPost" class="end"></button><button id="savePost" class="primary"></button></div></form><div id="posts"></div></section>
-<section id="desert" hidden></section><section id="regular"><div class="row tools"><h2 id="count"></h2><label id="dateBox" class="row"><b id="dateTitle"></b><select id="updated" style="color:#5223bf;font-weight:600;background-color:#f7f5ff"></select></label><button id="findMe" hidden></button><input id="query" class="end" type="search" placeholder="닉네임 검색" aria-label="닉네임 검색"><div class="row" id="filters"><select id="rank"><option value="">전체 등급</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select></div>
+<section id="desert" hidden></section><section id="regular"><div class="row tools"><h2 id="count"></h2><label id="dateBox" class="row"><b id="dateTitle"></b><select id="updated" style="color:#5223bf;font-weight:600;background-color:#f7f5ff"></select></label><button id="findMe" hidden></button><input id="query" class="end" type="search" placeholder="닉네임 검색" aria-label="닉네임 검색"><div class="row" id="filters"><select id="rank"><option value="">전체 등급</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select><div id="mobileSort"><select id="sortField"></select><button id="direction"></button></div></div>
 <div class="row" id="maptools" hidden><button id="minus">−</button><button id="zoom"></button><button id="plus">＋</button><button id="undo">실행 취소</button><button id="reset">초기화</button></div></div>
 <div class="row" id="unitStats"></div><div class="scroll" id="list"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
-<div id="map" hidden><div id="status"><div class="row"><b id="hint"></b><select id="chooser"></select><button id="clear">배치 해제</button><button id="cancel">선택 취소</button></div><small id="legend">두 자리를 차례로 누르거나 드래그하면 서로 바뀝니다.　🔴 방어·점령팀　🟨 귀등탑　🟪 연맹센터　🟩 TIKL 부캐　·　조명 25 × 25</small><div id="teams"></div></div><div id="viewport"><div id="wrap"><div id="board"></div></div></div></div></section></main></div>
+<div id="map" hidden><div id="status"><div class="row"><b id="hint"></b><select id="chooser"></select><button id="clear">배치 해제</button><button id="cancel">선택 취소</button></div><small id="legend">두 자리를 차례로 누르거나 드래그하면 서로 바뀝니다.　🔴 방어·점령팀　🟨 귀등탑　🟪 연맹센터　🟩 TIKL 부캐　·　조명 25 × 25</small><div id="teams"></div><div id="waiting" hidden></div></div><div id="viewport"><div id="wrap"><div id="board"></div></div></div></div></section></main></div>
 <script src="./config.js"></script><script>
 let data=[]
 const words=[["연맹원 명단","Members","同盟成员","สมาชิกพันธมิตร","Thành viên"],["시즌4 방어 배치","Season 4 Defense","第4赛季防守布阵","แผนป้องกันซีซัน 4","Phòng thủ mùa 4"],["공용 데이터","Shared data","共享数据","ข้อมูลร่วม","Dữ liệu chung"],["닉네임 검색","Search by name","搜索昵称","ค้นหาชื่อ","Tìm theo tên"],["전체 등급","All ranks","全部等级","ทุกระดับ","Tất cả cấp bậc"],[],["실행 취소","Undo","撤销","เลิกทำ","Hoàn tác"],["초기화","Reset","重置","รีเซ็ต","Đặt lại"],[],["배치 해제","Unassign","移出阵位","นำออก","Gỡ vị trí"],["선택 취소","Cancel","取消","ยกเลิก","Hủy"],["두 자리를 차례로 누르거나 드래그하면 서로 바뀝니다.","Tap two positions or drag to swap.","依次点击两个位置或拖动即可交换。","แตะสองตำแหน่งหรือลากเพื่อสลับที่","Chạm hai vị trí hoặc kéo để hoán đổi."],["방어·점령팀","Defense & capture","防守与占领队","ทีมป้องกันและยึดพื้นที่","Đội phòng thủ và chiếm đóng"],["귀등탑","Lighthouse","灯塔","ประภาคาร","Hải đăng"],["연맹센터","Alliance Center","同盟中心","ศูนย์พันธมิตร","Trung Tâm Liên Minh"],["부캐","Alt","小号","ตัวรอง","Acc phụ"],["조명","Light","照明","แสงสว่าง","Chiếu sáng"],["미입력","No data","未填写","ไม่มีข้อมูล","Chưa nhập"],["미배치","Unassigned","未布阵","ยังไม่จัด","Chưa xếp"],["배치 완료","Assigned","已布阵","จัดแล้ว","Đã xếp"],["빈자리","Vacant","空位","ที่ว่าง","Chỗ trống"],["전체 연맹원","Members","成员总数","สมาชิกทั้งหมด","Tổng thành viên"],["1군 투력 합계","Total T1 power","一队总战力","พลังรวมทีม 1","Tổng lực chiến đội 1"],["총 영웅 투력 입력","Hero power recorded","已录入英雄战力","บันทึกพลังฮีโร่แล้ว","Đã nhập lực chiến tướng"],["검색","Results","搜索结果","ผลการค้นหา","Kết quả"],["방어 배치도","Defense map","防守布阵图","แผนที่ป้องกัน","Sơ đồ phòng thủ"],["연맹원","Members","成员","สมาชิก","Thành viên"],["1군 순위","T1 rank","一队排名","อันดับทีม 1","Hạng đội 1"],["닉네임","Name","昵称","ชื่อ","Tên"],["등급","Rank","等级","ระดับ","Cấp bậc"],["총 영웅 투력","Total hero power","英雄总战力","พลังฮีโร่ทั้งหมด","Tổng lực chiến tướng"],["1군 투력","T1 power","一队战力","พลังทีม 1","Lực chiến đội 1"],["배치 좌표","Position","坐标","พิกัด","Tọa độ"],["검색 결과가 없습니다.","No results found.","没有找到结果。","ไม่พบผลลัพธ์","Không có kết quả."],["미배치 · 원하는 자리를 선택한 뒤 목록에서 이름을 지정하세요.","Select a position, then choose the name from the list.","请选择位置，然后从列表中选择成员。","เลือกตำแหน่งแล้วเลือกชื่อจากรายการ","Chọn vị trí rồi chọn tên trong danh sách."],["1레벨 자원 요새","Lv. 1 Resource Stronghold","1级资源要塞","ป้อมทรัพยากรระดับ 1","Pháo đài tài nguyên cấp 1"],["기지를 선택하세요","Select a base","请选择基地","เลือกฐาน","Chọn căn cứ"],["연맹원 지정 / 교환","Assign or swap a member","分配或交换成员","เลือกหรือสลับสมาชิก","Xếp hoặc đổi thành viên"],["자동 저장 실패","Autosave failed","自动保存失败","บันทึกอัตโนมัติไม่สำเร็จ","Lỗi tự lưu"],["이 파일의 처음 배치로 돌아갈까요?","Restore the original layout of this file?","恢复此文件的初始布局？","คืนค่าแผนผังเดิมของไฟล์นี้หรือไม่","Khôi phục sơ đồ ban đầu của tệp này?"],["화면 너비에 맞추기","Fit to width","适应宽度","พอดีความกว้าง","Vừa chiều rộng"]],langs=['ko','en','zh-CN','th','vi','pt-BR','zh-HK']
 let language=0
 const T=i=>words[i][language]
-const $=id=>document.getElementById(id),fmt=x=>x?(x/1e6).toFixed(2)+'M':T(17),slots=[],initial=[],colors=['#187453','#b73641','#ffda56','#285abd'];
+const $=id=>document.getElementById(id),fmt=x=>x?(x/1e6).toFixed(2)+'M':T(17),slots=[],initial=[],colors=['#187453','#b73641','#996600','#285abd'];
 let mapPeople=[]
 const teamNames=[['그린 팀','레드 팀','옐로 팀','블루 팀'],['Green Team','Red Team','Yellow Team','Blue Team'],['绿队','红队','黄队','蓝队'],['ทีมเขียว','ทีมแดง','ทีมเหลือง','ทีมฟ้า'],['Đội xanh lá','Đội đỏ','Đội vàng','Đội xanh dương']]
 const towers=[[13,51],[13,26],[41,38],[38,13]]
@@ -224,7 +260,7 @@ function syncAccess(){
  $('settingsTab').textContent=settingsLabel()
  $('mapTab').hidden=!mapAccess()
  if(!mapAccess()){
-  selected=-1
+  waitingId=0;$('waiting').replaceChildren();selected=-1
   for(const id of ['board','chooser','teams','hint','body','head'])$(id).innerHTML=''
   if(sort==='p'){sort='t';dir=-1}
  }
@@ -435,13 +471,18 @@ if(!mapping&&!loadingDay){
 }
 if(mapping){draw();return}
 $('head').innerHTML='<tr>'+Object.entries({place:T(27),n:T(28),r:T(29),h:T(30),t:T(31),unit:unitLabels[language][0],...(!past&&mapAccess()?{p:T(32)}:{})}).map(([k,v])=>'<th><button style="padding:0;background:none;border:0" onclick="order(\''+k+'\')">'+v+(k===sort?(dir===1?' ↑':' ↓'):' ↕')+'</button></th>').join('')+(!past&&isAdmin()?'<th>'+L(14)+'</th>':'')+'</tr>'
+const fields={place:T(27),n:T(28),r:T(29),h:T(30),t:T(31),unit:unitLabels[language][0],...(!past&&mapAccess()?{p:T(32)}:{})}
+$('sortField').replaceChildren(...Object.entries(fields).map(([k,v])=>new Option(v,k)))
+$('sortField').value=sort;$('direction').textContent=dir===1?'↑':'↓'
+$('sortField').setAttribute('aria-label',fields[sort]);$('direction').title=fields[sort]+' ↕'
 rows.sort((x,y)=>sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='unit'?unitText(x.unit).localeCompare(unitText(y.unit),langs[language]):sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
-$('body').innerHTML=rows.map(m=>`<tr${m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${m.n}${m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">R${m.r}</i></td><td>${fmt(m.h)}</td><td>${fmt(m.t)}</td><td>${unitBadge(m.unit)}</td>${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
+$('body').innerHTML=rows.map(m=>`<tr${m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${m.n}${m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">R${m.r}</i></td><td data-caption="${T(30)}">${fmt(m.h)}</td><td data-caption="${T(31)}">${fmt(m.t)}</td><td>${unitBadge(m.unit)}</td>${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
 }
+$('sortField').onchange=e=>order(e.target.value);$('direction').onclick=()=>order(sort)
 function order(k){dir=k===sort?-dir:k==='n'||k==='place'?1:-1;sort=k;render()}
 function go(i,id){if(!mapAccess())return;mapping=true;selected=i;switchTab(true);if(i>=0)focusSlot(i);else{$('query').value=data[id-1].n;render();$('hint').textContent=isAdmin()?T(34):T(18)}}
 function switchTab(b){
- if(b&&!mapAccess())return
+ if(b&&!mapAccess())return;waitingId=0
  leaveSettings()
  leaveNotices()
  desert=0;editing=false;$('regular').hidden=false;$('desert').hidden=true;$('desert').innerHTML=''
@@ -453,19 +494,71 @@ function makeBg(){let bg=towers.map(([x,y],i)=>`<div class="zone" style="${pos(x
 for(let [x,y,w,n] of [[33,33,13*cell,T(35)],[4,4,9*cell,'TIKI '+T(14)],[20,4,9*cell,'TIKL '+T(14)]])bg+=`<div class="fort" style="${pos(x,y,w,w)}${x===33?'':'background:#eae1fc;color:#644c88;border-color:#997aca'}">♜<br>${n}<br>${x}, ${y}</div>`
 for(let [x,y] of [[28,48],[28,43],[31,40],[36,40],[26,38],[26,33],[26,28],[31,26],[36,26],[12,7],[12,3],...[3,8,13,18,23].flatMap(v=>[[v,12],[53,v],[58,v]])])bg+=`<div class="alt" style="${pos(x,y)}">TIKL ${T(15)}<br>${x}, ${y}</div>`
 return bg}
+let waitingId=0,dragMember=0
+const qLabels=[
+ ['미배치 대기열','이름과 자리를 차례로 선택하세요. 기지를 여기로 끌면 배치가 해제됩니다.','대기열로 이동','자리를 선택하세요. 기존 인원은 대기열로 이동합니다.'],
+ ['Waiting list','Select a name and a slot. Drag a base here to unassign.','Move to queue','Choose a slot. Its occupant returns to the queue.'],
+ ['待布阵','依次选择成员和位置。拖动基地到这里可取消布阵。','移至等待区','请选择位置，原成员将回到等待区。'],
+ ['รอจัดตำแหน่ง','เลือกชื่อแล้วเลือกตำแหน่ง ลากฐานมาที่นี่เพื่อยกเลิกตำแหน่ง','ย้ายไปคิว','เลือกตำแหน่ง สมาชิกเดิมจะกลับไปที่คิว'],
+ ['Danh sách chờ','Chọn tên rồi chọn vị trí. Kéo căn cứ vào đây để bỏ vị trí.','Đưa vào hàng chờ','Chọn vị trí. Người đang giữ vị trí sẽ trở về hàng chờ.'],
+ ['Fila de espera','Selecione um nome e uma posição. Arraste a base aqui para removê-la do mapa.','Mover para a fila','Escolha uma posição. O ocupante volta para a fila.'],
+ ['待佈陣','依次選擇成員和位置。拖動基地到這裏可取消佈陣。','移至等候區','請選擇位置，原成員會回到等候區。']
+]
+function queueRender(){
+ const box=$('waiting')
+ box.hidden=!isAdmin()
+ if(!isAdmin()){box.replaceChildren();return}
+ const q=qLabels[language]
+ const ids=mapPeople.map((_,i)=>i+1).filter(id=>!a.includes(id))
+ if(!ids.includes(waitingId))waitingId=0
+ $('clear').textContent=q[2]
+ $('clear').disabled=!a[selected]
+ box.innerHTML='<div class="row"><b>'+q[0]+' · '+ids.length+'</b><small>'+q[1]+'</small></div><div class="queueList">'+ids.map(id=>{
+  const m=mapPeople[id-1]
+  return '<button draggable="true" data-wait="'+id+'" aria-pressed="'+(waitingId===id)+'">'+m.n+(m.t?' · '+fmt(m.t):'')+'</button>'
+ }).join('')+'</div>'
+ if(waitingId){
+  $('hint').textContent=mapPeople[waitingId-1].n+' · '+q[3]
+  $('cancel').hidden=false
+ }
+}
+function assignWaiting(id,i){
+ if(pending||!isAdmin()||!mapPeople[id-1]||a.includes(id)||!Number.isInteger(i)||i<0||i>=a.length)return
+ const next=a.slice();next[i]=id;commit(next)
+}
+function unseat(i){
+ if(pending||!isAdmin()||!a[i])return
+ const next=a.slice();next[i]=0;commit(next)
+}
+$('waiting').onclick=e=>{
+ const id=Number(e.target.closest('[data-wait]')?.dataset.wait)
+ if(!id||!isAdmin())return
+ if(selected>=0){assignWaiting(id,selected);return}
+ waitingId=waitingId===id?0:id
+ $('query').value='';draw()
+}
+$('waiting').ondragstart=e=>{
+ if(!isAdmin())return e.preventDefault()
+ drag=-1;dragMember=Number(e.target.closest('[data-wait]')?.dataset.wait)
+ e.dataTransfer.setData('text/plain',String(dragMember))
+}
+$('waiting').ondragend=()=>dragMember=0
+$('waiting').ondragover=e=>{if(isAdmin()&&drag>=0){e.preventDefault();$('waiting').classList.add('over')}}
+$('waiting').ondragleave=()=>$('waiting').classList.remove('over')
+$('waiting').ondrop=e=>{e.preventDefault();$('waiting').classList.remove('over');unseat(drag);drag=-1}
 function draw(){if(!mapAccess())return;let bg=makeBg()
 $('undo').hidden=$('reset').hidden=!isAdmin()
 $('legend').textContent='▦ 3 × 3　·　'+(isAdmin()?T(11):N(9))+'　🔴 '+T(12)+'　♜ '+T(13)+'　🟪 '+T(14)+'　🟩 TIKL '+T(15)+'　·　'+T(16)+' 25 × 25'
 $('teams').innerHTML=towers.map(([x,y],c)=>{
  const i=slots.findIndex(s=>s.x===x&&s.y===y)
- return '<button style="--team:'+colors[c]+'" onclick="selected='+i+';draw();focusSlot('+i+')">'+teamNames[language][c]+' · '+(mapPeople[a[i]-1]?.n||T(20))+'</button>'
+ return '<button style="--team:'+colors[c]+'" onclick="waitingId=0;selected='+i+';draw();focusSlot('+i+')">'+teamNames[language][c]+' · '+(mapPeople[a[i]-1]?.n||T(20))+'</button>'
 }).join('')
 
 $('undo').disabled=!historyStack.length
 $('hint').textContent=selected<0?T(36):teamNames[language][slots[selected].c]+' · '+coord(selected)+'　'+(mapPeople[a[selected]-1]?.n||T(20))
 for(let k of ['chooser','clear','cancel'])$(k).hidden=selected<0||(!isAdmin()&&k!=='cancel')
 $('chooser').innerHTML='<option value="">'+T(37)+'</option>'+mapPeople.map((m,i)=>[i+1,a.indexOf(i+1),m.n]).sort((x,y)=>x[1]-y[1]).map(([id,p,n])=>`<option value="${id}">${coord(p)} · ${n}</option>`).join('')
-$('board').innerHTML=bg+slots.map(({x,y,c},i)=>{
+queueRender();$('board').innerHTML=bg+slots.map(({x,y,c},i)=>{
 let id=a[i],m=mapPeople[id-1],l=['13, 51','13, 26','41, 38','38, 13'].includes(coord(i))
 return `<button draggable="${isAdmin()}" data-i="${i}" ${id===selfId?'data-self="'+selfLabels[language][0]+'" aria-current="true"':''} class="seat zone${c} ${id===selfId?'mine':''} ${i<15?'team':''} ${l?'light':''} ${id?'':'blank'} ${selected===i?'picked':''} ${$('query').value&&m&&!match(m)?'dim':''}" style="${pos(x,y)}--c:${colors[c]}" title="${teamNames[language][c]+' · '+(m?m.n+(m.unit?' · '+unitText(m.unit):'')+(m.r?' · R'+m.r:'')+' · '+fmt(m.t):T(20))}"><span>${unitIcon(m?.unit)} ${l?'♜ ':''}${id===94?'':id?'#'+positions[id]:''}</span><b>${m?.n||'＋ '+T(20)}</b><span>${m?.t?fmt(m.t):id===94?'—':''}</span><em>${coord(i)}</em></button>`
 }).join('')
@@ -474,10 +567,10 @@ fitNames()
 }
 function resize(){scale=Math.round(scale*10000)/10000;$('board').style.transform='scale('+scale+')';$('wrap').style.cssText='overflow:hidden;width:'+boardWidth*scale+'px;height:'+boardHeight*scale+'px';$('zoom').textContent=Math.round(scale*100)+'%'}
 function focusSlot(i){$('board').children[ $('board').children.length-94+i ].scrollIntoView({block:'center',inline:'center'})}
-function commit(next,remember=true){if(!isAdmin())return;if(remember)historyStack.push(a);a=next;selected=-1;$('query').value='';saveField('a',a);render()}
+function commit(next,remember=true){if(!isAdmin())return;waitingId=0;if(remember)historyStack.push(a);a=next;selected=-1;$('query').value='';saveField('a',a);render()}
 function swap(i,j){if(!isAdmin())return;let b=a.slice();[b[i],b[j]]=[b[j],b[i]];commit(b)}
 function target(e){return Number(e.target.closest('.seat')?.dataset.i)}
-$('board').onclick=e=>{let i=target(e);if(isNaN(i))return;if(isAdmin()&&selected>=0&&i!==selected)swap(selected,i);else{selected=selected===i?-1:i;draw()}}
+$('board').onclick=e=>{let i=target(e);if(isNaN(i))return;if(waitingId)return assignWaiting(waitingId,i);if(isAdmin()&&selected>=0&&i!==selected)swap(selected,i);else{selected=selected===i?-1:i;draw()}}
 function fitNames(){
  if(!mapping||typeof document.querySelectorAll!=='function')return
  const labels=[...document.querySelectorAll('.seat b')]
@@ -490,13 +583,13 @@ function fitNames(){
 }
 if(document.fonts)document.fonts.addEventListener('loadingdone',fitNames)
 let drag=-1
-$('board').ondragstart=e=>{if(!isAdmin()){e.preventDefault();return}drag=target(e);e.dataTransfer.setData('text/plain',drag)}
+$('board').ondragstart=e=>{if(!isAdmin()){e.preventDefault();return}dragMember=0;drag=target(e);e.dataTransfer.setData('text/plain',drag)}
 $('board').ondragover=e=>e.preventDefault()
-$('board').ondragend=()=>drag=-1
-$('board').ondrop=e=>{e.preventDefault();if(!isAdmin())return;let i=target(e);if(drag>=0&&!isNaN(i))swap(drag,i);drag=-1}
+$('board').ondragend=()=>{drag=-1;$('waiting').classList.remove('over')}
+$('board').ondrop=e=>{e.preventDefault();if(!isAdmin())return;let i=target(e);if(dragMember)assignWaiting(dragMember,i);else if(drag>=0&&!isNaN(i))swap(drag,i);dragMember=0;drag=-1}
 $('chooser').onchange=e=>{if(!isAdmin())return;let id=+e.target.value;if(!id)return;let i=a.indexOf(id);if(i>=0)swap(selected,i);else{let b=a.slice();b[selected]=id;commit(b)}}
-$('clear').onclick=()=>{if(!isAdmin())return;let b=a.slice();b[selected]=0;commit(b)}
-$('cancel').onclick=()=>{selected=-1;draw()}
+$('clear').onclick=()=>unseat(selected)
+$('cancel').onclick=()=>{waitingId=0;selected=-1;draw()}
 $('undo').onclick=()=>{if(!isAdmin())return;if(historyStack.length)commit(historyStack.pop(),false)}
 $('reset').onclick=()=>{if(!isAdmin())return;if(confirm(T(39)))commit(base.slice())}
 $('listTab').onclick=()=>switchTab(false);$('mapTab').onclick=()=>{
@@ -512,7 +605,7 @@ function centerMine(i){
 }
 $('findMe').onclick=()=>{
  $('query').value=''
- if(!mapping){$('rank').value='';unitFilter=''}
+ waitingId=0;if(!mapping){$('rank').value='';unitFilter=''}
  selected=-1
  render()
  const i=a.indexOf(selfId)
@@ -635,7 +728,7 @@ async function api(path,body){
  if(!res.ok)throw res.status
  return res.json()
 }
-function hydrate(packet){
+function hydrate(packet){waitingId=0;
  if(packet.data){
   data=[];packet.data.forEach((m,i)=>{m.id??=i+1;data[m.id-1]=m})
   positions=[];packet.data.slice().sort((a,b)=>b.t-a.t||a.id-b.id).forEach((m,i)=>positions[m.id]=i+1)
@@ -787,7 +880,7 @@ $('loginForm').onsubmit=async e=>{
 }
 $('logout').onclick=async()=>{try{await api('/logout',{})}catch{}finally{await endSession()}}
 async function checkShared(){
- if(!token||!selfId||pending||checking||document.hidden||editing||(selected>=0&&isAdmin())||desert===4||!$('postForm').hidden||$('newWeek')&&!$('newWeek').hidden)return
+ if((mapping&&waitingId)||!token||!selfId||pending||checking||document.hidden||editing||(selected>=0&&isAdmin())||desert===4||!$('postForm').hidden||$('newWeek')&&!$('newWeek').hidden)return
  const old=version
  checking=true
  try{

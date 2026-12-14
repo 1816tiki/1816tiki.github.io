@@ -202,7 +202,11 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 #unitStats button{flex-wrap:wrap;overflow-wrap:anywhere;min-width:0}
 #regular .tools{gap:10px;padding:14px}
 }
-#viewport{overflow:hidden;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
+#viewport::-webkit-scrollbar{width:14px;height:14px}
+#viewport::-webkit-scrollbar-track,#viewport::-webkit-scrollbar-corner{background:#ede9fa}
+#viewport::-webkit-scrollbar-thumb{background:#8971cf;border:3px solid #ede9fa;border-radius:12px}
+#viewport::-webkit-scrollbar-thumb:hover{background:#6132cb}
+#viewport{overflow:auto;scrollbar-gutter:stable;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
 #viewport .seat{cursor:grab}
 #viewport.arranging .seat{cursor:move}
 #viewport.grabbing,#viewport.grabbing *{cursor:grabbing}
@@ -270,7 +274,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 <section id="desert" hidden></section><section id="regular"><div class="row tools"><h2 id="count"></h2><label id="dateBox" class="row"><b id="dateTitle"></b><select id="updated" style="color:#5223bf;font-weight:600;background-color:#f7f5ff"></select></label><button id="findMe" hidden></button><input id="query" class="end" type="search" placeholder="닉네임 검색" aria-label="닉네임 검색"><div class="row" id="filters"><select id="rank"><option value="">전체 등급</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select><div id="mobileSort"><select id="sortField"></select><button id="direction"></button></div></div>
 <div class="row" id="maptools" hidden><button id="minus">−</button><button id="zoom"></button><button id="plus">＋</button><button id="mapEdit" hidden class="primary"></button><button id="altManage" hidden></button><button id="undo" hidden>실행 취소</button><button id="reset" hidden>초기화</button><button id="mapDiscard" hidden></button><button id="mapSave" hidden class="primary"></button><small id="mapNote" role="status"></small></div></div>
 <div class="row" id="unitStats"></div><div class="scroll" id="list"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
-<div id="map" hidden><div id="status"><div class="row"><b id="hint"></b><select id="chooser"></select><button id="clear">배치 해제</button><button id="cancel">선택 취소</button></div><small id="panHelp"></small><div id="legend"></div><div id="teams"></div><div id="waiting" hidden></div></div><div id="viewport"><div id="wrap"><div id="board"></div></div></div></div></section></main></div>
+<div id="map" hidden><div id="status"><div class="row"><b id="hint"></b><select id="chooser"></select><button id="clear">배치 해제</button><button id="cancel">선택 취소</button></div><small id="panHelp"></small><div id="legend"></div><div id="teams"></div><div id="waiting" hidden></div></div><div id="viewport" tabindex="0" role="region"><div id="wrap"><div id="board"></div></div></div></div></section></main></div>
 <script src="./config.js"></script><script>
 let data=[]
 const words=[["연맹원 명단","Members","同盟成员","สมาชิกพันธมิตร","Thành viên"],["시즌4 방어 배치","Season 4 Defense","第4赛季防守布阵","แผนป้องกันซีซัน 4","Phòng thủ mùa 4"],["공용 데이터","Shared data","共享数据","ข้อมูลร่วม","Dữ liệu chung"],["닉네임 검색","Search by name","搜索昵称","ค้นหาชื่อ","Tìm theo tên"],["전체 등급","All ranks","全部等级","ทุกระดับ","Tất cả cấp bậc"],[],["실행 취소","Undo","撤销","เลิกทำ","Hoàn tác"],["초기화","Reset","重置","รีเซ็ต","Đặt lại"],[],["배치 해제","Unassign","移出阵位","นำออก","Gỡ vị trí"],["선택 취소","Cancel","取消","ยกเลิก","Hủy"],["두 자리를 차례로 누르거나 드래그하면 서로 바뀝니다.","Tap two positions or drag to swap.","依次点击两个位置或拖动即可交换。","แตะสองตำแหน่งหรือลากเพื่อสลับที่","Chạm hai vị trí hoặc kéo để hoán đổi."],["방어·점령팀","Defense & capture","防守与占领队","ทีมป้องกันและยึดพื้นที่","Đội phòng thủ và chiếm đóng"],["귀등탑","Lighthouse","灯塔","ประภาคาร","Hải đăng"],["연맹센터","Alliance Center","同盟中心","ศูนย์พันธมิตร","Trung Tâm Liên Minh"],["부캐","Alt","小号","ตัวรอง","Acc phụ"],["조명","Light","照明","แสงสว่าง","Chiếu sáng"],["미입력","No data","未填写","ไม่มีข้อมูล","Chưa nhập"],["미배치","Unassigned","未布阵","ยังไม่จัด","Chưa xếp"],["배치 완료","Assigned","已布阵","จัดแล้ว","Đã xếp"],["빈자리","Vacant","空位","ที่ว่าง","Chỗ trống"],["전체 연맹원","Members","成员总数","สมาชิกทั้งหมด","Tổng thành viên"],["1군 투력 합계","Total T1 power","一队总战力","พลังรวมทีม 1","Tổng lực chiến đội 1"],["총 영웅 투력 입력","Hero power recorded","已录入英雄战力","บันทึกพลังฮีโร่แล้ว","Đã nhập lực chiến tướng"],["검색","Results","搜索结果","ผลการค้นหา","Kết quả"],["방어 배치도","Defense map","防守布阵图","แผนที่ป้องกัน","Sơ đồ phòng thủ"],["연맹원","Members","成员","สมาชิก","Thành viên"],["1군 순위","T1 rank","一队排名","อันดับทีม 1","Hạng đội 1"],["닉네임","Name","昵称","ชื่อ","Tên"],["등급","Rank","等级","ระดับ","Cấp bậc"],["총 영웅 투력","Total hero power","英雄总战力","พลังฮีโร่ทั้งหมด","Tổng lực chiến tướng"],["1군 투력","T1 power","一队战力","พลังทีม 1","Lực chiến đội 1"],["배치 좌표","Position","坐标","พิกัด","Tọa độ"],["검색 결과가 없습니다.","No results found.","没有找到结果。","ไม่พบผลลัพธ์","Không có kết quả."],["미배치 · 원하는 자리를 선택한 뒤 목록에서 이름을 지정하세요.","Select a position, then choose the name from the list.","请选择位置，然后从列表中选择成员。","เลือกตำแหน่งแล้วเลือกชื่อจากรายการ","Chọn vị trí rồi chọn tên trong danh sách."],["1레벨 자원 요새","Lv. 1 Resource Stronghold","1级资源要塞","ป้อมทรัพยากรระดับ 1","Pháo đài tài nguyên cấp 1"],["기지를 선택하세요","Select a base","请选择基地","เลือกฐาน","Chọn căn cứ"],["연맹원 지정 / 교환","Assign or swap a member","分配或交换成员","เลือกหรือสลับสมาชิก","Xếp hoặc đổi thành viên"],["자동 저장 실패","Autosave failed","自动保存失败","บันทึกอัตโนมัติไม่สำเร็จ","Lỗi tự lưu"],["이 파일의 처음 배치로 돌아갈까요?","Restore the original layout of this file?","恢复此文件的初始布局？","คืนค่าแผนผังเดิมของไฟล์นี้หรือไม่","Khôi phục sơ đồ ban đầu của tệp này?"],["화면 너비에 맞추기","Fit to width","适应宽度","พอดีความกว้าง","Vừa chiều rộng"]],langs=['ko','en','zh-CN','th','vi','pt-BR','zh-HK']
@@ -659,13 +663,13 @@ let mapOriginal=null
 const canArrange=()=>mapping&&isAdmin()&&mapOriginal!==null
 const changedMap=()=>mapOriginal!==null&&(a.some((v,i)=>v!==mapOriginal[i])||altKey(altList)!==altKey(altOriginal))
 const mapCopy=[
- ['배치 편집','편집 취소','저장하지 않은 변경을 버릴까요?','지도를 잡아 끌어 이동하세요.','편집 중 · 저장 전','미사일 방어·무역센터 점령팀','등대','선택한 기지','배치 저장 완료'],
- ['Edit layout','Cancel editing','Discard unsaved changes?','Drag to pan the map.','Unsaved changes','Missile defense & trade center capture','Lighthouse','Selected base','Layout saved'],
- ['编辑布阵','取消编辑','放弃未保存的更改？','拖动地图移动。','未保存','导弹防御与贸易中心占领队','灯塔','选中基地','布阵已保存'],
- ['แก้ไขตำแหน่ง','ยกเลิกการแก้ไข','ละทิ้งการเปลี่ยนแปลงหรือไม่','ลากเพื่อเลื่อนแผนที่','ยังไม่ได้บันทึก','ทีมป้องกันขีปนาวุธและยึดศูนย์การค้า','ประภาคาร','ฐานที่เลือก','บันทึกแล้ว'],
- ['Sửa bố trí','Hủy chỉnh sửa','Bỏ thay đổi chưa lưu?','Kéo để di chuyển bản đồ.','Chưa lưu','Đội phòng thủ tên lửa và chiếm trung tâm thương mại','Hải đăng','Căn cứ đã chọn','Đã lưu bố trí'],
- ['Editar posições','Cancelar edição','Descartar alterações?','Arraste para mover o mapa.','Alterações não salvas','Defesa contra mísseis e captura do centro comercial','Farol','Base selecionada','Posições salvas'],
- ['編輯佈陣','取消編輯','放棄未儲存的變更？','拖動地圖移動。','尚未儲存','導彈防禦與貿易中心佔領隊','燈塔','已選基地','佈陣已儲存']
+ ['배치 편집','편집 취소','저장하지 않은 변경을 버릴까요?','스크롤하거나 지도를 잡아 끌어 이동하세요.','편집 중 · 저장 전','미사일 방어·무역센터 점령팀','등대','선택한 기지','배치 저장 완료'],
+ ['Edit layout','Cancel editing','Discard unsaved changes?','Scroll or drag to pan the map.','Unsaved changes','Missile defense & trade center capture','Lighthouse','Selected base','Layout saved'],
+ ['编辑布阵','取消编辑','放弃未保存的更改？','滚动或拖动地图。','未保存','导弹防御与贸易中心占领队','灯塔','选中基地','布阵已保存'],
+ ['แก้ไขตำแหน่ง','ยกเลิกการแก้ไข','ละทิ้งการเปลี่ยนแปลงหรือไม่','เลื่อนหรือลากแผนที่','ยังไม่ได้บันทึก','ทีมป้องกันขีปนาวุธและยึดศูนย์การค้า','ประภาคาร','ฐานที่เลือก','บันทึกแล้ว'],
+ ['Sửa bố trí','Hủy chỉnh sửa','Bỏ thay đổi chưa lưu?','Cuộn hoặc kéo để di chuyển bản đồ.','Chưa lưu','Đội phòng thủ tên lửa và chiếm trung tâm thương mại','Hải đăng','Căn cứ đã chọn','Đã lưu bố trí'],
+ ['Editar posições','Cancelar edição','Descartar alterações?','Role ou arraste para mover o mapa.','Alterações não salvas','Defesa contra mísseis e captura do centro comercial','Farol','Base selecionada','Posições salvas'],
+ ['編輯佈陣','取消編輯','放棄未儲存的變更？','捲動或拖動地圖。','尚未儲存','導彈防禦與貿易中心佔領隊','燈塔','已選基地','佈陣已儲存']
 ]
 const M=i=>mapCopy[language][i]
 function mapControls(){
@@ -679,6 +683,7 @@ function mapControls(){
  $('mapEdit').textContent=M(0);$('mapSave').textContent=N(5);$('mapDiscard').textContent=M(1)
  $('mapNote').textContent=changedMap()?M(4):''
  $('viewport').classList.toggle('arranging',active)
+ mapView.setAttribute('aria-label',T(1))
  $('panHelp').textContent=M(3)+(active?' '+T(11):'')
  const items=[['base',['기지','Base','基地','ฐาน','Căn cứ','Base','基地'][language]+' 3 × 3'],['defense',M(5)],['tower',M(6)],['own',selfLabels[language][2]],['choice',M(7)],['vacant',T(20)],['center',T(14)],['altKey','TIKL '+T(15)],['area',T(16)+' 25 × 25']]
  $('legend').innerHTML=items.map(([k,label])=>'<span><i class="key '+k+'">'+(k==='tower'?'♜':'')+'</i>'+label+'</span>').join('')
@@ -719,6 +724,7 @@ window.addEventListener('beforeunload',e=>{if(changedMap()){e.preventDefault();e
 const mapView=$('viewport')
 let gesture=null,blockMapClick=false
 mapView.addEventListener('pointerdown',e=>{
+ if(e.target===mapView)return
  if(!e.isPrimary||e.button!==0)return
  blockMapClick=false
  if(canArrange()&&!altPick&&e.pointerType==='mouse'&&e.target.closest('.seat,.alt'))return

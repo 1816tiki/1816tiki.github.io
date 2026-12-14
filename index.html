@@ -243,6 +243,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .rivalGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.rivalBox{border:1px solid #e4def3;border-radius:10px;padding:12px;overflow-wrap:anywhere}.rivalBox summary,#rivalDialog summary{cursor:pointer;color:#5327bb;font-weight:bold}.rivalBody{padding-top:10px;font-size:13px}.rivalLine{display:grid;grid-template-columns:20px 1.4fr 1fr 1fr 1fr;gap:5px;padding:8px 0;border-bottom:1px solid #eeeaf8;align-items:center}.rivalBody button{margin-top:12px}#rivalDialog{width:min(720px,96vw);border:0;border-radius:14px;color:#281b48;padding:18px}#rivalDialog::backdrop{background:#19113770}#rivalDialog details{margin:14px 0}#rivalCsv{width:100%}.rivalInputs{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:5px;margin:6px 0;font-size:13px;overflow-wrap:anywhere}.rivalInputs>*{width:100%;min-width:0;padding:7px 4px}#rivalError{color:#a72946}@media(max-width:860px){.rivalGrid{grid-template-columns:1fr}.rivalLine{font-size:12px;grid-template-columns:16px 1.2fr .9fr 1fr 1fr}}@media(max-width:540px){#rivalDialog{padding:12px}#rivalFields .rivalInputs{grid-template-columns:1fr 1fr;background:#f4f1fc;padding:8px;border-radius:8px}#rivalName{max-width:100%}}
 .allianceFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.allianceFields label{font-size:13px;font-weight:600;color:#5a5170}.allianceFields input{display:block;width:100%;min-width:0;margin-top:5px;padding:10px;font-size:14px}#newWeek details{width:100%;border:1px solid #e6e1f2;padding:12px;border-radius:10px}#newWeek summary{cursor:pointer;color:#5928ce;font-weight:600}.allianceSummary{display:block;margin-top:7px;color:#675f7d;font-size:13px;font-weight:400;overflow-wrap:anywhere}.allianceSummary b{color:#5024b7}#rivalForm h3{font-size:15px;margin:19px 0 6px}#rivalForm p{font-size:13px;margin:5px 0}@media(max-width:420px){.allianceFields{gap:8px}.allianceFields input{font-size:13px;padding:8px}.allianceFields label:last-child{grid-column:1/-1}}
 #altDialog{border:0;color:#28184b;width:min(400px,94vw);border-radius:16px;padding:22px}#altDialog::backdrop{background:#24154670}#altForm,#altForm label{display:grid;gap:12px;min-width:0}#altForm label{gap:5px;flex:1}#altForm input,#altForm select{width:100%;min-width:0}#altError,#deleteAlt{color:#a42342}#altForm button{padding:9px}#board .alt{color:#145344;box-sizing:border-box;border:2px solid #25866b;display:flex;flex-direction:column;justify-content:center;gap:3px;align-items:center;overflow-wrap:anywhere;font-size:12px;cursor:inherit}#board .alt b{max-width:100%;line-height:1.16;overflow:hidden;max-height:43px}#board .alt small{font-size:10px;color:inherit}#viewport.arranging .alt{cursor:move}#viewport.pickAlt #board,#viewport.pickAlt #board *{cursor:crosshair}
+.deadline .matchTimes{margin:6px 0;font-size:13px;letter-spacing:normal}.deadline .matchTimes>span{overflow-wrap:anywhere}#desert>.deadline:has(.timer){background:#f7f5fe;border:1px solid #e7e1fb;border-radius:12px;padding:14px 16px;margin:12px 0;font-weight:600}#desert>.deadline .matchTimes{display:flex;gap:6px 24px;flex-wrap:wrap}#desert>.deadline .timer{font-size:15px}.weekRow .deadline .timer{margin-top:6px}#deadlinePreview .matchTimes{padding:10px;background:white;border-radius:8px}@media(max-width:700px){#desert>.deadline .matchTimes{display:grid;gap:5px}#deadlineEdit label{min-width:0;width:100%}#deadlineValue{display:block;margin-top:5px}}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -1295,6 +1296,9 @@ const matchTimes={'2026-12-3':['2026-12-18T20:00:00+09:00','2026-12-19T10:00:00+
 function matchSchedule(key,t){
  const start=matchTimes[key]?.[t]
  if(!start)return ''
+ return regionalTimes(start)
+}
+function regionalTimes(start){
  const instant=new Date(start)
  const region={
   'zh-CN':['服务器时间','韩国时间','北京时间','Asia/Shanghai'],
@@ -1498,15 +1502,22 @@ function remaining(at){
 function deadlineView(d,controls=false){
  if(d.phase!==0)return ''
  const at=d.deadline
- const label=at?new Date(at).toLocaleString(langs[language],{timeZone:'Asia/Seoul',dateStyle:'short',timeStyle:'short'})+' KST':B(4)
+ const label=at?regionalTimes(at):' · '+B(4)
  const input=at?new Date(at+32400000).toISOString().slice(0,16):''
  const timer=at?'<b class="timer" data-until="'+at+'" data-ended="'+expired(d)+'">'+remaining(at)+'</b>':''
- const edit=controls&&isAdmin()?'<details id="deadlineEdit"><summary>'+B(5)+'</summary><form class="row" onsubmit="event.preventDefault();setDeadline(false)"><label>'+B(7)+' (KST) <input type="datetime-local" id="deadlineValue" value="'+input+'" required></label><button class="primary">'+N(5)+'</button>'+(at?'<button type="button" onclick="setDeadline(true)">'+B(6)+'</button>':'')+'</form></details>':''
- return '<span class="deadline">'+B(2)+' · '+label+timer+'</span>'+edit
+ const edit=controls&&isAdmin()?'<details id="deadlineEdit"><summary>'+B(5)+'</summary><form class="row" onsubmit="event.preventDefault();setDeadline(false)"><label>'+B(7)+' (KST) <input type="datetime-local" id="deadlineValue" oninput="previewDeadline(this.value)" value="'+input+'" required></label><button class="primary">'+N(5)+'</button>'+(at?'<button type="button" onclick="setDeadline(true)">'+B(6)+'</button>':'')+'</form><div id="deadlinePreview"></div></details>':''
+ return '<span class="deadline">'+B(2)+label+timer+'</span>'+edit
+}
+function deadlineTimestamp(value){
+ return value?Date.parse(value+'+09:00'):NaN
+}
+function previewDeadline(value){
+ const at=deadlineTimestamp(value)
+ $('deadlinePreview').innerHTML=Number.isFinite(at)?regionalTimes(at):''
 }
 async function setDeadline(clear){
  if(!isAdmin()||pending||!week||ds.phase!==0)return
- const at=clear?null:Date.parse($('deadlineValue').value+':00+09:00')
+ const at=clear?null:deadlineTimestamp($('deadlineValue').value)
  if(!clear&&(!Number.isFinite(at)||at<=nowBattle()))return alert(B(8))
  if(clear&&!confirm(B(6)+'?'))return
  const next=JSON.parse(JSON.stringify(weeks))
@@ -1524,7 +1535,7 @@ setInterval(()=>{
  if(redraw){
   const value=$('deadlineValue')?.value,open=$('deadlineEdit')?.open
   dsRender()
-  if(open&&$('deadlineEdit')){$('deadlineEdit').open=true;$('deadlineValue').value=value}
+  if(open&&$('deadlineEdit')){$('deadlineEdit').open=true;$('deadlineValue').value=value;previewDeadline(value)}
  }
 },1000)
 let originalGroups=null,moveFrom=null

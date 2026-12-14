@@ -229,9 +229,13 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .lineupTools{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:12px 0}
 .lineupTools small{flex:1 1 260px;line-height:1.5}
 .lineupPool{background:#f8f6ff;padding:12px;border-radius:12px;margin-bottom:14px;border:1px dashed #a893dc}
-.poolRows{display:flex;gap:7px;flex-wrap:wrap;max-height:190px;overflow:auto;margin-top:6px}
+.poolRows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));grid-auto-rows:80px;gap:8px;max-height:256px;overflow-y:auto;margin-top:10px}
+.lineupPool .poolRows .grip{touch-action:none;padding-block:14px}.lineupPool .poolRows button.moveHandle{touch-action:pan-y;flex-wrap:nowrap;width:100%;padding:8px;gap:8px;font-size:15px;line-height:1.25;background:white;border:1px solid #ded6fa;border-radius:9px}
+.lineupPool .poolRows button.moveHandle.moving{background:#ece5ff;border-color:#652eda}
+.lineupPool .poolRows button small{font-size:13px}
+@media(max-width:480px){.lineupPool .poolRows{grid-template-columns:repeat(2,minmax(0,1fr))}.lineupPool .poolRows button.moveHandle{padding:5px;gap:4px;font-size:14px}.lineupPool .poolRows button small{font-size:12px}}
 .poolRows button,.moveHandle{display:flex;align-items:center;gap:5px;padding:6px;cursor:grab;touch-action:none;font-size:12px;white-space:normal;text-align:left;overflow-wrap:anywhere}
-.poolRows button{flex-wrap:wrap}
+
 .poolRows button small,.moveHandle small{color:#6947be;font-size:11px}
 .moveHandle{flex:1;min-width:0;border:none;border-radius:5px;line-height:1.45}
 .moveHandle>span:last-child{display:grid;min-width:0;gap:2px}
@@ -248,7 +252,8 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .allianceFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.allianceFields label{font-size:13px;font-weight:600;color:#5a5170}.allianceFields input{display:block;width:100%;min-width:0;margin-top:5px;padding:10px;font-size:14px}#newWeek details{width:100%;border:1px solid #e6e1f2;padding:12px;border-radius:10px}#newWeek summary{cursor:pointer;color:#5928ce;font-weight:600}.allianceSummary{display:block;margin-top:7px;color:#675f7d;font-size:13px;font-weight:400;overflow-wrap:anywhere}.allianceSummary b{color:#5024b7}#rivalForm h3{font-size:15px;margin:19px 0 6px}#rivalForm p{font-size:13px;margin:5px 0}@media(max-width:420px){.allianceFields{gap:8px}.allianceFields input{font-size:13px;padding:8px}.allianceFields label:last-child{grid-column:1/-1}}
 #altDialog{border:0;color:#28184b;width:min(400px,94vw);border-radius:16px;padding:22px}#altDialog::backdrop{background:#24154670}#altForm,#altForm label{display:grid;gap:12px;min-width:0}#altForm label{gap:5px;flex:1}#altForm input,#altForm select{width:100%;min-width:0}#altError,#deleteAlt{color:#a42342}#altForm button{padding:9px}#board .alt{color:#145344;box-sizing:border-box;border:2px solid #25866b;display:flex;flex-direction:column;justify-content:center;gap:3px;align-items:center;overflow-wrap:anywhere;font-size:12px;cursor:inherit}#board .alt b{max-width:100%;line-height:1.16;overflow:hidden;max-height:43px}#board .alt small{font-size:10px;color:inherit}#viewport.arranging .alt{cursor:move}#viewport.pickAlt #board,#viewport.pickAlt #board *{cursor:crosshair}
 .deadline .matchTimes{margin:6px 0;font-size:13px;letter-spacing:normal}.deadline .matchTimes>span{overflow-wrap:anywhere}#desert>.deadline:has(.timer){background:#f7f5fe;border:1px solid #e7e1fb;border-radius:12px;padding:14px 16px;margin:12px 0;font-weight:600}#desert>.deadline .matchTimes{display:flex;gap:6px 24px;flex-wrap:wrap}#desert>.deadline .timer{font-size:15px}.weekRow .deadline .timer{margin-top:6px}#deadlinePreview .matchTimes{padding:10px;background:white;border-radius:8px}@media(max-width:700px){#desert>.deadline .matchTimes{display:grid;gap:5px}#deadlineEdit label{min-width:0;width:100%}#deadlineValue{display:block;margin-top:5px}}
-</style>
+#managerSettings{width:100%;border-bottom:1px solid #e5e1f1;padding-bottom:18px;min-width:0}#managerChoice{flex:1;min-width:0;max-width:100%}#managerList{margin:12px 0;color:#56506b}#managerList .row{background:#f7f5ff;border-radius:10px;padding:9px 14px;margin-bottom:6px}#managerList b{overflow-wrap:anywhere}#managerList button{font-size:13px;color:#a32547;padding:6px 10px}.managerBadge{font-size:12px;font-weight:600;background:#efe8ff;color:#5529bc;padding:5px 10px;border-radius:8px}@media(max-width:500px){#managerChoice{flex-basis:100%}}
+.lineSlot .pinBtn{display:grid;place-items:center;padding:4px;min-width:26px;height:30px;color:#6240c7}.pinBtn[aria-pressed=true]{background:#632ade;color:white}.lineSlot.locked{background:#f1ebff}.lineSlot.locked button:disabled{opacity:1;cursor:default}.lineupTools{flex-wrap:wrap}</style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
 <label><span id="newCaption"></span><input id="newPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
@@ -262,7 +267,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 <div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="mapTab">시즌4 방어 배치</button><button id="desertTab">사막 폭풍 전장</button><button id="settingsTab" hidden>R5 설정</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="pt-BR">Português (Brasil)</option><option value="zh-HK">繁體中文（香港）</option></select></nav></header>
 <main><div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path id="roof" d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg>
 <div><div class="tag">TIKI　/　SEASON 04</div><h1 id="title">연맹원 명단</h1><div class="stats" id="stats"></div></div></div>
-<section hidden id="settingsPanel"><div><h2 id="mapOption"></h2><p id="mapHelp"></p></div><label><span id="mapState"></span><input type="checkbox" role="switch" id="mapSwitch" aria-labelledby="mapOption"></label>
+<section hidden id="settingsPanel"><div id="managerSettings"><h2 id="managerHeading"></h2><p id="managerHint"></p><div id="managerList" aria-live="polite"></div><div class="row"><select id="managerChoice"></select><button id="managerAdd" class="primary" disabled></button></div></div><div><h2 id="mapOption"></h2><p id="mapHelp"></p></div><label><span id="mapState"></span><input type="checkbox" role="switch" id="mapSwitch" aria-labelledby="mapOption"></label>
 <div style="width:100%;min-width:0;border-top:1px solid #e5e1f1;padding-top:16px">
 <h2 id="csvTitle"></h2><p id="csvHelp"></p>
 <label style="margin-top:12px"><span id="dayLabel"></span><input type="date" id="csvDay" required></label><input style="max-width:100%;margin:14px 0" type="file" id="csvFile" accept=".csv,.txt,.tsv">
@@ -454,7 +459,52 @@ $('csvApply').onclick=async()=>{
  finally{pending=false;$('app').inert=false}
 }
 
+let desertManagers=[]
+const canManageDesert=()=>isAdmin()||desertManagers.includes(selfId)
+const managerCopy=[
+ ['사막전 담당자','주차, 신청 기한, 신청자, 상대 연맹, 배치, 출석을 관리합니다. 담당자 지정과 해제는 R5만 할 수 있습니다.','담당자 지정','해제','지정된 담당자가 없습니다.','연맹원 선택'],
+ ['Desert Storm managers','Manage weeks, deadlines, registrations, opponents, lineups and attendance. Only R5 can assign or remove managers.','Assign manager','Revoke','No managers assigned.','Choose a member'],
+ ['沙漠风暴战场负责人','管理周次、截止时间、报名、对手、布阵及出勤。仅 R5 可指定或撤销负责人。','指定负责人','撤销','暂无负责人。','选择成员'],
+ ['ผู้ดูแลสนามรบพายุทะเลทราย','จัดการสัปดาห์ เวลาปิดรับสมัคร ผู้สมัคร คู่แข่ง ตำแหน่ง และการเข้าร่วม เฉพาะ R5 เท่านั้นที่แต่งตั้งหรือถอดผู้ดูแลได้','แต่งตั้ง','ถอดสิทธิ์','ยังไม่มีผู้ดูแล','เลือกสมาชิก'],
+ ['Quản lý Bão Sa Mạc','Quản lý tuần, hạn đăng ký, người đăng ký, đối thủ, đội hình và điểm danh. Chỉ R5 có thể bổ nhiệm hoặc thu hồi quyền.','Bổ nhiệm','Thu hồi','Chưa có quản lý.','Chọn thành viên'],
+ ['Gestores da Tempestade do Deserto','Gerenciam semanas, prazos, inscrições, adversários, formações e presença. Só R5 pode atribuir ou revogar a função.','Nomear gestor','Revogar','Nenhum gestor.','Selecionar membro'],
+ ['沙漠風暴戰場負責人','管理週次、截止時間、報名、對手、佈陣及出勤。只有 R5 可指定或撤銷負責人。','指定負責人','撤銷','暫無負責人。','選擇成員']
+]
+const mgr=i=>managerCopy[language][i]
+function renderManagers(){
+ if(!isAdmin())return
+ const available=data.filter(m=>m.r!==5&&!desertManagers.includes(m.id)).sort((a,b)=>a.n.localeCompare(b.n,langs[language]))
+ const select=$('managerChoice'),prev=select.value
+ $('managerHeading').textContent=mgr(0)
+ $('managerHint').textContent=mgr(1)
+ select.setAttribute('aria-label',mgr(5))
+ select.replaceChildren(new Option(mgr(5),''),...available.map(m=>new Option(m.n+' · R'+m.r,m.id)))
+ if(available.some(m=>m.id===+prev))select.value=prev
+ $('managerAdd').textContent=mgr(2)
+ $('managerAdd').disabled=!select.value
+ $('managerList').replaceChildren()
+ if(!desertManagers.length)$('managerList').textContent=mgr(4)
+ for(const id of desertManagers){
+  const m=data[id-1]
+  if(!m)continue
+  const row=document.createElement('div'),label=document.createElement('b'),btn=document.createElement('button')
+  row.className='row'
+  label.textContent=m.n+' · R'+m.r
+  btn.textContent=mgr(3);btn.className='end'
+  btn.onclick=()=>setManager(id,false)
+  row.append(label,btn);$('managerList').append(row)
+ }
+}
+$('managerChoice').onchange=()=>$('managerAdd').disabled=!$('managerChoice').value
+$('managerAdd').onclick=()=>setManager(Number($('managerChoice').value),true)
+async function setManager(id,add){
+ if(!isAdmin()||!settingsOpen||pending||!data[id-1]||data[id-1].r===5||desertManagers.includes(id)===add)return
+ if(!confirm(mgr(add?2:3)+' · '+data[id-1].n+'?'))return
+ const next=add?[...desertManagers,id]:desertManagers.filter(n=>n!==id)
+ if(await saveField('desertManagers',next)){desertManagers=next;renderManagers()}
+}
 function renderSettings(){
+ renderManagers()
  csvLabels()
  if(!isAdmin())return
  $('title').textContent=settingsLabel();document.title='TIKI · '+settingsLabel()
@@ -944,11 +994,11 @@ async function resetUser(id){
  finally{pending=false}
 }
 function applicantActions(id,t){
- if(!isAdmin()||ds.phase!==0||expired(ds))return ''
+ if(!canManageDesert()||ds.phase!==0||expired(ds))return ''
  return '<div class="row appEdits"><button onclick="moveApp('+id+','+(1-t)+')">→ '+D(16-t)+'</button><button onclick="moveApp('+id+',-1)">'+L(11)+'</button></div>'
 }
 function moveApp(memberId,team){
- if(!isAdmin()||ds.phase!==0||pending||expired(ds))return
+ if(!canManageDesert()||ds.phase!==0||pending||expired(ds))return
  const previous=ds.apps[memberId]
  if(previous==null||!confirm(plainWho(memberId)+' · '+(team===-1?L(12):D(15+previous)+' → '+D(15+team)+' · '+L(13))))return
  writeShared('/apply',{week,team,memberId,previous})
@@ -981,6 +1031,7 @@ function hydrate(packet){waitingId=0;originalGroups=null;moveFrom=null;serverOff
  }
  version=packet.version
  const state=packet.state
+ desertManagers=state.desertManagers||[]
  selfId=packet.memberId;publicMap=state.publicMap===true;mapPeople=data.slice();packet.mapExtra.forEach((m,i)=>mapPeople[93+i]=m)
  rosterDate=packet.rosterDate||'';dates=packet.dates||[rosterDate];$('currentName').textContent=data[selfId-1].n;syncAccess()
  altList=state.alts??initialAlts;a=state.a;posts=state.posts;weeks=state.weeks
@@ -1123,13 +1174,17 @@ $('loginForm').onsubmit=async e=>{
 }
 $('logout').onclick=async()=>{try{await api('/logout',{})}catch{}finally{await endSession()}}
 async function checkShared(){
- if($('rivalDialog').open||$('deadlineEdit')?.open||mapOriginal||!token||!selfId||pending||checking||document.hidden||editing||desert===4||!$('postForm').hidden||$('newWeek')&&!$('newWeek').hidden)return
+ if(mapOriginal||!token||!selfId||pending||checking||document.hidden||!$('postForm').hidden)return
+ const busy=()=>$('rivalDialog').open||$('deadlineEdit')?.open||editing||desert===4||$('newWeek')&&!$('newWeek').hidden
+ if(busy()&&(!desertManagers.includes(selfId)||isAdmin()))return
  const old=version
  checking=true
  try{
   const latest=await api('/version');$('sync').textContent='';if(latest.version===old)return
   const packet=await api('/state?init=1')
-  if(!$('rivalDialog').open&&!$('deadlineEdit')?.open&&!mapOriginal&&!pending&&old===version&&packet.version>version&&!editing&&desert!==4&&$('postForm').hidden&&(!$('newWeek')||$('newWeek').hidden)){
+  const revoked=desertManagers.includes(selfId)&&!packet.state.desertManagers?.includes(selfId)
+  if((!busy()||revoked)&&!mapOriginal&&!pending&&old===version&&packet.version>version&&$('postForm').hidden){
+   if(revoked&&$('rivalDialog').open)$('rivalDialog').close()
    hydrate(packet);historyStack.length=0;refreshScreen()
   }
  }catch(err){if(err===401)endSession();else $('sync').textContent=S(2)}
@@ -1269,7 +1324,7 @@ function attendance(){
  }).join('')+'</article>').join('')+'</div><div class="row attFooter"><button class="primary" onclick="recordAbsences(Array.from(document.querySelectorAll(\'#desert .attLine input:checked\'),e=>Number(e.value)))">'+A(ds.finished?3:2)+'</button><button onclick="openDesert(2)">'+T(10)+'</button></div>'
 }
 function recordAbsences(ids){
- if(!isAdmin()||!week||desert!==4||ds.phase!==2)return
+ if(!canManageDesert()||!week||desert!==4||ds.phase!==2)return
  const absent=[...new Set(ds.groups.flat(2).filter(id=>id&&ids.includes(id)))]
  const key=neighbor(week,1),next=weeks[key]?.ds
  const affected=next&&next.phase!==2?absent.filter(id=>next.apps[id]!=null||next.groups.flat(2).includes(id)):[]
@@ -1288,7 +1343,7 @@ function recordAbsences(ids){
 function changePhase(next){
  if(originalGroups||pending)return
  if(ds.finished)return
- if(!isAdmin())return
+ if(!canManageDesert())return
  if(!week||next===ds.phase)return
  if(next===1&&ds.phase===0&&(!Object.keys(ds.apps).length||!confirm(P(3)+'?')))return
  if(next===0){
@@ -1351,7 +1406,7 @@ function selectWeek(key){
  openDesert(ds.phase===0?1:2)
 }
 function addWeek(event){
- if(!isAdmin()){event.preventDefault();return}
+ if(!canManageDesert()){event.preventDefault();return}
  event.preventDefault()
  const month=$('dsMonth').value
  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return
@@ -1418,12 +1473,12 @@ function allianceSummary(item,t){
 function opponentPanel(){
  return '<div class="rivalGrid">'+[0,1].map(t=>{
   const list=ds.scouts?.[t]||[]
-  return '<details class="rivalBox"><summary>'+D(15+t)+' · '+R(0)+' · '+(rivals[t]||'—')+' · TOP 10'+allianceSummary(weeks[week],t)+'</summary><div class="rivalBody">'+(list.length?'<div class="rivalLine"><b>#</b><b>'+T(28)+'</b><b>'+unitLabels[language][0]+'</b><b>'+T(31)+'</b><b>'+T(30)+'</b></div>'+list.map((m,i)=>'<div class="rivalLine"><b>'+(i+1)+'</b><span>'+escapeTeam(m.n)+'</span><span>'+unitText(m.unit)+'</span><b>'+fmt(m.t)+'</b><span>'+fmt(m.h)+'</span></div>').join(''):'<p>'+R(2)+'</p>')+(isAdmin()?'<button type="button" onclick="editOpponent('+t+')">'+R(1)+'</button>':'')+'</div></details>'
+  return '<details class="rivalBox"><summary>'+D(15+t)+' · '+R(0)+' · '+(rivals[t]||'—')+' · TOP 10'+allianceSummary(weeks[week],t)+'</summary><div class="rivalBody">'+(list.length?'<div class="rivalLine"><b>#</b><b>'+T(28)+'</b><b>'+unitLabels[language][0]+'</b><b>'+T(31)+'</b><b>'+T(30)+'</b></div>'+list.map((m,i)=>'<div class="rivalLine"><b>'+(i+1)+'</b><span>'+escapeTeam(m.n)+'</span><span>'+unitText(m.unit)+'</span><b>'+fmt(m.t)+'</b><span>'+fmt(m.h)+'</span></div>').join(''):'<p>'+R(2)+'</p>')+(canManageDesert()?'<button type="button" onclick="editOpponent('+t+')">'+R(1)+'</button>':'')+'</div></details>'
  }).join('')+'</div>'
 }
 let opponentIndex=0
 function editOpponent(t){
- if(!isAdmin()||!week||pending||originalGroups&&!leaveLineup())return
+ if(!canManageDesert()||!week||pending||originalGroups&&!leaveLineup())return
  opponentIndex=t
  $('rivalDialog').innerHTML='<form id="rivalForm"><h2>'+D(15+t)+' · '+R(1)+'</h2>'+allianceFields('rival')+'<h3>TOP 10</h3><p>'+R(3)+'</p><details><summary>CSV</summary><textarea id="rivalCsv" rows="4" placeholder="Name,T1 type,T1 power,Total Hero Power"></textarea><button type="button" id="rivalLoad">'+R(4)+'</button></details><div class="rivalInputs"><b>'+T(28)+'</b><b>'+unitLabels[language][0]+'</b><b>'+T(31)+'</b><b>'+T(30)+'</b></div><div id="rivalFields"></div><p id="rivalError" role="alert"></p><div class="row"><button class="end" type="button" id="cancelRival">'+T(10)+'</button><button class="primary">'+N(5)+'</button></div></form>'
  const info=allianceInfo(weeks[week],t)
@@ -1454,7 +1509,7 @@ function editOpponent(t){
 }
 async function saveOpponent(e){
  e.preventDefault()
- if(!isAdmin()||pending||!week)return
+ if(!canManageDesert()||pending||!week)return
  const t=opponentIndex,seen=new Set(),rows=[]
  let info
  try{info=readAlliance('rival')}catch{$('rivalError').textContent=AL(4);return}
@@ -1511,7 +1566,7 @@ function deadlineView(d,controls=false){
  const label=at?regionalTimes(at):' · '+B(4)
  const input=at?new Date(at+32400000).toISOString().slice(0,16):''
  const timer=at?'<b class="timer" data-until="'+at+'" data-ended="'+expired(d)+'">'+remaining(at)+'</b>':''
- const edit=controls&&isAdmin()?'<details id="deadlineEdit"><summary>'+B(5)+'</summary><form class="row" onsubmit="event.preventDefault();setDeadline(false)"><label>'+B(7)+' (KST) <input type="datetime-local" id="deadlineValue" oninput="previewDeadline(this.value)" value="'+input+'" required></label><button class="primary">'+N(5)+'</button>'+(at?'<button type="button" onclick="setDeadline(true)">'+B(6)+'</button>':'')+'</form><div id="deadlinePreview"></div></details>':''
+ const edit=controls&&canManageDesert()?'<details id="deadlineEdit"><summary>'+B(5)+'</summary><form class="row" onsubmit="event.preventDefault();setDeadline(false)"><label>'+B(7)+' (KST) <input type="datetime-local" id="deadlineValue" oninput="previewDeadline(this.value)" value="'+input+'" required></label><button class="primary">'+N(5)+'</button>'+(at?'<button type="button" onclick="setDeadline(true)">'+B(6)+'</button>':'')+'</form><div id="deadlinePreview"></div></details>':''
  return '<span class="deadline">'+B(2)+label+timer+'</span>'+edit
 }
 function deadlineTimestamp(value){
@@ -1522,7 +1577,7 @@ function previewDeadline(value){
  $('deadlinePreview').innerHTML=Number.isFinite(at)?regionalTimes(at):''
 }
 async function setDeadline(clear){
- if(!isAdmin()||pending||!week||ds.phase!==0)return
+ if(!canManageDesert()||pending||!week||ds.phase!==0)return
  const at=clear?null:deadlineTimestamp($('deadlineValue').value)
  if(!clear&&(!Number.isFinite(at)||at<=nowBattle()))return alert(B(8))
  if(clear&&!confirm(B(6)+'?'))return
@@ -1545,17 +1600,18 @@ setInterval(()=>{
  }
 },1000)
 let originalGroups=null,moveFrom=null
-const canLineup=()=>isAdmin()&&desert===2&&editing&&ds.phase===1&&!ds.finished&&!pending
-const lineupChanged=()=>originalGroups!==null&&JSON.stringify(originalGroups)!==JSON.stringify(ds.groups)
+const canLineup=()=>canManageDesert()&&desert===2&&editing&&ds.phase===1&&!ds.finished&&!pending
+const lineupChanged=()=>originalGroups!==null&&(JSON.stringify(originalGroups)!==JSON.stringify(ds.groups)||JSON.stringify(oldPins)!==JSON.stringify(ds.pins||[]))
 function beginLineup(){
- if(!isAdmin()||ds.phase!==1||ds.finished)return
+ if(!canManageDesert()||ds.phase!==1||ds.finished)return
+ oldPins=(ds.pins||[]).slice();historyByTeam=[[],[]]
  originalGroups=ds.groups.map(g=>g.map(r=>r.slice()))
  editing=true;moveFrom=null;dsRender()
 }
 function leaveLineup(){
  if(!originalGroups)return true
  if(lineupChanged()&&!confirm(B(11)))return false
- ds.groups=originalGroups;editing=false;originalGroups=null;moveFrom=null;dsRender();return true
+ ds.pins=oldPins;ds.groups=originalGroups;editing=false;originalGroups=null;moveFrom=null;dsRender();return true
 }
 async function storeLineup(){
  if(!canLineup())return
@@ -1566,18 +1622,51 @@ window.addEventListener('beforeunload',e=>{if(lineupChanged()){e.preventDefault(
 for(const id of ['noticeTab','listTab','mapTab','settingsTab','logout','passwordMenu']){
  $(id).addEventListener('click',e=>{if(!leaveLineup()){e.preventDefault();e.stopImmediatePropagation()}},true)
 }
-function balancedGroup(ids){
+const pinText=i=>[
+ ['전체 균등분배','핀 유지 분배','자리 고정','고정 해제','실행 취소','1군 투력','전체 분배 시 이 조의 핀이 해제됩니다. 계속할까요?'],
+ ['Balance all','Keep pins','Pin','Unpin','Undo','T1 power','Clear this team’s pins and rebalance?'],
+ ['全部均分','保留固定位置','固定','取消固定','撤销','一队战力','清除此组固定位置并重新分配？'],
+ ['จัดทั้งหมด','คงตำแหน่งปักหมุด','ปักหมุด','เลิกปักหมุด','ย้อนกลับ','พลังทีม 1','ล้างหมุดทีมนี้แล้วจัดใหม่หรือไม่?'],
+ ['Chia lại tất cả','Giữ vị trí ghim','Ghim','Bỏ ghim','Hoàn tác','Lực chiến đội 1','Xóa ghim đội này và chia lại?'],
+ ['Equilibrar todos','Manter fixos','Fixar','Desafixar','Desfazer','Poder T1','Remover fixações desta equipe e redistribuir?'],
+ ['全部均分','保留固定位置','固定','取消固定','復原','一隊戰力','清除此組固定位置並重新分配？']
+][language][i]
+let basis='h',oldPins=null,historyByTeam=[[],[]]
+const isPinned=id=>!!id&&!!ds.pins?.includes(id)
+const teamPins=()=>ds.groups[team].flat().filter(isPinned)
+function checkpoint(){
+ const stack=historyByTeam[team]
+ stack.push({group:ds.groups[team].map(r=>r.slice()),pins:teamPins()})
+ if(stack.length>60)stack.shift()
+}
+function replacePins(ids){
+ ds.pins=(ds.pins||[]).filter(id=>!ds.groups[team].flat().includes(id)).concat(ids)
+}
+function undoTeam(){
+ if(!canLineup())return
+ const item=historyByTeam[team].at(-1)
+ if(!item||item.group.flat().some(id=>id&&ds.groups[1-team].flat().includes(id)))return
+ historyByTeam[team].pop();replacePins(item.pins);ds.groups[team]=item.group;dsSave()
+}
+function togglePin(id){
+ if(!canLineup()||!id||!ds.groups[team].flat().includes(id))return
+ checkpoint();replacePins(isPinned(id)?teamPins().filter(x=>x!==id):teamPins().concat(id));dsSave()
+}
+function balancedGroup(ids,fixed=null,key='h'){
  const g=Array.from({length:13},(_,i)=>Array(i===12?10:3).fill(0))
- const power=id=>dsPeople[id-1]?.h||0
- const sorted=[...new Set(ids)].sort((a,b)=>power(b)-power(a)||a-b)
- const next=sorted.slice(0,20)
+ if(fixed)fixed.forEach((r,k)=>r.forEach((id,j)=>{if(isPinned(id))g[k][j]=id}))
+ const power=id=>dsPeople[id-1]?.[key]||0
+ const sorted=[...new Set(ids)].filter(id=>!g.flat().includes(id)).sort((a,b)=>power(b)-power(a)||a-b)
+ const count=k=>g[k].filter(Boolean).length
+ const next=sorted.splice(0,Math.max(0,20-g.slice(0,12).flat().filter(Boolean).length))
  const put=(k,id)=>{if(id)g[k][g[k].indexOf(0)]=id}
- for(const k of [11,11,3,7,10,10,7,3])put(k,next.shift())
+ for(const [k,n] of [[11,1],[11,2],[3,1],[7,1],[10,1],[10,2],[7,2],[3,2]])if(count(k)<n)put(k,next.shift())
  const destinations=[2,5,6,8,3,7]
  const total=k=>g[k].reduce((v,id)=>v+power(id),0)
  const movable=[]
  while(next.length&&movable.length<10){
-  const k=destinations.filter(k=>g[k].includes(0)&&(k===3||k===7||!g[k][1])).sort((a,b)=>total(a)-total(b)||a-b)[0]
+  const k=destinations.filter(k=>count(k)<(k===3||k===7?3:2)).sort((a,b)=>total(a)-total(b)||a-b)[0]
+  if(k===undefined)break
   movable.push([k,g[k].indexOf(0)]);put(k,next.shift())
  }
  // Swap only the remaining ten slots when this reduces the sum of squared totals.
@@ -1593,41 +1682,46 @@ function balancedGroup(ids){
   const [x,i,y,j]=pair
   ;[g[x][i],g[y][j]]=[g[y][j],g[x][i]]
  }
- next.forEach(id=>put(0,id))
- sorted.slice(20,30).forEach(id=>put(12,id))
+ next.splice(0,Math.max(0,2-count(0))).forEach(id=>put(0,id))
+ sorted.slice(0,10-count(12)).forEach(id=>put(12,id))
  return g
 }
 function lineupIds(){
  return candidates(team).filter(id=>dsPeople[id-1]&&!barred(id)&&!ds.groups[1-team].flat().includes(id))
 }
-function distribute(){
+function distribute(keep=false){
  if(!canLineup())return
  const ids=lineupIds()
- if(!ids.length||ds.groups[team].flat().some(Boolean)&&!confirm(B(9)))return
- ds.groups[team]=balancedGroup(ids)
+ if(!ids.length||ds.groups[team].flat().some(Boolean)&&!confirm(!keep&&teamPins().length?pinText(6):B(9)))return
+ checkpoint()
+ if(!keep)replacePins([])
+ ds.groups[team]=balancedGroup(ids,keep?ds.groups[team]:null,basis)
  dsSave()
 }
 function movePlayer(id,k,j){
- if(!canLineup()||!lineupIds().includes(id))return
+ if(!canLineup()||isPinned(id)||isPinned(ds.groups[team][k]?.[j])||!lineupIds().includes(id))return
  const g=ds.groups[team],from=g.findIndex(r=>r.includes(id))
  if(k===-1){
   if(from<0)return
-  g[from][g[from].indexOf(id)]=0
+  checkpoint();g[from][g[from].indexOf(id)]=0
  }else{
   if(!Number.isInteger(g[k]?.[j]))return
   const occupant=g[k][j]
   if(occupant===id)return
-  if(from>=0)g[from][g[from].indexOf(id)]=occupant
+  checkpoint();if(from>=0)g[from][g[from].indexOf(id)]=occupant
   g[k][j]=id
  }
  dsSave()
 }
 function lineButton(id){
  const m=dsPeople[id-1]
- return '<button class="moveHandle" draggable="true" data-player="'+id+'"><span class="grip">⠿</span><span>'+who(id)+'<small>THP '+fmt(m.h)+'</small></span></button>'
+ return '<button class="moveHandle" draggable="true" data-player="'+id+'"><span class="grip">⠿</span><span>'+who(id)+'<small>'+(basis==='t'?'T1 ':'THP ')+fmt(m[basis])+'</small></span></button>'
 }
 function editSlot(id,k,j,choices){
- return '<div class="lineSlot" data-slot="'+k+','+j+'">'+(id?lineButton(id):'<button class="moveHandle emptySlot">＋</button>')+'<select aria-label="'+D(k+2)+' '+(j+1)+'" onchange="dsAssign('+k+','+j+',Number(this.value))"><option value="" selected disabled>⌄</option>'+(id?'<option value="0">'+T(9)+'</option>':'')+choices+'</select></div>'
+ const lock=isPinned(id)
+ const pin=id?'<button class="pinBtn" aria-pressed="'+lock+'" title="'+pinText(lock?3:2)+'" aria-label="'+pinText(lock?3:2)+'" onclick="event.stopPropagation();togglePin('+id+')"><svg width="16" height="16" viewBox="0 0 24 24" fill="'+(lock?'currentColor':'none')+'" stroke="currentColor" stroke-width="2"><path d="M7 3h10l-1 9 3 4H5l3-4zM12 16v6"/></svg></button>':''
+ if(lock)return '<div class="lineSlot locked">'+pin+lineButton(id).replace('draggable="true" data-player','disabled data-fixed')+'</div>'
+ return '<div class="lineSlot" data-slot="'+k+','+j+'">'+(id?lineButton(id):'<button class="moveHandle emptySlot">＋</button>')+pin+'<select aria-label="'+D(k+2)+' '+(j+1)+'" onchange="dsAssign('+k+','+j+',Number(this.value))"><option value="" selected disabled>⌄</option>'+(id?'<option value="0">'+T(9)+'</option>':'')+choices+'</select></div>'
 }
 function pickPlayer(id){
  moveFrom=id
@@ -1673,6 +1767,7 @@ dsPanel.ondragend=()=>{draggedPlayer=0;highlightDrop(null)}
 dsPanel.addEventListener('pointerdown',e=>{
  const b=e.target.closest('[data-player]')
  if(!canLineup()||!b||!e.isPrimary||e.pointerType==='mouse')return
+ if(b.closest('.poolRows')&&!e.target.closest('.grip'))return
  finger={id:+b.dataset.player,p:e.pointerId,x:e.clientX,y:e.clientY}
  b.setPointerCapture(e.pointerId)
 })
@@ -1712,7 +1807,7 @@ function signupStats(ids){
 function weekList(){
  const keys=Object.keys(weeks).sort().reverse()
  $('stats').innerHTML=''
- $('desert').innerHTML=`<div class="row dsTop"><h2>${W(1)} · ${keys.length}</h2>${isAdmin()?`<button class="primary end" onclick="$('newWeek').hidden=!$('newWeek').hidden">＋ ${W(2)}</button>`:''}</div>${isAdmin()?`<form hidden id="newWeek" class="row" onsubmit="addWeek(event)"><input id="dsMonth" type="month" required value="${keys[0].slice(0,7)}"><select id="dsNum">${[1,2,3,4,5].map(i=>'<option value="'+i+'">'+W(11)+' '+i+'</option>').join('')}</select>
+ $('desert').innerHTML=`<div class="row dsTop"><h2>${W(1)} · ${keys.length}</h2>${canManageDesert()?`<button class="primary end" onclick="$('newWeek').hidden=!$('newWeek').hidden">＋ ${W(2)}</button>`:''}</div>${canManageDesert()?`<form hidden id="newWeek" class="row" onsubmit="addWeek(event)"><input id="dsMonth" type="month" required value="${keys[0].slice(0,7)}"><select id="dsNum">${[1,2,3,4,5].map(i=>'<option value="'+i+'">'+W(11)+' '+i+'</option>').join('')}</select>
  <details><summary>${D(15)} · ${W(6)}</summary>${allianceFields("dsA")}</details><details><summary>${D(16)} · ${W(6)}</summary>${allianceFields("dsB")}</details><button class="primary">${W(2)}</button><span id="weekError" role="alert"></span></form>`:''}`+
  [true,null,false].map(state=>{
  const open=state!==false
@@ -1729,40 +1824,42 @@ function weekList(){
  }).join('')+'<p class="dsNote">'+(dsFailed?D(37):W(10))+'</p>'
 }
 function weekNav(){
- return '<div class="row weekNav"><button onclick="showWeeks()">← '+W(1)+'</button><h2>'+weekTitle(week)+'</h2><i class="r4">'+(ds.finished?A(10):P(ds.phase))+'</i><div class="row end">'+(ds.phase===0?[3,1]:isAdmin()&&ds.phase===2?[3,1,2,4]:[3,1,2]).map(n=>'<button class="'+(desert===n?'primary':'')+'" onclick="openDesert('+n+')">'+(n===4?A(0):W(6-n))+'</button>').join('')+'</div></div>'
+ return '<div class="row weekNav"><button onclick="showWeeks()">← '+W(1)+'</button><h2>'+weekTitle(week)+'</h2><i class="r4">'+(ds.finished?A(10):P(ds.phase))+'</i><div class="row end">'+(ds.phase===0?[3,1]:canManageDesert()&&ds.phase===2?[3,1,2,4]:[3,1,2]).map(n=>'<button class="'+(desert===n?'primary':'')+'" onclick="openDesert('+n+')">'+(n===4?A(0):W(6-n))+'</button>').join('')+'</div></div>'
 }
 
 
 function applyTeam(t){if(!selfId||barred(selfId)||expired(ds)||ds.phase!==0||![-1,0,1].includes(t))return;writeShared('/apply',{week,team:t})}
 function dsAssign(k,j,id){
  if(!canLineup())return
- if(!isAdmin())return
+ if(!canManageDesert())return
  if(ds.phase!==1||!editing||id&&!candidates(team).includes(id)||!Number.isInteger(id)||id<0||id>dsPeople.length||id&&ds.groups.flat(2).includes(id))return
- ds.groups[team][k][j]=id;dsSave()
+ if(isPinned(ds.groups[team][k][j]))return
+ checkpoint();ds.groups[team][k][j]=id;dsSave()
 }
 function openDesert(n){
  if(!leaveLineup())return
  leaveSettings()
  leaveNotices()
- if(n===4&&(!isAdmin()||ds.phase!==2))n=2;if(n===2&&ds.phase===0)n=1;desert=n;editing=false;selected=-1;mapping=false
+ if(n===4&&(!canManageDesert()||ds.phase!==2))n=2;if(n===2&&ds.phase===0)n=1;desert=n;editing=false;selected=-1;mapping=false
  team=ds.apps[selfId]??(ds.groups[1].flat().includes(selfId)?1:0)
  $('regular').hidden=true;$('desert').hidden=false
  $('listTab').className=$('mapTab').className=''
  dsRender()
 }
 function dsRender(){
- if(!isAdmin())editing=false
+ if(!canManageDesert()){editing=false;if(desert===4)desert=2}
  $('desertTab').className='on'
  $('title').textContent=W(0);document.title='TIKI · '+W(0)
+ if(canManageDesert()&&!isAdmin()){const badge=document.createElement('span');badge.className='managerBadge';badge.textContent=mgr(0);$('title').append(' ',badge)}
  if(!week){weekList();return}
  const my=ds.apps[selfId],g=ds.groups[team],mine=position(selfId),count=t=>appIds(t).length
  const stats=desert===1||ds.phase===0?[[D(18),barred(selfId)?A(5):my==null?D(19):D(15+my)],[D(15),count(0)],[D(16),count(1)]]:[[D(24),g.slice(0,12).flat().filter(Boolean).length],[D(14),g[12].filter(Boolean).length],[D(29),mine]]
  $('stats').innerHTML=stats.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
  let out=weekNav()+deadlineView(ds,true)+opponentPanel()
- if(desert===4&&isAdmin()&&ds.phase===2){$('desert').innerHTML=out+attendance();return}
+ if(desert===4&&canManageDesert()&&ds.phase===2){$('desert').innerHTML=out+attendance();return}
  if(barred(selfId))out+='<p class="penalty">'+A(6)+'</p>'
- if(isAdmin()&&ds.phase!==2&&bans(week).length)out+='<p class="penalty">'+A(5)+' · '+bans(week).map(who).join(', ')+'</p>'
- if(isAdmin()&&ds.finished)out+='<p class="penalty">'+A(1)+' · '+(ds.absent.map(who).join(', ')||A(11))+'</p>'
+ if(canManageDesert()&&ds.phase!==2&&bans(week).length)out+='<p class="penalty">'+A(5)+' · '+bans(week).map(who).join(', ')+'</p>'
+ if(canManageDesert()&&ds.finished)out+='<p class="penalty">'+A(1)+' · '+(ds.absent.map(who).join(', ')||A(11))+'</p>'
  if(dsFailed)out+='<p class="penalty">'+D(37)+'</p>'
  if(ds.phase===0)out+='<p class="dsNote">'+P(9)+'</p>'
  if(desert===3){
@@ -1772,22 +1869,22 @@ function dsRender(){
  if(desert===1){
  out+='<div class="dsGrid">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div>${matchSchedule(week,t)}${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0&&!expired(ds)?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}<h3>${D(17)} · ${count(t)}</h3>${signupStats(appIds(t))}${appIds(t).map((id,i)=>'<div class="dsName signupRow '+(id===selfId?'own':'')+'">'+signupPerson(id,i)+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
  }else{
- out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="moveFrom=null;team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}${matchSchedule(week,t)}</button>`).join('')+ (!isAdmin()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+A(3)+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':editing?'<button class="end" onclick="leaveLineup()">'+T(10)+'</button><button class="primary" id="lineSave" onclick="storeLineup()">'+N(5)+'</button>':'<button class="end" onclick="beginLineup()">'+D(25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'
+ out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="moveFrom=null;team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}${matchSchedule(week,t)}</button>`).join('')+ (!canManageDesert()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+A(3)+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':editing?'<button class="end" onclick="leaveLineup()">'+T(10)+'</button><button class="primary" id="lineSave" onclick="storeLineup()">'+N(5)+'</button>':'<button class="end" onclick="beginLineup()">'+D(25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'
  const waiting=lineupIds().filter(id=>!ds.groups.flat(2).includes(id)).sort((a,b)=>(dsPeople[b-1].h||0)-(dsPeople[a-1].h||0))
  if(editing){
-  out+='<div class="lineupTools"><button class="primary" id="balance" onclick="distribute()" '+(lineupIds().length?'':'disabled')+'>'+B(0)+' · THP</button><small>'+B(1)+' '+(lineupChanged()?M(4):'')+'</small></div>'
+  out+='<div class="lineupTools"><select aria-label="THP / T1" onchange="basis=this.value;dsSave()"><option value="h" '+(basis==='h'?'selected':'')+'>THP</option><option value="t" '+(basis==='t'?'selected':'')+'>'+pinText(5)+'</option></select><button class="primary" id="balance" onclick="distribute()" '+(lineupIds().length?'':'disabled')+'>'+pinText(0)+'</button><button onclick="distribute(true)" '+(teamPins().length?'':'disabled')+'>'+pinText(1)+' ('+teamPins().length+')</button><button onclick="undoTeam()" '+(historyByTeam[team].length?'':'disabled')+'>'+pinText(4)+'</button><small>'+B(1)+' '+(lineupChanged()?M(4):'')+'</small></div>'
   out+='<div class="lineupPool" data-slot="-1,-1"><b>'+P(8)+' ('+waiting.length+')</b> · '+B(10)+'<div class="poolRows">'+waiting.map(lineButton).join('')+'</div></div>'
  }else if(waiting.length)out+='<p>'+P(8)+' ('+waiting.length+') · '+waiting.map(who).join(', ')+'</p>'
  const notes=[D(31)+' +10%',D(32)+' +15%',D(33),'50 pts/s','80 pts/s',D(33),D(33),'50 pts/s',D(33),D(34)+' −15%',D(35)+' −50%','','']
  const used=new Set(ds.groups.flat(2)),free=candidates(team).filter(id=>!used.has(id)).sort((a,b)=>Number(ds.apps[b]===team)-Number(ds.apps[a]===team))
  const choices=free.map(id=>'<option value="'+id+'">'+(ds.apps[id]!=null?D(15+ds.apps[id])+' · ':'')+plainWho(id)+'</option>').join('')
  out+='<div class="dsBoard">'+g.map((r,k)=>{
- const active=r.filter(Boolean),power=active.reduce((s,id)=>s+(dsPeople[id-1].h||0),0),missing=active.some(id=>!dsPeople[id-1].h)
- return `<article class="facility f${k} ${r.includes(selfId)?'home':''}"><h3>${D(k+2)}</h3>${r.map((id,j)=>editing?editSlot(id,k,j,choices):`<div class="dsName ${id===selfId?'own':''}">${signupPerson(id,id?g.flat().filter(Boolean).indexOf(id):null)}${id===selfId?'<i>'+selfLabels[language][0]+'</i>':[94,95].includes(id)?'<small>'+D(36)+'</small>':''}</div>`).join('')}<small>${notes[k]}</small>${active.length&&k!==12?'<b>THP · '+(missing?'—':fmt(power))+'</b>':''}</article>`
+ const metric=editing?basis:'h',active=r.filter(Boolean),power=active.reduce((s,id)=>s+(dsPeople[id-1][metric]||0),0),missing=active.some(id=>!dsPeople[id-1][metric])
+ return `<article class="facility f${k} ${r.includes(selfId)?'home':''}"><h3>${D(k+2)}</h3>${r.map((id,j)=>editing?editSlot(id,k,j,choices):`<div class="dsName ${id===selfId?'own':''}">${signupPerson(id,id?g.flat().filter(Boolean).indexOf(id):null)}${id===selfId?'<i>'+selfLabels[language][0]+'</i>':[94,95].includes(id)?'<small>'+D(36)+'</small>':''}</div>`).join('')}<small>${notes[k]}</small>${active.length&&k!==12?'<b>'+(metric==='t'?'T1':'THP')+' · '+(missing?'—':fmt(power))+'</b>':''}</article>`
  }).join('')+'</div>'
  }
- if(isAdmin()&&desert===1&&ds.phase===0)out+='<p><button class="primary" onclick="changePhase(1)" '+(Object.keys(ds.apps).length?'':'disabled')+'>'+P(3)+'</button></p>'
- if(isAdmin()&&desert===1&&ds.phase!==0&&!ds.legacy&&!ds.finished)out+='<p><button onclick="changePhase(0)">'+P(4)+'</button></p>'
+ if(canManageDesert()&&desert===1&&ds.phase===0)out+='<p><button class="primary" onclick="changePhase(1)" '+(Object.keys(ds.apps).length?'':'disabled')+'>'+P(3)+'</button></p>'
+ if(canManageDesert()&&desert===1&&ds.phase!==0&&!ds.legacy&&!ds.finished)out+='<p><button onclick="changePhase(0)">'+P(4)+'</button></p>'
  $('desert').innerHTML=out+'<p class="dsNote">'+(dsFailed?D(37):D(27))+'</p>'
 }
 

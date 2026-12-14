@@ -222,8 +222,27 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 #panHelp{display:block;margin-top:10px}
 #maptools button.primary:hover{background:#441db9}
 @media(max-width:620px){#legend{display:grid;grid-template-columns:1fr 1fr;font-size:12px}#legend .key{flex:none}#maptools button{font-size:13px}#teams{flex-wrap:wrap}}
+.lineupTools{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:12px 0}
+.lineupTools small{flex:1 1 260px;line-height:1.5}
+.lineupPool{background:#f8f6ff;padding:12px;border-radius:12px;margin-bottom:14px;border:1px dashed #a893dc}
+.poolRows{display:flex;gap:7px;flex-wrap:wrap;max-height:190px;overflow:auto;margin-top:6px}
+.poolRows button,.moveHandle{display:flex;align-items:center;gap:5px;padding:6px;cursor:grab;touch-action:none;font-size:12px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.poolRows button{flex-wrap:wrap}
+.poolRows button small,.moveHandle small{color:#6947be;font-size:11px}
+.moveHandle{flex:1;min-width:0;border:none;border-radius:5px;line-height:1.45}
+.moveHandle>span:last-child{display:grid;min-width:0;gap:2px}
+.lineSlot{display:flex;align-items:center;padding:4px;gap:2px;border-top:1px solid #edeaf5;min-height:42px}
+.lineSlot select{width:32px;flex:none;padding:2px;font-size:13px;border:1px solid #dfdaec;border-radius:6px;height:32px;color:#5d2de6}
+.lineSlot select option{color:#211c36}
+.lineSlot button.emptySlot{justify-content:center;color:#6d6381;border:1px dashed #ddd7eb;cursor:pointer}
+#desert .dropOver,#desert .moving{box-shadow:inset 0 0 0 2px #6936de;background:#eee9ff}
+.moveHandle .grip,.poolRows .grip{color:#7746df;letter-spacing:-3px;padding-right:4px}
+.dragGhost{position:fixed;z-index:999;pointer-events:none;background:#5928cf;color:white;padding:7px 12px;border-radius:8px;box-shadow:0 4px 16px #28145144}
+@media(max-width:480px){.lineSlot{padding:2px}.moveHandle{font-size:11px;padding:4px 2px;gap:3px}.lineSlot select{width:25px}.moveHandle .grip{padding-right:2px}}
+.deadline{display:block;color:#5e5673;font-size:13px;line-height:1.6;font-weight:500;letter-spacing:0}.timer{display:block;color:#602bd4;font-variant-numeric:tabular-nums}.timer[data-ended=true]{color:#ac3148}#deadlineEdit{margin:10px 0 15px;padding:10px 14px;background:#f6f3ff;border-radius:10px}#deadlineEdit summary{color:#5427c8;font-weight:700;cursor:pointer}#deadlineEdit form{margin-top:10px}#deadlineEdit input{max-width:100%}.weekRow strong{display:block}.weekRow .deadline{margin-top:10px}.lineSlot select{appearance:none;background:#f3f0fc;text-align:center}
+.rivalGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.rivalBox{border:1px solid #e4def3;border-radius:10px;padding:12px;overflow-wrap:anywhere}.rivalBox summary,#rivalDialog summary{cursor:pointer;color:#5327bb;font-weight:bold}.rivalBody{padding-top:10px;font-size:13px}.rivalLine{display:grid;grid-template-columns:20px 1.4fr 1fr 1fr 1fr;gap:5px;padding:8px 0;border-bottom:1px solid #eeeaf8;align-items:center}.rivalBody button{margin-top:12px}#rivalDialog{width:min(720px,96vw);border:0;border-radius:14px;color:#281b48;padding:18px}#rivalDialog::backdrop{background:#19113770}#rivalDialog details{margin:14px 0}#rivalCsv{width:100%}.rivalInputs{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:5px;margin:6px 0;font-size:13px;overflow-wrap:anywhere}.rivalInputs>*{width:100%;min-width:0;padding:7px 4px}#rivalError{color:#a72946}@media(max-width:860px){.rivalGrid{grid-template-columns:1fr}.rivalLine{font-size:12px;grid-template-columns:16px 1.2fr .9fr 1fr 1fr}}@media(max-width:540px){#rivalDialog{padding:12px}#rivalFields .rivalInputs{grid-template-columns:1fr 1fr;background:#f4f1fc;padding:8px;border-radius:8px}#rivalName{max-width:100%}}
 </style>
-<body><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
+<body><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
 <label><span id="newCaption"></span><input id="newPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
 <label><span id="repeatCaption"></span><input id="repeatPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
@@ -350,7 +369,7 @@ $('csvFile').onchange=async e=>{
  if(file)$('csvText').value=await file.text()
  e.target.value=''
 }
-function parseRoster(raw){
+function parseRoster(raw,opponent=false){
  const bad=["열 이름, 중복 닉네임, 숫자 또는 파일 인코딩을 확인하세요.","Check columns, duplicate names, numbers and encoding.","请检查列名、重复昵称、数字和编码。","ตรวจคอลัมน์ ชื่อซ้ำ ตัวเลขและการเข้ารหัส","Kiểm tra cột, tên trùng, số và mã hóa.","Confira colunas, nomes duplicados, números e codificação.","請檢查列名、重複暱稱、數字和編碼。"][language]
  const check=v=>{if(!v)throw bad}
  raw=raw.trim().replace(/\r\n?/g,'\n')
@@ -369,7 +388,7 @@ function parseRoster(raw){
  check(!quoted&&rows.length>1)
  const headers=rows.shift().map(x=>x.toLowerCase())
  const col=(...names)=>names.map(x=>headers.indexOf(x)).find(i=>i>=0)
- const N=col('name','닉네임'),R=col('rank','등급'),U=col('t1 type','1군 군종'),T1=col('t1 power','1군 투력'),H=col('total hero power','총 영웅 투력',...($('useHero').checked?['hero power']:[]))
+ const N=col('name','닉네임'),R=col('rank','등급'),U=col('t1 type','1군 군종'),T1=col('t1 power','1군 투력'),H=col('total hero power','총 영웅 투력',...(opponent||$('useHero').checked?['hero power']:[]))
  check(N!=null&&(R!=null||T1!=null||H!=null||U!=null))
  const seen=new Set(),key=s=>s.normalize().replace(/\s+/g,' ')
  const existing=new Map(data.filter(Boolean).map(m=>[key(m.n),m.id]))
@@ -802,11 +821,11 @@ async function resetUser(id){
  finally{pending=false}
 }
 function applicantActions(id,t){
- if(!isAdmin()||ds.phase!==0)return ''
+ if(!isAdmin()||ds.phase!==0||expired(ds))return ''
  return '<div class="row appEdits"><button onclick="moveApp('+id+','+(1-t)+')">→ '+D(16-t)+'</button><button onclick="moveApp('+id+',-1)">'+L(11)+'</button></div>'
 }
 function moveApp(memberId,team){
- if(!isAdmin()||ds.phase!==0||pending)return
+ if(!isAdmin()||ds.phase!==0||pending||expired(ds))return
  const previous=ds.apps[memberId]
  if(previous==null||!confirm(plainWho(memberId)+' · '+(team===-1?L(12):D(15+previous)+' → '+D(15+team)+' · '+L(13))))return
  writeShared('/apply',{week,team,memberId,previous})
@@ -829,7 +848,7 @@ async function api(path,body){
  if(!res.ok)throw res.status
  return res.json()
 }
-function hydrate(packet){waitingId=0;
+function hydrate(packet){waitingId=0;originalGroups=null;moveFrom=null;serverOffset=packet.serverNow?packet.serverNow-Date.now():0;
  if(packet.data){
   data=[];packet.data.forEach((m,i)=>{m.id??=i+1;data[m.id-1]=m})
   positions=[];packet.data.slice().sort((a,b)=>b.t-a.t||a.id-b.id).forEach((m,i)=>positions[m.id]=i+1)
@@ -944,8 +963,8 @@ async function writeShared(path,body){
   const result=await api(path,body)
   if(path==='/apply'){hydrate(await api('/state?init=1'));refreshScreen()}
   else version=result.version
-  return true
   $('sync').textContent=''
+  return true
  }catch(error){
   if(error===401)return endSession()
   try{hydrate(await api('/state?init=1'));historyStack.length=0;selected=-1;editing=false;editingPost=-1
@@ -981,13 +1000,13 @@ $('loginForm').onsubmit=async e=>{
 }
 $('logout').onclick=async()=>{try{await api('/logout',{})}catch{}finally{await endSession()}}
 async function checkShared(){
- if(mapOriginal||!token||!selfId||pending||checking||document.hidden||editing||desert===4||!$('postForm').hidden||$('newWeek')&&!$('newWeek').hidden)return
+ if($('rivalDialog').open||$('deadlineEdit')?.open||mapOriginal||!token||!selfId||pending||checking||document.hidden||editing||desert===4||!$('postForm').hidden||$('newWeek')&&!$('newWeek').hidden)return
  const old=version
  checking=true
  try{
   const latest=await api('/version');$('sync').textContent='';if(latest.version===old)return
   const packet=await api('/state?init=1')
-  if(!mapOriginal&&!pending&&old===version&&packet.version>version&&!editing&&desert!==4&&$('postForm').hidden&&(!$('newWeek')||$('newWeek').hidden)){
+  if(!$('rivalDialog').open&&!$('deadlineEdit')?.open&&!mapOriginal&&!pending&&old===version&&packet.version>version&&!editing&&desert!==4&&$('postForm').hidden&&(!$('newWeek')||$('newWeek').hidden)){
    hydrate(packet);historyStack.length=0;refreshScreen()
   }
  }catch(err){if(err===401)endSession();else $('sync').textContent=S(2)}
@@ -1144,6 +1163,7 @@ function recordAbsences(ids){
 
 
 function changePhase(next){
+ if(originalGroups||pending)return
  if(ds.finished)return
  if(!isAdmin())return
  if(!week||next===ds.phase)return
@@ -1153,7 +1173,7 @@ function changePhase(next){
  ds.groups.forEach(g=>g.forEach(r=>r.fill(0)))
  }
  if(next===2&&(!ds.groups.flat(2).some(Boolean)||!confirm(P(6)+'?')))return
- ds.phase=next;saveWeeks();openDesert(next===0?1:2);editing=next===1;dsRender()
+ ds.phase=next;saveWeeks();openDesert(next===0?1:2);if(next===1)beginLineup();else dsRender()
 }
 const matchTimes={'2026-12-3':['2026-12-18T20:00:00+09:00','2026-12-19T10:00:00+09:00']}
 function matchSchedule(key,t){
@@ -1189,9 +1209,10 @@ function weekTitle(key){
  return [y+'년 '+m+'월 '+w+'주차',m+'/'+y+' · Week '+w,y+'年'+m+'月第'+w+'周',m+'/'+y+' · สัปดาห์ '+w,'Tháng '+m+'/'+y+' · Tuần '+w,m+'/'+y+' · Semana '+w,y+'年'+m+'月第'+w+'週'][language]
 }
 function escapeTeam(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')||'—'}
-function saveWeeks(){saveField('weeks',weeks)}
-function dsSave(){saveWeeks();dsRender()}
+function saveWeeks(){return saveField('weeks',weeks)}
+function dsSave(){moveFrom=null;dsRender()}
 function showWeeks(){
+ if(!leaveLineup())return
  leaveSettings()
  leaveNotices()
  week=null;editing=false;desert=2;selected=-1;mapping=false
@@ -1213,6 +1234,284 @@ function addWeek(event){
  weeks[key]={rivals:['dsA','dsB'].map(id=>escapeTeam($(id).value.trim())),ds:emptyBattle()}
  saveWeeks();selectWeek(key)
 }
+let serverOffset=0
+const rivalCopy=[
+ ['상대 연맹','상대 정보 편집','아직 입력된 정보가 없습니다.','1군 투력 순 · 원 단위 또는 M 입력','CSV에서 상위 10명 불러오기','닉네임과 1군 투력을 확인하세요. 중복 닉네임은 허용되지 않습니다.','이 조의 상대 정보를 저장할까요?'],
+ ['Opponent','Edit opponent','No data yet.','By T1 power · enter raw values or M','Load top 10 from CSV','Check names and T1 power. Names must be unique.','Save opponent data for this team?'],
+ ['对手','编辑对手','暂无数据','一队战力排名 · 输入数字或M','导入 CSV 前10名','检查昵称和一队战力，昵称不可重复。','保存该组对手资料？'],
+ ['คู่แข่ง','แก้ไขคู่แข่ง','ยังไม่มีข้อมูล','เรียงตามพลังทีม 1 · ตัวเลขหรือ M','โหลด 10 อันดับจาก CSV','ตรวจชื่อและพลังทีม 1 ห้ามชื่อซ้ำ','บันทึกข้อมูลคู่แข่งหรือไม่'],
+ ['Đối thủ','Sửa đối thủ','Chưa có dữ liệu','Theo sức mạnh đội 1 · số hoặc M','Lấy 10 người từ CSV','Kiểm tra tên và lực chiến đội 1. Tên không được trùng.','Lưu đối thủ của đội này?'],
+ ['Adversário','Editar adversário','Sem dados.','Por poder T1 · número ou M','Carregar top 10 do CSV','Confira nomes e poder T1. Evite duplicatas.','Salvar o adversário desta equipe?'],
+ ['對手','編輯對手','暫無資料','一隊戰力排名 · 輸入數字或M','匯入 CSV 前10名','檢查暱稱和一隊戰力，暱稱不可重複。','儲存該組對手資料？']
+]
+const R=i=>rivalCopy[language][i]
+function opponentPanel(){
+ return '<div class="rivalGrid">'+[0,1].map(t=>{
+  const list=ds.scouts?.[t]||[]
+  return '<details class="rivalBox"><summary>'+D(15+t)+' · '+R(0)+' · '+(rivals[t]||'—')+' · TOP 10</summary><div class="rivalBody">'+(list.length?'<div class="rivalLine"><b>#</b><b>'+T(28)+'</b><b>'+unitLabels[language][0]+'</b><b>'+T(31)+'</b><b>'+T(30)+'</b></div>'+list.map((m,i)=>'<div class="rivalLine"><b>'+(i+1)+'</b><span>'+escapeTeam(m.n)+'</span><span>'+unitText(m.unit)+'</span><b>'+fmt(m.t)+'</b><span>'+fmt(m.h)+'</span></div>').join(''):'<p>'+R(2)+'</p>')+(isAdmin()?'<button type="button" onclick="editOpponent('+t+')">'+R(1)+'</button>':'')+'</div></details>'
+ }).join('')+'</div>'
+}
+let opponentIndex=0
+function editOpponent(t){
+ if(!isAdmin()||!week||pending||originalGroups&&!leaveLineup())return
+ opponentIndex=t
+ $('rivalDialog').innerHTML='<form id="rivalForm"><h2>'+D(15+t)+' · '+R(1)+'</h2><p>'+R(3)+'</p><label>'+R(0)+' <input maxlength="48" id="rivalName" required></label><details><summary>CSV</summary><textarea id="rivalCsv" rows="4" placeholder="Name,T1 type,T1 power,Total Hero Power"></textarea><button type="button" id="rivalLoad">'+R(4)+'</button></details><div class="rivalInputs"><b>'+T(28)+'</b><b>'+unitLabels[language][0]+'</b><b>'+T(31)+'</b><b>'+T(30)+'</b></div><div id="rivalFields"></div><p id="rivalError" role="alert"></p><div class="row"><button class="end" type="button" id="cancelRival">'+T(10)+'</button><button class="primary">'+N(5)+'</button></div></form>'
+ $('rivalName').value=(rivals[t]||'').replace(/^—$/,'').replaceAll('&quot;','"').replaceAll('&amp;','&')
+ function populate(rows){
+  $('rivalFields').replaceChildren()
+  for(let i=0;i<10;i++){
+   const row=document.createElement('div'),m=rows[i]||{}
+   row.className='rivalInputs'
+   row.innerHTML='<input aria-label="'+T(28)+'" maxlength="80"><select aria-label="'+unitLabels[language][0]+'"><option value="">—</option>'+unitKeys.map(k=>'<option value="'+k+'">'+unitText(k)+'</option>').join('')+'</select><input aria-label="'+T(31)+'"><input aria-label="'+T(30)+'">'
+   ;[m.n,m.unit,m.t,m.h].forEach((v,j)=>row.children[j].value=v||'')
+   for(const field of row.children)if(field.tagName==='INPUT')field.placeholder=field.getAttribute('aria-label')
+   $('rivalFields').append(row)
+  }
+ }
+ populate(ds.scouts?.[t]||[])
+ $('cancelRival').onclick=()=>$('rivalDialog').close()
+ $('rivalLoad').onclick=()=>{
+  try{
+   const rows=parseRoster($('rivalCsv').value,true).filter(m=>m.t).sort((a,b)=>b.t-a.t)
+   if(!rows.length)throw Error()
+   populate(rows.slice(0,10));$('rivalError').textContent=''
+  }catch{$('rivalError').textContent=R(5)}
+ }
+ $('rivalForm').onsubmit=saveOpponent
+ $('rivalDialog').showModal()
+}
+async function saveOpponent(e){
+ e.preventDefault()
+ if(!isAdmin()||pending||!week)return
+ const t=opponentIndex,seen=new Set(),rows=[],name=$('rivalName').value.trim()
+ function power(value){
+  if(!value)return null
+  const v=value.replaceAll(',','')
+  if(!/^\d+(?:\.\d{1,6})?M$/i.test(v)&&!/^\d+$/.test(v))throw Error()
+  const n=/m$/i.test(v)?Math.round(parseFloat(v)*1e6):Number(v)
+  if(!Number.isSafeInteger(n)||n<=0)throw Error()
+  return n
+ }
+ try{
+  if(!name||/[<>]/.test(name))throw Error()
+  for(const row of $('rivalFields').children){
+   const [n,unit,t1,h]=Array.from(row.children,x=>x.value.trim())
+   if(!n&&!unit&&!t1&&!h)continue
+   const key=n.normalize().replace(/\s+/g,' ')
+   if(!n||!t1||/[<>]/.test(n)||seen.has(key))throw Error()
+   seen.add(key);rows.push({n,unit:unit||null,t:power(t1),h:power(h)})
+  }
+ }catch{$('rivalError').textContent=R(5);return}
+ if(!confirm(R(6)))return
+ const next=JSON.parse(JSON.stringify(weeks)),item=next[week]
+ item.rivals[t]=escapeTeam(name)
+ item.ds.scouts??=[[],[]]
+ item.ds.scouts[t]=rows.sort((a,b)=>b.t-a.t)
+ $('rivalDialog').close()
+ if(await saveField('weeks',next)){
+  weeks=next;ds=item.ds;rivals=item.rivals;dsRender()
+  $('desert').querySelectorAll('.rivalBox')[t].open=true
+ }
+}
+const battleCopy=[
+ ['균등분배','드래그하거나 두 자리를 차례로 누르세요.','신청 마감','남은 시간','기한 없음','기한 설정','기한 해제','한국 시간','미래 시각을 선택하세요.','선택한 조의 배치를 다시 구성할까요?','거점에서 대기열로 이동','저장하지 않은 배치를 버릴까요?'],
+ ['Balance by THP','Drag or tap two slots.','Registration deadline','Time left','No deadline','Set deadline','Remove deadline','Korea time','Choose a future time.','Rebuild this team’s lineup?','Return to waiting list','Discard unsaved lineup?'],
+ ['均衡分配','拖动或依次点击两个位置。','报名截止','剩余时间','无期限','设置截止时间','取消期限','韩国时间','请选择未来时间。','重新分配该组？','移回等待区','放弃未保存的布阵？'],
+ ['จัดสมดุล','ลากหรือแตะสองตำแหน่ง','ปิดรับสมัคร','เวลาที่เหลือ','ไม่กำหนด','ตั้งเวลา','ยกเลิกเวลา','เวลาเกาหลี','เลือกเวลาในอนาคต','จัดทีมนี้ใหม่หรือไม่','กลับไปคิว','ทิ้งการเปลี่ยนแปลงหรือไม่'],
+ ['Chia đều','Kéo hoặc chạm hai vị trí.','Hạn đăng ký','Còn lại','Không giới hạn','Đặt hạn','Bỏ hạn','Giờ Hàn Quốc','Chọn thời gian trong tương lai.','Xếp lại đội này?','Đưa về hàng chờ','Bỏ thay đổi?'],
+ ['Equilibrar','Arraste ou toque em duas posições.','Fim das inscrições','Tempo restante','Sem prazo','Definir prazo','Remover prazo','Hora da Coreia','Escolha uma data futura.','Refazer a formação desta equipe?','Voltar à fila','Descartar alterações?'],
+ ['均衡分配','拖動或依次點擊兩個位置。','報名截止','剩餘時間','無期限','設定截止時間','取消期限','韓國時間','請選擇未來時間。','重新分配該組？','移回等候區','放棄未儲存的佈陣？']
+]
+const B=i=>battleCopy[language][i]
+const nowBattle=()=>Date.now()+serverOffset
+const expired=d=>!!d.deadline&&d.deadline<=nowBattle()
+function remaining(at){
+ const s=Math.max(0,Math.ceil((at-nowBattle())/1000))
+ return s?B(3)+' · '+[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':'):P(5)
+}
+function deadlineView(d,controls=false){
+ if(d.phase!==0)return ''
+ const at=d.deadline
+ const label=at?new Date(at).toLocaleString(langs[language],{timeZone:'Asia/Seoul',dateStyle:'short',timeStyle:'short'})+' KST':B(4)
+ const input=at?new Date(at+32400000).toISOString().slice(0,16):''
+ const timer=at?'<b class="timer" data-until="'+at+'" data-ended="'+expired(d)+'">'+remaining(at)+'</b>':''
+ const edit=controls&&isAdmin()?'<details id="deadlineEdit"><summary>'+B(5)+'</summary><form class="row" onsubmit="event.preventDefault();setDeadline(false)"><label>'+B(7)+' (KST) <input type="datetime-local" id="deadlineValue" value="'+input+'" required></label><button class="primary">'+N(5)+'</button>'+(at?'<button type="button" onclick="setDeadline(true)">'+B(6)+'</button>':'')+'</form></details>':''
+ return '<span class="deadline">'+B(2)+' · '+label+timer+'</span>'+edit
+}
+async function setDeadline(clear){
+ if(!isAdmin()||pending||!week||ds.phase!==0)return
+ const at=clear?null:Date.parse($('deadlineValue').value+':00+09:00')
+ if(!clear&&(!Number.isFinite(at)||at<=nowBattle()))return alert(B(8))
+ if(clear&&!confirm(B(6)+'?'))return
+ const next=JSON.parse(JSON.stringify(weeks))
+ next[week].ds.deadline=at
+ if(await saveField('weeks',next)){ds.deadline=at;dsRender()}
+}
+setInterval(()=>{
+ if(!desert||!selfId)return
+ let redraw=false
+ for(const el of $('desert').querySelectorAll('[data-until]')){
+  const at=Number(el.dataset.until)
+  el.textContent=remaining(at)
+  if(at<=nowBattle()&&el.dataset.ended==='false')redraw=true
+ }
+ if(redraw){
+  const value=$('deadlineValue')?.value,open=$('deadlineEdit')?.open
+  dsRender()
+  if(open&&$('deadlineEdit')){$('deadlineEdit').open=true;$('deadlineValue').value=value}
+ }
+},1000)
+let originalGroups=null,moveFrom=null
+const canLineup=()=>isAdmin()&&desert===2&&editing&&ds.phase===1&&!ds.finished&&!pending
+const lineupChanged=()=>originalGroups!==null&&JSON.stringify(originalGroups)!==JSON.stringify(ds.groups)
+function beginLineup(){
+ if(!isAdmin()||ds.phase!==1||ds.finished)return
+ originalGroups=ds.groups.map(g=>g.map(r=>r.slice()))
+ editing=true;moveFrom=null;dsRender()
+}
+function leaveLineup(){
+ if(!originalGroups)return true
+ if(lineupChanged()&&!confirm(B(11)))return false
+ ds.groups=originalGroups;editing=false;originalGroups=null;moveFrom=null;dsRender();return true
+}
+async function storeLineup(){
+ if(!canLineup())return
+ if(lineupChanged()&&!await saveField('weeks',weeks))return
+ originalGroups=null;editing=false;moveFrom=null;dsRender()
+}
+window.addEventListener('beforeunload',e=>{if(lineupChanged()){e.preventDefault();e.returnValue=''}})
+for(const id of ['noticeTab','listTab','mapTab','settingsTab','logout','passwordMenu']){
+ $(id).addEventListener('click',e=>{if(!leaveLineup()){e.preventDefault();e.stopImmediatePropagation()}},true)
+}
+function balancedGroup(ids){
+ const g=Array.from({length:13},(_,i)=>Array(i===12?10:3).fill(0))
+ const power=id=>dsPeople[id-1]?.h||0
+ const sorted=[...new Set(ids)].sort((a,b)=>power(b)-power(a)||a-b)
+ const next=sorted.slice(0,20)
+ const put=(k,id)=>{if(id)g[k][g[k].indexOf(0)]=id}
+ for(const k of [11,11,3,7,10,10,7,3])put(k,next.shift())
+ const destinations=[2,5,6,8,3,7]
+ const total=k=>g[k].reduce((v,id)=>v+power(id),0)
+ const movable=[]
+ while(next.length&&movable.length<10){
+  const k=destinations.filter(k=>g[k].includes(0)&&(k===3||k===7||!g[k][1])).sort((a,b)=>total(a)-total(b)||a-b)[0]
+  movable.push([k,g[k].indexOf(0)]);put(k,next.shift())
+ }
+ // Swap only the remaining ten slots when this reduces the sum of squared totals.
+ for(let round=0;round<100;round++){
+  let best=0,pair
+  for(const [x,i] of movable)for(const [y,j] of movable){
+   if(x===y)continue
+   const delta=power(g[x][i])-power(g[y][j])
+   const gain=delta*(total(x)-total(y)-delta)
+   if(gain>best){best=gain;pair=[x,i,y,j]}
+  }
+  if(!pair)break
+  const [x,i,y,j]=pair
+  ;[g[x][i],g[y][j]]=[g[y][j],g[x][i]]
+ }
+ next.forEach(id=>put(0,id))
+ sorted.slice(20,30).forEach(id=>put(12,id))
+ return g
+}
+function lineupIds(){
+ return candidates(team).filter(id=>dsPeople[id-1]&&!barred(id)&&!ds.groups[1-team].flat().includes(id))
+}
+function distribute(){
+ if(!canLineup())return
+ const ids=lineupIds()
+ if(!ids.length||ds.groups[team].flat().some(Boolean)&&!confirm(B(9)))return
+ ds.groups[team]=balancedGroup(ids)
+ dsSave()
+}
+function movePlayer(id,k,j){
+ if(!canLineup()||!lineupIds().includes(id))return
+ const g=ds.groups[team],from=g.findIndex(r=>r.includes(id))
+ if(k===-1){
+  if(from<0)return
+  g[from][g[from].indexOf(id)]=0
+ }else{
+  if(!Number.isInteger(g[k]?.[j]))return
+  const occupant=g[k][j]
+  if(occupant===id)return
+  if(from>=0)g[from][g[from].indexOf(id)]=occupant
+  g[k][j]=id
+ }
+ dsSave()
+}
+function lineButton(id){
+ const m=dsPeople[id-1]
+ return '<button class="moveHandle" draggable="true" data-player="'+id+'"><span class="grip">⠿</span><span>'+who(id)+'<small>THP '+fmt(m.h)+'</small></span></button>'
+}
+function editSlot(id,k,j,choices){
+ return '<div class="lineSlot" data-slot="'+k+','+j+'">'+(id?lineButton(id):'<button class="moveHandle emptySlot">＋</button>')+'<select aria-label="'+D(k+2)+' '+(j+1)+'" onchange="dsAssign('+k+','+j+',Number(this.value))"><option value="" selected disabled>⌄</option>'+(id?'<option value="0">'+T(9)+'</option>':'')+choices+'</select></div>'
+}
+function pickPlayer(id){
+ moveFrom=id
+ for(const b of $('desert').querySelectorAll('[data-player]'))b.classList.toggle('moving',+b.dataset.player===id)
+}
+function dropPlayer(id,el){
+ if(!el)return
+ const [k,j]=el.dataset.slot.split(',').map(Number)
+ movePlayer(id,k,j)
+}
+const dsPanel=$('desert')
+let draggedPlayer=0,finger=null,ignoreClick=0
+function highlightDrop(el){
+ dsPanel.querySelector('.dropOver')?.classList.remove('dropOver')
+ el?.classList.add('dropOver')
+}
+dsPanel.addEventListener('click',e=>{
+ if(!canLineup()||e.target.closest('select'))return
+ const player=e.target.closest('[data-player]'),slot=e.target.closest('[data-slot]')
+ if(!player&&!slot)return
+ if(Date.now()<ignoreClick)return
+ const id=+player?.dataset.player
+ if(moveFrom&&slot&&moveFrom!==id&&(!player||+slot.dataset.slot.split(',')[0]>=0))dropPlayer(moveFrom,slot)
+ else pickPlayer(moveFrom===id?null:id||null)
+})
+dsPanel.ondragstart=e=>{
+ const b=e.target.closest('[data-player]')
+ if(!b||!canLineup()||finger)return e.preventDefault()
+ draggedPlayer=+b.dataset.player;e.dataTransfer.setData('text/plain',String(draggedPlayer))
+}
+dsPanel.ondragover=e=>{
+ if(!draggedPlayer)return
+ const el=e.target.closest('[data-slot]')
+ if(el)e.preventDefault()
+ highlightDrop(el)
+}
+dsPanel.ondrop=e=>{
+ if(!draggedPlayer)return
+ e.preventDefault();highlightDrop(null)
+ const id=draggedPlayer;draggedPlayer=0;dropPlayer(id,e.target.closest('[data-slot]'))
+}
+dsPanel.ondragend=()=>{draggedPlayer=0;highlightDrop(null)}
+dsPanel.addEventListener('pointerdown',e=>{
+ const b=e.target.closest('[data-player]')
+ if(!canLineup()||!b||!e.isPrimary||e.pointerType==='mouse')return
+ finger={id:+b.dataset.player,p:e.pointerId,x:e.clientX,y:e.clientY}
+ b.setPointerCapture(e.pointerId)
+})
+dsPanel.addEventListener('pointermove',e=>{
+ if(!finger||finger.p!==e.pointerId)return
+ if(!finger.ghost){
+  if(Math.hypot(e.clientX-finger.x,e.clientY-finger.y)<7)return
+  const ghost=document.createElement('div');ghost.className='dragGhost';ghost.textContent=who(finger.id)
+  document.body.append(ghost);finger.ghost=ghost
+ }
+ finger.ghost.style.left=e.clientX+'px';finger.ghost.style.top=e.clientY-45+'px'
+ if(e.clientY<30||e.clientY>innerHeight-30)window.scrollBy(0,e.clientY<30?-14:14)
+ highlightDrop(document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-slot]'))
+})
+function stopFinger(e){
+ if(!finger||finger.p!==e.pointerId)return
+ const f=finger;finger=null
+ if(!f.ghost)return
+ f.ghost.remove();highlightDrop(null);ignoreClick=Date.now()+350
+ if(e.type==='pointerup')dropPlayer(f.id,document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-slot]'))
+}
+for(const evt of ['pointerup','pointercancel','lostpointercapture'])dsPanel.addEventListener(evt,stopFinger)
 function signupStats(ids){
  const members=ids.map(id=>data[id-1]).filter(Boolean)
  const powers=members.map(m=>m.t).filter(t=>Number.isFinite(t)&&t>0)
@@ -1232,12 +1531,14 @@ function weekList(){
  $('stats').innerHTML=''
  $('desert').innerHTML=`<div class="row dsTop"><h2>${W(1)} · ${keys.length}</h2>${isAdmin()?`<button class="primary end" onclick="$('newWeek').hidden=!$('newWeek').hidden">＋ ${W(2)}</button>`:''}</div>${isAdmin()?`<form hidden id="newWeek" class="row" onsubmit="addWeek(event)"><input id="dsMonth" type="month" required value="${keys[0].slice(0,7)}"><select id="dsNum">${[1,2,3,4,5].map(i=>'<option value="'+i+'">'+W(11)+' '+i+'</option>').join('')}</select>
  <input id="dsA" maxlength="48" placeholder="${D(15)} · ${W(6)}"><input id="dsB" maxlength="48" placeholder="${D(16)} · ${W(6)}"><button class="primary">${W(2)}</button><span id="weekError" role="alert"></span></form>`:''}`+
- [true,false].map(open=>{
- const matches=keys.filter(key=>(weeks[key].ds.phase===0)===open)
- const label=open?P(0):['진행 완료','Completed','已完成','เสร็จสิ้น','Đã hoàn tất','Concluída','已完成'][language]
+ [true,null,false].map(state=>{
+ const open=state!==false
+ const matches=keys.filter(key=>{const d=weeks[key].ds;return (d.phase!==0?false:expired(d)?null:true)===state})
+ if(state===null&&!matches.length)return ''
+ const label=state===null?P(5):open?P(0):['진행 완료','Completed','已完成','เสร็จสิ้น','Đã hoàn tất','Concluída','已完成'][language]
  return '<h3 class="weekGroup '+(open?'open':'')+'">'+label+' · '+matches.length+'</h3>'+matches.map(key=>{
  const item=weeks[key],d=item.ds
- return '<button class="weekRow" onclick="selectWeek(\''+key+'\')"><strong>'+weekTitle(key)+'</strong>'+d.groups.map((g,t)=>{
+ return '<button class="weekRow" onclick="selectWeek(\''+key+'\')"><strong>'+weekTitle(key)+deadlineView(d)+'</strong>'+d.groups.map((g,t)=>{
  const ids=data.map((m,i)=>i+1).filter(id=>d.apps[id]===t&&!barred(id,key))
  return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+matchSchedule(key,t)+'<small>'+(open?D(17)+' '+ids.length:D(24)+' '+g.slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?signupStats(ids):'')+'</span>'
  }).join('')+'<b>'+W(open?5:4)+' →</b></button>'
@@ -1249,13 +1550,15 @@ function weekNav(){
 }
 
 
-function applyTeam(t){if(!selfId||barred(selfId)||ds.phase!==0||![-1,0,1].includes(t))return;writeShared('/apply',{week,team:t})}
+function applyTeam(t){if(!selfId||barred(selfId)||expired(ds)||ds.phase!==0||![-1,0,1].includes(t))return;writeShared('/apply',{week,team:t})}
 function dsAssign(k,j,id){
+ if(!canLineup())return
  if(!isAdmin())return
  if(ds.phase!==1||!editing||id&&!candidates(team).includes(id)||!Number.isInteger(id)||id<0||id>dsPeople.length||id&&ds.groups.flat(2).includes(id))return
  ds.groups[team][k][j]=id;dsSave()
 }
 function openDesert(n){
+ if(!leaveLineup())return
  leaveSettings()
  leaveNotices()
  if(n===4&&(!isAdmin()||ds.phase!==2))n=2;if(n===2&&ds.phase===0)n=1;desert=n;editing=false;selected=-1;mapping=false
@@ -1272,7 +1575,7 @@ function dsRender(){
  const my=ds.apps[selfId],g=ds.groups[team],mine=position(selfId),count=t=>appIds(t).length
  const stats=desert===1||ds.phase===0?[[D(18),barred(selfId)?A(5):my==null?D(19):D(15+my)],[D(15),count(0)],[D(16),count(1)]]:[[D(24),g.slice(0,12).flat().filter(Boolean).length],[D(14),g[12].filter(Boolean).length],[D(29),mine]]
  $('stats').innerHTML=stats.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
- let out=weekNav()
+ let out=weekNav()+deadlineView(ds,true)+opponentPanel()
  if(desert===4&&isAdmin()&&ds.phase===2){$('desert').innerHTML=out+attendance();return}
  if(barred(selfId))out+='<p class="penalty">'+A(6)+'</p>'
  if(isAdmin()&&ds.phase!==2&&bans(week).length)out+='<p class="penalty">'+A(5)+' · '+bans(week).map(who).join(', ')+'</p>'
@@ -1284,18 +1587,20 @@ function dsRender(){
  }
  out+='<div class="row dsTop"><h2>'+D(desert-1)+'</h2></div>'
  if(desert===1){
- out+='<div class="dsGrid">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div>${matchSchedule(week,t)}${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}<h3>${D(17)} · ${count(t)}</h3>${signupStats(appIds(t))}${appIds(t).map((id,i)=>'<div class="dsName signupRow '+(id===selfId?'own':'')+'">'+signupPerson(id,i)+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
+ out+='<div class="dsGrid">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div>${matchSchedule(week,t)}${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0&&!expired(ds)?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}<h3>${D(17)} · ${count(t)}</h3>${signupStats(appIds(t))}${appIds(t).map((id,i)=>'<div class="dsName signupRow '+(id===selfId?'own':'')+'">'+signupPerson(id,i)+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
  }else{
- out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}${matchSchedule(week,t)}</button>`).join('')+ (!isAdmin()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+A(3)+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':'<button class="end" onclick="if(isAdmin()){editing=!editing;dsRender()}">'+D(editing?26:25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'
- const waiting=appIds(team).filter(id=>!ds.groups.flat(2).includes(id))
- if(waiting.length)out+='<p>'+P(8)+' ('+waiting.length+') · '+waiting.map(who).join(', ')+'</p>'
- if(editing)out+='<p>'+D(38)+'</p>'
+ out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="moveFrom=null;team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}${matchSchedule(week,t)}</button>`).join('')+ (!isAdmin()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+A(3)+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':editing?'<button class="end" onclick="leaveLineup()">'+T(10)+'</button><button class="primary" id="lineSave" onclick="storeLineup()">'+N(5)+'</button>':'<button class="end" onclick="beginLineup()">'+D(25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'
+ const waiting=lineupIds().filter(id=>!ds.groups.flat(2).includes(id)).sort((a,b)=>(dsPeople[b-1].h||0)-(dsPeople[a-1].h||0))
+ if(editing){
+  out+='<div class="lineupTools"><button class="primary" id="balance" onclick="distribute()" '+(lineupIds().length?'':'disabled')+'>'+B(0)+' · THP</button><small>'+B(1)+' '+(lineupChanged()?M(4):'')+'</small></div>'
+  out+='<div class="lineupPool" data-slot="-1,-1"><b>'+P(8)+' ('+waiting.length+')</b> · '+B(10)+'<div class="poolRows">'+waiting.map(lineButton).join('')+'</div></div>'
+ }else if(waiting.length)out+='<p>'+P(8)+' ('+waiting.length+') · '+waiting.map(who).join(', ')+'</p>'
  const notes=[D(31)+' +10%',D(32)+' +15%',D(33),'50 pts/s','80 pts/s',D(33),D(33),'50 pts/s',D(33),D(34)+' −15%',D(35)+' −50%','','']
  const used=new Set(ds.groups.flat(2)),free=candidates(team).filter(id=>!used.has(id)).sort((a,b)=>Number(ds.apps[b]===team)-Number(ds.apps[a]===team))
  const choices=free.map(id=>'<option value="'+id+'">'+(ds.apps[id]!=null?D(15+ds.apps[id])+' · ':'')+plainWho(id)+'</option>').join('')
  out+='<div class="dsBoard">'+g.map((r,k)=>{
  const active=r.filter(Boolean),power=active.reduce((s,id)=>s+(dsPeople[id-1].h||0),0),missing=active.some(id=>!dsPeople[id-1].h)
- return `<article class="facility f${k} ${r.includes(selfId)?'home':''}"><h3>${D(k+2)}</h3>${r.map((id,j)=>editing?`<select aria-label="${D(k+2)} ${j+1}" onchange="dsAssign(${k},${j},Number(this.value))"><option value="0">—</option>${id?'<option selected value="'+id+'">'+plainWho(id)+'</option>':''}${choices}</select>`:`<div class="dsName ${id===selfId?'own':''}">${signupPerson(id,id?g.flat().filter(Boolean).indexOf(id):null)}${id===selfId?'<i>'+selfLabels[language][0]+'</i>':[94,95].includes(id)?'<small>'+D(36)+'</small>':''}</div>`).join('')}<small>${notes[k]}</small>${active.length&&k!==12?'<b>THP · '+(missing?'—':fmt(power))+'</b>':''}</article>`
+ return `<article class="facility f${k} ${r.includes(selfId)?'home':''}"><h3>${D(k+2)}</h3>${r.map((id,j)=>editing?editSlot(id,k,j,choices):`<div class="dsName ${id===selfId?'own':''}">${signupPerson(id,id?g.flat().filter(Boolean).indexOf(id):null)}${id===selfId?'<i>'+selfLabels[language][0]+'</i>':[94,95].includes(id)?'<small>'+D(36)+'</small>':''}</div>`).join('')}<small>${notes[k]}</small>${active.length&&k!==12?'<b>THP · '+(missing?'—':fmt(power))+'</b>':''}</article>`
  }).join('')+'</div>'
  }
  if(isAdmin()&&desert===1&&ds.phase===0)out+='<p><button class="primary" onclick="changePhase(1)" '+(Object.keys(ds.apps).length?'':'disabled')+'>'+P(3)+'</button></p>'

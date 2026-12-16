@@ -306,6 +306,32 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .powerRank{display:grid;grid-template-columns:2em 1fr auto;align-items:center;gap:8px;border-top:1px solid #eeeaf7;padding:10px 0;overflow-wrap:anywhere}
 .powerRank b:last-child{text-align:right}
 @media(max-width:520px){.versus{font-size:13px;gap:4px}.comparePick{padding:6px}.comparePick select{font-size:12px;padding:8px 2px}#seasonNav button{padding:8px;font-size:13px}}
+.ovTools,.ovTools>div,.ovLegend,.ovKey,.ovCard h3{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ovTools,.ovCard h3{justify-content:space-between}.ovTools button{font-size:13px;padding:8px 11px}.ovTools button[aria-pressed=true]{background:#5d2bd5;color:white}
+.ovGrid,.ovSides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ovWide{grid-column:1/-1}.ovCard{padding:18px;min-width:0;border:1px solid #e6e1f2;border-radius:14px}
+#analysisPanel .ovCard h3{margin:0 0 13px;font-size:17px}.ovCard select{max-width:100%;color:#5625bf}
+.ovCard small{display:block;color:#665d79;font-size:12px}
+.ovFaction{background:color-mix(in srgb,var(--tone) 6%,white);padding:15px;border-radius:11px}
+.ovFaction>b{color:var(--tone);font-size:16px}.ovFaction small{margin:6px 0 10px}
+.ovFaction div,.ovMix>div+div>div{display:flex;gap:5px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:5px 0}
+.ovFaction strong,.ovMix b{white-space:nowrap}
+.ovCard .ovRank{display:grid;grid-template-columns:26px minmax(0,1fr) 78px;align-items:center;width:100%;background:white;border:none;text-align:left;gap:10px;padding:9px 6px;color:#292042}
+.ovRank:hover{background:#f8f6ff}.ovRank small{float:right}.ovRank strong{text-align:right}
+.ovTrack{display:block;height:9px;margin-top:5px;border-radius:6px;background:#f1eef7;overflow:hidden}.ovTrack i{display:block;height:100%;border-radius:6px}
+.ovHist{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;text-align:center;align-items:end;margin-top:16px;font-size:13px}
+.ovHist i{display:block;background:linear-gradient(#9262f3,#6031d1);border-radius:5px 5px 0 0;margin:4px auto;width:85%}
+.ovHist span{display:block;height:34px;color:#635879;font-size:12px;line-height:1.3}
+.ovMix{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;min-height:190px}
+.ovMix>div+div{flex:1 1 170px}.ovMix>div+div>div{border-bottom:1px solid #eeeaf8}
+.ovDonut,.ovDonut b{display:grid;place-items:center;border-radius:50%;aspect-ratio:1}.ovDonut{width:142px}.ovDonut b{width:67%;background:white;font-size:23px;color:#42208d}
+.ovKey i{height:10px;width:10px;border-radius:3px}.ovLegend{gap:14px;margin-bottom:15px}
+.ovStack{display:grid;grid-template-columns:145px minmax(0,1fr);align-items:center;gap:6px;margin-top:9px}
+.ovStack>div{display:flex;overflow:hidden;border-radius:6px}.ovStack span{text-align:center;line-height:26px;color:white;font-weight:700;font-size:12px}
+@media(max-width:850px){.ovGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ovCard,.ovFaction{padding:11px}.ovSides{grid-template-columns:minmax(0,1fr);gap:8px}.ovCard .ovRank{grid-template-columns:17px minmax(0,1fr) 62px;padding:8px 0;gap:4px;font-size:13px;white-space:normal}.ovRank small{float:none}.ovStack{display:block;font-size:12px}.ovStack>div{margin-top:4px}.ovHist{gap:2px;font-size:11px}.ovHist span{font-size:10px}.ovTools button{padding:7px}.ovLegend{font-size:12px;gap:8px}#seasonNav{display:grid;grid-template-columns:1fr 1fr}#seasonNav button{white-space:normal;overflow-wrap:anywhere}}
+@media(max-width:370px){.ovHist span{font-size:9px}}
+.ovCard strong{font:inherit;font-weight:700;letter-spacing:0;color:inherit;margin:0;display:block}.ovFaction strong{color:var(--tone);font-size:16px}.ovRank strong{font-variant-numeric:tabular-nums}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -320,7 +346,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 <div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="seasonTab">시즌 4</button><button id="desertTab">사막 폭풍 전장</button><button id="settingsTab" hidden>R5 설정</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="pt-BR">Português (Brasil)</option><option value="zh-HK">繁體中文（香港）</option></select></nav></header>
 <main><div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path id="roof" d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg>
 <div><div id="heroTag" class="tag">TIKI　/　SEASON 04</div><h1 id="title">연맹원 명단</h1><div class="stats" id="stats"></div></div></div>
-<div hidden id="seasonNav" class="row"><button id="rivalsTab"></button><button id="analysisTab"></button><button id="mapTab"></button></div>
+<div hidden id="seasonNav" class="row"><button id="rivalsTab"></button><button id="overviewTab"></button><button id="analysisTab"></button><button id="mapTab"></button></div>
 <section hidden id="analysisPanel"></section><div hidden id="seasonBar"><div id="sides"></div><div class="row sideLine"><button id="everySide"></button><small id="missingSide"></small></div><div class="row"><select id="seasonPick"></select><span id="seasonStatus" role="status"></span></div>
 <details hidden id="seasonAdd"><summary id="seasonAddLabel"></summary><form id="seasonForm" class="row"><input type="file" id="seasonFile" required accept=".csv"><label><span id="seasonDayLabel"></span> <input type="date" required id="seasonDay"></label><button class="primary" id="seasonSubmit"></button></form><small id="seasonNote"></small></details></div>
 <section hidden id="settingsPanel"><div id="managerSettings"><h2 id="managerHeading"></h2><p id="managerHint"></p><div id="managerList" aria-live="polite"></div><div class="row"><select id="managerChoice"></select><button id="managerAdd" class="primary" disabled></button></div></div><div><h2 id="mapOption"></h2><p id="mapHelp"></p></div><label><span id="mapState"></span><input type="checkbox" role="switch" id="mapSwitch" aria-labelledby="mapOption"></label>
@@ -667,7 +693,90 @@ function analyzeRoster(x){
  const top=n=>t.length>=n?mean(t.slice(0,n)):null
  return {...x,key:seasonKey(x),size:x.rows.length,t,tAvg:mean(t),h,hAvg:mean(h),top}
 }
+let overview=false,overviewSide=-1,overviewMetric=0
+const overviewText=()=>[
+ ['종합 분석','연맹 수','진영별 전력','1군 투력 분포','연맹별 전력','연맹별 군종 구성','연맹을 선택하면 전력 비교가 열립니다.','선택한 기준일에 등록된 명부만 집계합니다.','등록 인원 기준','투력 구간','상위권 전력','순위별 1군 투력','전체 평균'],
+ ['Overview','Alliances','Faction strength','T1 distribution','Alliance strength','Unit mix by alliance','Select an alliance to compare.','Only rosters for the selected date are included.','By member','Power range','Top players','T1 by rank','Overall average'],
+ ['综合分析','联盟数','阵营实力','一队战力分布','联盟实力','联盟兵种构成','选择联盟进行对比。','仅统计所选日期的名单。','按成员统计','战力区间','顶尖成员','各排名一队战力','整体平均'],
+ ['ภาพรวม','พันธมิตร','พลังแต่ละฝ่าย','การกระจายพลังทีม 1','พลังพันธมิตร','ประเภททหารแต่ละพันธมิตร','เลือกพันธมิตรเพื่อเปรียบเทียบ','เฉพาะรายชื่อในวันที่เลือก','ตามสมาชิก','ช่วงพลัง','ผู้เล่นอันดับสูง','พลังทีม 1 ตามอันดับ','ค่าเฉลี่ยรวม'],
+ ['Tổng quan','Liên minh','Sức mạnh các phe','Phân bố lực chiến đội 1','Sức mạnh liên minh','Binh chủng theo liên minh','Chọn liên minh để so sánh.','Chỉ tính danh sách trong ngày đã chọn.','Theo thành viên','Khoảng lực chiến','Top người chơi','Lực chiến đội 1 theo hạng','Trung bình chung'],
+ ['Visão geral','Alianças','Força por facção','Distribuição T1','Força das alianças','Tropas por aliança','Selecione uma aliança para comparar.','Apenas listas da data selecionada.','Por membro','Faixa de poder','Melhores jogadores','Poder T1 por posição','Média geral'],
+ ['綜合分析','聯盟數','陣營實力','一隊戰力分布','聯盟實力','聯盟兵種構成','選擇聯盟進行比較。','僅統計所選日期的名單。','按成員統計','戰力區間','頂尖成員','各排名一隊戰力','整體平均']
+][language]
+const overviewColors=['#148669','#386cd6','#de506c','#9992ac']
+const ovPct=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—'
+const ovUnits=rows=>[...unitKeys,'unknown'].map(u=>rows.filter(x=>(x.unit||'unknown')===u).length)
+const ovSwatch=(color,label)=>'<span class="ovKey"><i style="background:'+color+'"></i>'+label+'</span>'
+const ovColor=x=>x.key===tikiKey?'#642de1':['#3977c9','#da5772'][factionOf(x)]||'#928da3'
+const ovName=x=>escapeTeam(x.tag)+' · #'+x.server
+function showOverview(){
+ const labels=overviewText(),c=analysisCopy(),panel=$('analysisPanel')
+ $('overviewTab').className='on';$('analysisTab').className=$('rivalsTab').className=''
+ $('regular').hidden=$('seasonBar').hidden=true;panel.hidden=false
+ $('title').textContent=document.title=labels[0]
+ const days=[...new Set(seasonList.map(x=>x.day))].sort().reverse()
+ if(!days.includes(analysisDay))analysisDay=days[0]
+ const all=seasonList.filter(x=>x.day===analysisDay).map(analyzeRoster)
+ const bySide=i=>all.filter(x=>i===-1||factionOf(x)===i)
+ if(!bySide(overviewSide).length)overviewSide=-1
+ const sets=bySide(overviewSide)
+ const combine=arr=>analyzeRoster({server:'',tag:'',rows:arr.flatMap(x=>x.rows)})
+ const full=combine(sets)
+ const units=ovUnits(full.rows),unitNames=[...unitKeys,'unknown'].map(unitText)
+ const high=x=>x.t.filter(y=>y>=60000000).length
+ $('heroTag').textContent=seasonText(0)+' / '+(overviewSide<0?sideCopy()[3]:sideName(overviewSide))
+ $('stats').innerHTML=[[labels[1],sets.length],[T(21),full.size],[powerLabels[language][2],fmt(full.tAvg)],['60M '+c[3],high(full)]].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
+ const pick=(id,items,val)=>'<select id="'+id+'" aria-label="'+(id==='analysisDay'?seasonText(4):labels[4])+'">'+items.map(([v,l])=>'<option value="'+v+'" '+(v===val?'selected':'')+'>'+l+'</option>').join('')+'</select>'
+ let out='<div class="ovTools"><label>'+seasonText(4)+' '+pick('analysisDay',days.map(d=>[d,d]),analysisDay)+'</label><div>'+[-1,0,1].map(i=>'<button data-side-filter="'+i+'" aria-pressed="'+(i===overviewSide)+'" '+(bySide(i).length?'':'disabled')+'>'+(i===-1?sideCopy()[3]:sideName(i))+'</button>').join('')+'</div></div>'
+ out+='<p>'+labels[7]+' '+c[5]+'</p><div class="ovGrid">'
+ const card=(heading,content,wide=false)=>'<article class="ovCard '+(wide?'ovWide':'')+'"><h3>'+heading+'</h3>'+content+'</article>'
+ if(overviewSide<0){
+ const sideCards=[0,1].map(i=>{
+ const items=bySide(i),x=combine(items)
+ return '<div class="ovFaction" style="--tone:'+['#2766ab','#bd3859'][i]+'"><b>'+sideName(i)+'</b><small>'+items.map(y=>escapeTeam(y.tag)).join(' · ')+'</small>'+[[labels[1],items.length],[T(21),x.size],[powerLabels[language][2],fmt(x.tAvg)],['TOP 30 · '+c[2],fmt(x.top(30))],['60M '+c[3],high(x)],[T(31)+' · '+c[4],x.t.length+' / '+x.size]].map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+'</div>'
+ }).join('')
+ out+=card(labels[2]+' · '+labels[8],'<div class="ovSides">'+sideCards+'</div>',true)
+ }
+ const metrics=[[powerLabels[language][2],x=>x.tAvg],[powerLabels[language][0],x=>x.t[0]],...[10,20,30].map(n=>['TOP '+n+' · '+c[2],x=>x.top(n)]),['60M '+c[3],x=>x.t.length?high(x):null],[T(30)+' · '+c[2],x=>x.hAvg]]
+ const get=metrics[overviewMetric][1],ranked=[...sets].sort((a,b)=>(get(b)??-1)-(get(a)??-1))
+ const scale=Math.max(1,...sets.map(x=>get(x)||0))
+ const rankedBars=ranked.map(x=>{
+ const val=get(x),rank=val==null?'—':ranked.findIndex(y=>get(y)===val)+1
+ const count=overviewMetric===6?x.h.length:x.t.length
+ return '<button class="ovRank" data-compare="'+x.key+'"><span>'+rank+'</span><span><b>'+ovName(x)+'</b><small>'+count+' / '+x.size+'</small><span class="ovTrack"><i style="background:'+ovColor(x)+';width:'+(100*(val||0)/scale)+'%"></i></span></span><strong>'+(val==null?'—':overviewMetric===5?val:fmt(val))+'</strong></button>'
+ }).join('')
+ out+=card(labels[4]+pick('ovMetric',metrics.map(([m],i)=>[i,m]),overviewMetric),'<small>'+labels[6]+' '+c[4]+' / '+T(21)+'</small>'+rankedBars,true)
+ const thresholds=[0,35,40,45,50,55,60,65,Infinity]
+ const bins=thresholds.slice(1).map((max,i)=>full.t.filter(t=>t>=thresholds[i]*1e6&&t<max*1e6).length)
+ const histogram=bins.map((n,i)=>'<div><b>'+n+'</b><i style="height:'+Math.round(135*n/Math.max(...bins,1))+'px"></i><span>'+(i===0?'&lt;35':i===7?'65+':thresholds[i]+'–<wbr>'+thresholds[i+1])+'</span></div>').join('')
+ out+=card(labels[3],'<small>'+labels[9]+' (M) · '+c[4]+' '+full.t.length+' / '+full.size+'</small><div class="ovHist">'+histogram+'</div>')
+ let offset=0
+ const pie=units.map((n,i)=>{const start=offset;offset+=n;return overviewColors[i]+' '+100*start/full.size+'% '+100*offset/full.size+'%'}).join(',')
+ const legend=units.map((n,i)=>n?'<div>'+ovSwatch(overviewColors[i],unitNames[i])+'<b>'+n+' · '+ovPct(n,full.size)+'</b></div>':'').join('')
+ out+=card(c[7],'<div class="ovMix"><div class="ovDonut" style="background:conic-gradient('+pie+')"><b>'+full.size+'</b></div><div>'+legend+'</div></div>')
+ const stack=ranked.map(x=>'<div class="ovStack"><b>'+ovName(x)+'</b><div>'+ovUnits(x.rows).map((n,i)=>n?'<span title="'+unitNames[i]+' · '+n+' · '+ovPct(n,x.size)+'" style="background:'+overviewColors[i]+';width:'+(100*n/x.size)+'%">'+(n/x.size>=.1?n:'')+'</span>':'').join('')+'</div></div>').join('')
+ out+=card(labels[5],'<div class="ovLegend">'+unitNames.map((u,i)=>units[i]?ovSwatch(overviewColors[i],u):'').join('')+'</div>'+stack,true)
+ panel.innerHTML=out+'</div>'
+}
+$('overviewTab').onclick=async()=>{
+ if(!seasonView)await openSeason()
+ if(!seasonView||!seasonRecord)return
+ if(!comparing)analysisDay=seasonRecord.day
+ comparing=true;overview=true;showOverview()
+}
+$('analysisPanel').onclick=e=>{
+ const filter=e.target.closest('[data-side-filter]'),rank=e.target.closest('[data-compare]')
+ if(filter){overviewSide=Number(filter.dataset.sideFilter);showOverview()}
+ if(rank){
+  const k=rank.dataset.compare
+  pair=[tikiKey,k===tikiKey?null:k]
+  overview=false;showAnalysis();$('seasonNav').scrollIntoView({block:'start'})
+ }
+}
+
 function showAnalysis(){
+ if(overview)return showOverview()
+ $('overviewTab').className=''
  const panel=$('analysisPanel'),c=analysisCopy()
  $('analysisTab').className='on';$('rivalsTab').className=''
  $('regular').hidden=$('seasonBar').hidden=true;panel.hidden=false
@@ -708,7 +817,8 @@ function showAnalysis(){
  panel.innerHTML=html
 }
 $('analysisPanel').onchange=e=>{
- if(e.target.id==='analysisDay')analysisDay=e.target.value
+ if(e.target.id==='ovMetric')overviewMetric=Number(e.target.value)
+ else if(e.target.id==='analysisDay')analysisDay=e.target.value
  else if(e.target.hasAttribute('data-pair')){
   const i=Number(e.target.dataset.pair)
   if(pair[1-i]===e.target.value)pair[1-i]=pair[i]
@@ -723,10 +833,11 @@ $('analysisTab').onclick=async()=>{
   const key=seasonKey(seasonRecord)
   pair=[tikiKey,key===tikiKey?null:key];analysisDay=seasonRecord.day
  }
- comparing=true;showAnalysis()
+ overview=false;comparing=true;showAnalysis()
 }
 
 function seasonLabels(){
+ $('overviewTab').textContent=overviewText()[0]
  $('analysisTab').textContent=analysisCopy()[0]
  $('seasonTab').textContent=seasonText(0)
  $('rivalsTab').textContent=sideCopy()[0]
@@ -744,6 +855,7 @@ function seasonLabels(){
  if(seasonView){$('title').textContent=document.title=seasonText(0)+' · '+sideCopy()[0];refreshFactions()}
 }
 function exitSeason(){
+ overview=false;overviewSide=-1;overviewMetric=0;$('overviewTab').className=''
  comparing=false;pair=[];analysisDay='';$('analysisPanel').hidden=true;$('analysisPanel').replaceChildren();$('analysisTab').className=''
  $('heroTag').textContent='TIKI　/　SEASON 04';sideFilter=-1
  seasonRequest++;seasonView=false;seasonRecord=null;seasonList=[]
@@ -778,7 +890,7 @@ async function openSeason(key,day){
  }catch(e){if(seq===seasonRequest){if(e===401)endSession();else $('seasonStatus').textContent=S(2)}}
 }
 $('seasonTab').onclick=()=>openSeason()
-$('rivalsTab').onclick=()=>comparing?openSeason(pair[1]||pair[0],analysisDay):openSeason()
+$('rivalsTab').onclick=()=>comparing?openSeason(overview&&seasonRecord?seasonKey(seasonRecord):pair[1]||pair[0],analysisDay):openSeason()
 $('seasonPick').onchange=e=>chooseSeason(e.target.value)
 $('seasonForm').onsubmit=async e=>{
  e.preventDefault()

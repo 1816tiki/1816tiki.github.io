@@ -384,7 +384,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 #boardPng{font-size:14px;justify-content:center}
 .dsBoard{gap:12px;background:#f3f2fa;border-radius:15px;padding:12px;align-items:stretch}
 .dsBoard .facility{display:flex;flex-direction:column;background:white;border:2px solid #514767;box-shadow:0 2px 4px #23174408}
-.dsBoard .facility h3{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:16px;padding:10px 12px;color:white;background:var(--field)}
+.dsBoard .facility h3{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:16px;padding:10px 12px;color:#383050;background:var(--field)}
 .dsBoard .facility h3 .buildingPin{background:white;color:#443a60;border:0}
 .dsBoard .facility h3 .buildingPin[aria-pressed=true]{background:#39275f;color:white;box-shadow:inset 0 0 0 1px #ddd2ff}
 .fieldCount{font-size:13px;color:#453963;background:#ffffffce;border-radius:6px;min-width:24px;text-align:center;padding:2px 6px;margin-left:auto}
@@ -2537,7 +2537,7 @@ function openDesert(n){
  $('listTab').className=$('mapTab').className=''
  dsRender()
 }
-const fieldColor=k=>k===12?'#38314e':'#514472'
+const fieldColor=k=>k===12?'#c6bce5':'#dcd5f4'
 const fieldInk='#383050'
 const fieldNotes=()=>[D(31)+' +10%',D(32)+' +15%',D(33),'50 pts/s','80 pts/s',D(33),D(33),'50 pts/s',D(33),D(34)+' −15%',D(35)+' −50%','','']
 const pngLabel=()=>[
@@ -2598,8 +2598,8 @@ function fieldCanvas(){
   const [col,line]=cells[k],members=row.filter(Boolean),x=32+col*388,y=204+scheduleHeight+line*304,w=372,h=k===12?896:288,color=fieldColor(k)
   box(x,y,w,h,white,16)
   box(x,y,w,52,color,[15,15,0,0])
-  label(D(k+2),x+16,y+26,24,white,w-85,700)
-  label(members.length,x+w-20,y+26,22,white,45,700,'right')
+  label(D(k+2),x+16,y+26,24,fieldInk,w-85,700)
+  label(members.length,x+w-20,y+26,22,fieldInk,45,700,'right')
   if(!members.length)label(pngLabel()[3],x+w/2,y+145,20,'#746c88',w-40,500,'center')
   const step=k===12?83:59
   members.forEach((id,i)=>{

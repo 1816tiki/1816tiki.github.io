@@ -274,6 +274,11 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .applicantCards h3 span{background:#e2f6f1;color:#126252;border-radius:18px;padding:4px 10px;font-size:14px}
 @media(max-width:700px){.signupCutoff{padding:12px}.signupCutoff .deadline .matchTimes{display:grid;grid-template-columns:1fr}.signupCutoff .matchTimes>span{display:flex;flex-wrap:wrap;justify-content:space-between}.battleCards .dsCard .matchTimes,.signupCutoff .deadline .matchTimes{font-size:13px}}
 .battleCards .kickoffLabel{font-size:14px;font-weight:600;color:#493e65;margin:12px 0 0}.battleCards .dsCard .matchTimes{margin-top:5px}.battleHeading.rivalTitle{color:#17497c}.rivalTitle:before{background:#3477c8}.rivalTitle+.rivalGrid .rivalBox{border-color:#c9def8;background:#f4f8ff}.rivalTitle+.rivalGrid summary{color:#1b5595}.rivalTitle+.rivalGrid .rivalBody{background:white;padding:10px;border-radius:8px;margin-top:10px}
+.weekRow .weekCutoff,.weekRow .weekKickoff{font-size:14px;line-height:1.5;font-weight:700;letter-spacing:0}
+.weekRow .weekKickoff{display:block;color:#5723c9;margin-top:9px}
+.weekRow .weekKickoff+.matchTimes{margin-top:4px}
+.weekRow .deadline{border-left:3px solid #e58b24;padding-left:10px}
+.weekRow .deadline .weekCutoff,.weekRow .deadline .matchTimes b,.weekRow .deadline .timer:not([data-ended=true]){color:#914600}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -1413,6 +1418,15 @@ function weekTitle(key){
 function escapeTeam(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')||'—'}
 function saveWeeks(){return saveField('weeks',weeks)}
 function dsSave(){moveFrom=null;dsRender()}
+function battleLabels(){return [
+   ['전투 시작 시간','신청 현황','시간 미정'],
+   ['Battle start time','Registration status','Time to be confirmed'],
+   ['开战时间','报名情况','时间待定'],
+   ['เวลาเริ่มรบ','สถานะการสมัคร','รอยืนยันเวลา'],
+   ['Giờ bắt đầu trận','Tình hình đăng ký','Chưa xác định giờ'],
+   ['Início da batalha','Inscrições','Horário a confirmar'],
+   ['開戰時間','報名狀況','時間待定']
+  ][language]}
 function showWeeks(){
  if(!leaveLineup())return
  leaveSettings()
@@ -1588,7 +1602,7 @@ function deadlineView(d,controls=false){
  const input=at?new Date(at+32400000).toISOString().slice(0,16):''
  const timer=at?'<b class="timer" data-until="'+at+'" data-ended="'+expired(d)+'">'+remaining(at)+'</b>':''
  const edit=controls&&canManageDesert()?'<details id="deadlineEdit"><summary>'+B(5)+'</summary><form class="row" onsubmit="event.preventDefault();setDeadline(false)"><label>'+B(7)+' (KST) <input type="datetime-local" id="deadlineValue" oninput="previewDeadline(this.value)" value="'+input+'" required></label><button class="primary">'+N(5)+'</button>'+(at?'<button type="button" onclick="setDeadline(true)">'+B(6)+'</button>':'')+'</form><div id="deadlinePreview"></div></details>':''
- return '<span class="deadline">'+(controls&&desert===1?'<strong>'+B(2)+'</strong>'+timer+label:B(2)+label+timer)+'</span>'+edit
+ return '<span class="deadline">'+(controls&&desert===1?'<strong>'+B(2)+'</strong>'+timer+label:(controls?B(2):'<b class="weekCutoff">'+B(2)+'</b>')+label+timer)+'</span>'+edit
 }
 function deadlineTimestamp(value){
  return value?Date.parse(value+'+09:00'):NaN
@@ -1865,7 +1879,7 @@ function weekList(){
  const item=weeks[key],d=item.ds
  return '<button class="weekRow" onclick="selectWeek(\''+key+'\')"><strong>'+weekTitle(key)+deadlineView(d)+'</strong>'+d.groups.map((g,t)=>{
  const ids=data.map((m,i)=>i+1).filter(id=>d.apps[id]===t&&!barred(id,key))
- return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+allianceSummary(item,t)+matchSchedule(key,t)+'<small>'+(open?D(17)+' '+ids.length:D(24)+' '+g.slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?signupStats(ids):'')+'</span>'
+ return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+allianceSummary(item,t)+(matchTimes[key]?.[t]?'<b class="weekKickoff">'+battleLabels()[0]+'</b>'+matchSchedule(key,t):'')+'<small>'+(open?D(17)+' '+ids.length:D(24)+' '+g.slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?signupStats(ids):'')+'</span>'
  }).join('')+'<b>'+W(open?5:4)+' →</b></button>'
  }).join('')
  }).join('')+'<p class="dsNote">'+(dsFailed?D(37):W(10))+'</p>'
@@ -1914,15 +1928,7 @@ function dsRender(){
  }
  if(desert!==1)out+='<div class="row dsTop"><h2>'+D(desert-1)+'</h2></div>'
  if(desert===1){
-  const labels=[
-   ['전투 시작 시간','신청 현황','시간 미정'],
-   ['Battle start time','Registration status','Time to be confirmed'],
-   ['开战时间','报名情况','时间待定'],
-   ['เวลาเริ่มรบ','สถานะการสมัคร','รอยืนยันเวลา'],
-   ['Giờ bắt đầu trận','Tình hình đăng ký','Chưa xác định giờ'],
-   ['Início da batalha','Inscrições','Horário a confirmar'],
-   ['開戰時間','報名狀況','時間待定']
-  ][language]
+  const labels=battleLabels()
   const [signupTitle,rivalTitle]=[["조 신청","상대 연맹 정보"],["Team registration","Opponent alliance details"],["分组报名","对手联盟信息"],["สมัครเข้าทีม","ข้อมูลพันธมิตรฝ่ายตรงข้าม"],["Đăng ký đội","Thông tin liên minh đối thủ"],["Inscrição por equipe","Dados da aliança adversária"],["分組報名","對手聯盟資訊"]][language]
   out+='<h2 class="battleHeading">'+signupTitle+'</h2>'
  out+='<div class="dsGrid battleCards">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div><h3 class="kickoffLabel">${labels[0]}</h3>${matchSchedule(week,t)||'<p>'+labels[2]+'</p>'}${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0&&!expired(ds)?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}</article>`).join('')+'</div>'

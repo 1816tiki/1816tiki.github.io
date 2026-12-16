@@ -376,6 +376,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 @media(max-width:850px){.duelGrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.duelSide{padding:10px 4px;font-size:12px;grid-template-columns:minmax(0,1fr)}.duelSide select{font-size:12px;padding:7px 0}.duelSides>b{width:32px;height:32px;font-size:10px;border-width:2px}.duelSides{gap:8px}.duelBox{padding:11px}.duelRow{font-size:12px;gap:4px}.duelRow>span{font-size:13px}.duelRow .lead{padding:2px 5px;font-size:11px}.duelCurve{font-size:16px}}
 #analysisPanel i{padding:0}#analysisPanel .duelStack i{border-radius:0}.duelRow i{display:block}.duelRow u{min-height:7px}.duelSide select{font-weight:700}
+.attLine{display:block;cursor:auto}.attLine label{display:flex;gap:9px;align-items:center;cursor:pointer}.attLine input{flex:none}.attLine .waiver{margin:8px 0 0 26px;font-size:13px;font-weight:600;color:#5032af}.attLine .waiver:has(:disabled){display:none}.attLine .exemptFlag{accent-color:#6433c9}.attLine:has(.exemptFlag:checked){background:#f1edff;color:#49378c}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -1782,28 +1783,51 @@ function neighbor(key,step){
  const keys=Object.keys(weeks).sort()
  return keys[keys.indexOf(key)+step]
 }
+const excText=()=>[
+ ['페널티 면제','다음 1회 신청 제한','미참석을 체크한 뒤 면제할 사람만 선택하세요. 면제해도 미참석 기록은 남습니다.'],
+ ['Waive penalty','Blocked next match','Mark absences first. A waiver keeps the absence on record and allows registration next time.'],
+ ['免除处罚','限制下次报名','先勾选缺席，再选择免罚。缺席记录保留，可报名下一场。'],
+ ['ยกเว้นโทษ','งดสมัครครั้งถัดไป','ทำเครื่องหมายผู้ขาดก่อน การยกเว้นจะเก็บประวัติการขาดและอนุญาตให้สมัครครั้งถัดไป'],
+ ['Miễn phạt','Cấm đăng ký lần tới','Đánh dấu vắng trước. Miễn phạt vẫn lưu lịch sử vắng và cho phép đăng ký lần sau.'],
+ ['Isentar de penalidade','Bloqueio na próxima inscrição','Marque as ausências primeiro. A isenção mantém o registro e permite a próxima inscrição.'],
+ ['免除處罰','限制下次報名','先勾選缺席，再選擇免罰。缺席紀錄保留，可報名下一場。']
+][language]
+function saveAttendance(){
+ const checked=cls=>Array.from($('desert').querySelectorAll('.attLine .'+cls+':checked'),el=>Number(el.value))
+ recordAbsences(checked('absentFlag'),checked('exemptFlag'))
+}
+function setAbsentFlag(input){
+ const waiver=input.closest('.attLine').querySelector('.exemptFlag')
+ waiver.disabled=!input.checked
+ if(!input.checked)waiver.checked=false
+}
 function bans(key){
  const prev=weeks[neighbor(key,-1)]?.ds
- return prev?.finished?prev.absent||[]:[]
+ return prev?.finished?(prev.absent||[]).filter(id=>!prev.exempt?.includes(id)):[]
 }
 function barred(id,key=week){return !!key&&weeks[key].ds.phase!==2&&bans(key).includes(id)}
 function attendance(){
  const absent=ds.absent||[]
- return '<p>'+A(4)+'</p><div class="dsGrid">'+ds.groups.map((group,t)=>'<article class="dsCard"><h2>'+D(15+t)+'</h2>'+[group.slice(0,12).flat(),group[12]].map((list,j)=>{
+ return '<p>'+excText()[2]+'</p><div class="dsGrid">'+ds.groups.map((group,t)=>'<article class="dsCard"><h2>'+D(15+t)+'</h2>'+[group.slice(0,12).flat(),group[12]].map((list,j)=>{
  const ids=list.filter(Boolean)
- return '<h3>'+A(12+j)+' · '+ids.length+'</h3>'+ids.map((id,i)=>'<label class="attLine"><input type="checkbox" value="'+id+'" '+(absent.includes(id)?'checked':'')+'>'+signupPerson(id,i)+'<small>'+A(1)+'</small></label>').join('')
- }).join('')+'</article>').join('')+'</div><div class="row attFooter"><button class="primary" onclick="recordAbsences(Array.from(document.querySelectorAll(\'#desert .attLine input:checked\'),e=>Number(e.value)))">'+A(ds.finished?3:2)+'</button><button onclick="openDesert(2)">'+T(10)+'</button></div>'
+ return '<h3>'+A(12+j)+' · '+ids.length+'</h3>'+ids.map((id,i)=>{
+ const marked=absent.includes(id),exempt=marked&&ds.exempt?.includes(id)
+ return '<div class="attLine"><label><input class="absentFlag" type="checkbox" value="'+id+'" onchange="setAbsentFlag(this)" '+(marked?'checked':'')+'>'+signupPerson(id,i)+'<small>'+A(1)+'</small></label><label class="waiver"><input class="exemptFlag" type="checkbox" value="'+id+'" '+(marked?'':'disabled ')+(exempt?'checked':'')+'>'+excText()[0]+'</label></div>'
+ }).join('')
+ }).join('')+'</article>').join('')+'</div><div class="row attFooter"><button class="primary" onclick="saveAttendance()">'+A(ds.finished?3:2)+'</button><button onclick="openDesert(2)">'+T(10)+'</button></div>'
 }
-function recordAbsences(ids){
+function recordAbsences(ids,waivers=ds.exempt||[]){
  if(!canManageDesert()||!week||desert!==4||ds.phase!==2)return
  const absent=[...new Set(ds.groups.flat(2).filter(id=>id&&ids.includes(id)))]
  const key=neighbor(week,1),next=weeks[key]?.ds
- const affected=next&&next.phase!==2?absent.filter(id=>next.apps[id]!=null||next.groups.flat(2).includes(id)):[]
- const msg=[A(1)+' · '+absent.length+' — '+(absent.map(who).join(', ')||A(11)),A(7)+' · '+(key?weekTitle(key):A(5)),next?.phase===2?A(14):'',affected.length?A(8)+' · '+affected.map(who).join(', '):'',A(9)]
+ const exempt=absent.filter(id=>waivers.includes(id)),restricted=absent.filter(id=>!exempt.includes(id))
+ const affected=next&&next.phase!==2?restricted.filter(id=>next.apps[id]!=null||next.groups.flat(2).includes(id)):[]
+ const msg=[A(1)+' · '+absent.length+' — '+(absent.map(who).join(', ')||A(11)),excText()[0]+' · '+(exempt.map(who).join(', ')||A(11)),excText()[1]+' · '+(restricted.map(who).join(', ')||A(11)),A(7)+' · '+(key?weekTitle(key):A(5)),next?.phase===2?A(14):'',affected.length?A(8)+' · '+affected.map(who).join(', '):'',A(9)]
  if(!confirm(msg.filter(Boolean).join('\n')))return
- ds.absent=absent;ds.finished=true
+ ds.absent=absent;ds.exempt=exempt;ds.finished=true
  if(next&&next.phase!==2){
  for(const id of affected)delete next.apps[id]
+ if(next.pins)next.pins=next.pins.filter(id=>!affected.includes(id))
  next.groups.forEach(g=>g.forEach(row=>row.forEach((id,j)=>{if(affected.includes(id))row[j]=0})))
  if(next.phase===1&&!Object.keys(next.apps).length)next.phase=0
  }
@@ -2365,7 +2389,7 @@ function dsRender(){
  if(desert===4&&canManageDesert()&&ds.phase===2){$('desert').innerHTML=out+attendance();return}
  if(barred(selfId))out+='<p class="penalty">'+A(6)+'</p>'
  if(canManageDesert()&&ds.phase!==2&&bans(week).length)out+='<p class="penalty">'+A(5)+' · '+bans(week).map(who).join(', ')+'</p>'
- if(canManageDesert()&&ds.finished)out+='<p class="penalty">'+A(1)+' · '+(ds.absent.map(who).join(', ')||A(11))+'</p>'
+ if(canManageDesert()&&ds.finished)out+='<p class="penalty">'+A(1)+' · '+(ds.absent.map(id=>who(id)+(ds.exempt?.includes(id)?' ('+excText()[0]+')':'')).join(', ')||A(11))+'</p>'
  if(dsFailed)out+='<p class="penalty">'+D(37)+'</p>'
  if(ds.phase===0&&desert!==1)out+='<p class="dsNote">'+P(9)+'</p>'
  if(desert===3){

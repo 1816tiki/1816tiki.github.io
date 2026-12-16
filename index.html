@@ -332,6 +332,50 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 @media(max-width:600px){.ovCard,.ovFaction{padding:11px}.ovSides{grid-template-columns:minmax(0,1fr);gap:8px}.ovCard .ovRank{grid-template-columns:17px minmax(0,1fr) 62px;padding:8px 0;gap:4px;font-size:13px;white-space:normal}.ovRank small{float:none}.ovStack{display:block;font-size:12px}.ovStack>div{margin-top:4px}.ovHist{gap:2px;font-size:11px}.ovHist span{font-size:10px}.ovTools button{padding:7px}.ovLegend{font-size:12px;gap:8px}#seasonNav{display:grid;grid-template-columns:1fr 1fr}#seasonNav button{white-space:normal;overflow-wrap:anywhere}}
 @media(max-width:370px){.ovHist span{font-size:9px}}
 .ovCard strong{font:inherit;font-weight:700;letter-spacing:0;color:inherit;margin:0;display:block}.ovFaction strong{color:var(--tone);font-size:16px}.ovRank strong{font-variant-numeric:tabular-nums}
+
+.ovMatrix{margin-top:12px;font-variant-numeric:tabular-nums}
+.ovColumns,.ovMatrixRow{display:grid;grid-template-columns:1.36fr repeat(7,minmax(0,1fr));gap:6px;align-items:stretch;width:100%;text-align:center}
+.ovColumns{background:#f6f4ff;border-radius:9px;align-items:center;font-size:13px}
+.ovColumns button,.ovMatrixRow{border:none;background:transparent;color:#332953;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.ovColumns button{padding:10px 2px}
+.ovColumns button[aria-pressed=true]{color:#602cdb;background:#ebe5ff}
+.ovMatrixRow{padding:6px 0;border-bottom:1px solid #efedf7;border-radius:0}
+.ovMatrixRow:hover{background:#faf9ff}
+.ovWho{display:flex;align-items:center;text-align:left;gap:9px;min-width:0;font-size:14px}
+.ovWho>b{width:22px;color:#786f90;text-align:center}
+.ovValue{padding:6px 4px;border-radius:6px;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.ovValue.best{background:#eee9ff;color:#5325bb}
+.ovValue .ovTrack{height:5px}
+.ovValue small{display:none}
+@media(max-width:1000px){
+ .ovMatrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .ovColumns{display:none}
+ .ovMatrixRow{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;border:1px solid #e8e3f2;border-radius:12px;text-align:left;gap:4px}
+ .ovWho{align-self:center}.ovValue small{display:block;margin-bottom:3px;font-weight:500}
+ .ovValue strong{font-size:15px}
+}
+@media(max-width:640px){.ovMatrix{grid-template-columns:1fr}}
+.duel{--purple:#6735da;--teal:#067e79}.duel .left{--tone:var(--purple);--pale:#f0ebff}.duel .right{--tone:var(--teal);--pale:#e0f6f1}
+.duelSides,.duelGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0;position:relative}
+.duelSides>b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;background:#241944;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:4px solid white;font-size:13px}
+.duelSide{background:var(--pale);color:var(--tone);border-radius:14px;text-align:center;padding:18px;display:grid;grid-template-columns:1fr;justify-items:center;align-items:center;min-width:0;border-top:4px solid var(--tone)}
+.duelSide select{width:100%;max-width:300px;min-width:0;color:inherit;background-color:white;text-align:center;font-size:17px;font-weight:700}
+.duelSide small{margin:6px 0 12px}.duelSide>b{font-size:clamp(23px,4vw,36px);letter-spacing:-1px}
+.duelBox{min-width:0;padding:16px;border-radius:14px;border:1px solid #e6e1f2}
+#analysisPanel .duelBox h3{margin:0 0 10px;font-size:17px}
+.duelKey,.duelLegend,.duelUnit{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
+.duelKey{font-weight:700;padding-bottom:8px}.duelKey>span:first-child,.duelLegend>b:first-child{color:var(--purple)}.duelKey>span:last-child,.duelLegend>b:last-child{color:var(--teal)}
+.duelRow{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;padding:9px 0;border-top:1px solid #eeeaf8;text-align:center;align-items:center;font-size:13px;font-weight:600}
+.duelRow>span{display:grid;gap:6px;text-align:left;font-size:16px;color:#605872}.duelRow>span.right{text-align:right}.duelRow>span.ahead{color:var(--tone)}
+.duelRow i{height:7px;background:#eeeaf5;border-radius:6px;overflow:hidden}.duelRow u{display:block;height:100%;background:var(--tone);border-radius:6px}.duelRow .left u{margin-left:auto}
+.duelRow small{display:block;width:fit-content;margin:3px auto 0;font-size:12px;color:#716a82}.duelRow .lead{background:var(--pale);color:var(--tone);font-weight:700;border-radius:14px;padding:2px 8px}
+.duelCurve{display:block;width:100%;font-size:13px;fill:#756a86;margin:10px auto}.duelBox>small{color:#6f6882}
+.duelStack{display:flex;overflow:hidden;border-radius:6px;height:18px;flex:1}
+.duelUnit{margin:14px 0}.duelUnit b{width:70px;overflow-wrap:anywhere}
+.duelLegend{border-top:1px solid #eeeaf8;padding:9px 0}
+@media(max-width:850px){.duelGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.duelSide{padding:10px 4px;font-size:12px;grid-template-columns:minmax(0,1fr)}.duelSide select{font-size:12px;padding:7px 0}.duelSides>b{width:32px;height:32px;font-size:10px;border-width:2px}.duelSides{gap:8px}.duelBox{padding:11px}.duelRow{font-size:12px;gap:4px}.duelRow>span{font-size:13px}.duelRow .lead{padding:2px 5px;font-size:11px}.duelCurve{font-size:16px}}
+#analysisPanel i{padding:0}#analysisPanel .duelStack i{border-radius:0}.duelRow i{display:block}.duelRow u{min-height:7px}.duelSide select{font-weight:700}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -725,31 +769,38 @@ function showOverview(){
  const units=ovUnits(full.rows),unitNames=[...unitKeys,'unknown'].map(unitText)
  const high=x=>x.t.filter(y=>y>=60000000).length
  $('heroTag').textContent=seasonText(0)+' / '+(overviewSide<0?sideCopy()[3]:sideName(overviewSide))
- $('stats').innerHTML=[[labels[1],sets.length],[T(21),full.size],[powerLabels[language][2],fmt(full.tAvg)],['60M '+c[3],high(full)]].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
- const pick=(id,items,val)=>'<select id="'+id+'" aria-label="'+(id==='analysisDay'?seasonText(4):labels[4])+'">'+items.map(([v,l])=>'<option value="'+v+'" '+(v===val?'selected':'')+'>'+l+'</option>').join('')+'</select>'
- let out='<div class="ovTools"><label>'+seasonText(4)+' '+pick('analysisDay',days.map(d=>[d,d]),analysisDay)+'</label><div>'+[-1,0,1].map(i=>'<button data-side-filter="'+i+'" aria-pressed="'+(i===overviewSide)+'" '+(bySide(i).length?'':'disabled')+'>'+(i===-1?sideCopy()[3]:sideName(i))+'</button>').join('')+'</div></div>'
+ $('stats').innerHTML=[[powerLabels[language][2],fmt(full.tAvg)],[powerLabels[language][0],fmt(full.t[0])],["TOP 30 · "+c[2],fmt(full.top(30))],['60M '+c[3],high(full)]].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
+ let out='<div class="ovTools"><div>'+seasonText(4)+' '+days.map(d=>'<button data-ov-day="'+d+'" aria-pressed="'+(d===analysisDay)+'">'+d+'</button>').join('')+'</div><div>'+[-1,0,1].map(i=>'<button data-side-filter="'+i+'" aria-pressed="'+(i===overviewSide)+'" '+(bySide(i).length?'':'disabled')+'>'+(i===-1?sideCopy()[3]:sideName(i))+'</button>').join('')+'</div></div>'
  out+='<p>'+labels[7]+' '+c[5]+'</p><div class="ovGrid">'
  const card=(heading,content,wide=false)=>'<article class="ovCard '+(wide?'ovWide':'')+'"><h3>'+heading+'</h3>'+content+'</article>'
  if(overviewSide<0){
  const sideCards=[0,1].map(i=>{
  const items=bySide(i),x=combine(items)
- return '<div class="ovFaction" style="--tone:'+['#2766ab','#bd3859'][i]+'"><b>'+sideName(i)+'</b><small>'+items.map(y=>escapeTeam(y.tag)).join(' · ')+'</small>'+[[labels[1],items.length],[T(21),x.size],[powerLabels[language][2],fmt(x.tAvg)],['TOP 30 · '+c[2],fmt(x.top(30))],['60M '+c[3],high(x)],[T(31)+' · '+c[4],x.t.length+' / '+x.size]].map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+'</div>'
+ return '<div class="ovFaction" style="--tone:'+['#2766ab','#bd3859'][i]+'"><b>'+sideName(i)+'</b><small>'+items.map(y=>escapeTeam(y.tag)).join(' · ')+'</small>'+[[powerLabels[language][2],fmt(x.tAvg)],[powerLabels[language][0],fmt(x.t[0])],['TOP 10 · '+c[2],fmt(x.top(10))],['TOP 30 · '+c[2],fmt(x.top(30))],['60M '+c[3],high(x)]].map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+'</div>'
  }).join('')
- out+=card(labels[2]+' · '+labels[8],'<div class="ovSides">'+sideCards+'</div>',true)
+ out+=card(labels[2],'<div class="ovSides">'+sideCards+'</div>',true)
  }
  const metrics=[[powerLabels[language][2],x=>x.tAvg],[powerLabels[language][0],x=>x.t[0]],...[10,20,30].map(n=>['TOP '+n+' · '+c[2],x=>x.top(n)]),['60M '+c[3],x=>x.t.length?high(x):null],[T(30)+' · '+c[2],x=>x.hAvg]]
  const get=metrics[overviewMetric][1],ranked=[...sets].sort((a,b)=>(get(b)??-1)-(get(a)??-1))
- const scale=Math.max(1,...sets.map(x=>get(x)||0))
- const rankedBars=ranked.map(x=>{
- const val=get(x),rank=val==null?'—':ranked.findIndex(y=>get(y)===val)+1
- const count=overviewMetric===6?x.h.length:x.t.length
- return '<button class="ovRank" data-compare="'+x.key+'"><span>'+rank+'</span><span><b>'+ovName(x)+'</b><small>'+count+' / '+x.size+'</small><span class="ovTrack"><i style="background:'+ovColor(x)+';width:'+(100*(val||0)/scale)+'%"></i></span></span><strong>'+(val==null?'—':overviewMetric===5?val:fmt(val))+'</strong></button>'
+
+ const columns=metrics.map(([label,read],i)=>{
+  const values=sets.map(read).filter(n=>n!=null)
+  return {label,read,i,max:Math.max(0,...values),unique:new Set(values).size>1}
+ })
+ const headings='<div class="ovColumns"><b>'+seasonText(7)+'</b>'+columns.map(({label,i})=>'<button data-metric="'+i+'" aria-pressed="'+(i===overviewMetric)+'">'+label+(i===overviewMetric?' ↓':'')+'</button>').join('')+'</div>'
+ const matrix=ranked.map(x=>{
+  const rank=get(x)==null?'—':ranked.findIndex(y=>get(y)===get(x))+1
+  const cells=columns.map(({label,read,i,max,unique})=>{
+   const n=read(x),value=n==null?'—':i===5?n:fmt(n)
+   return '<span class="ovValue'+(unique&&n===max?' best':'')+'"><small>'+label+'</small><strong>'+value+'</strong><span class="ovTrack"><i style="background:'+ovColor(x)+';width:'+(max?100*n/max:0)+'%"></i></span></span>'
+  }).join('')
+  return '<button class="ovMatrixRow" data-compare="'+x.key+'"><span class="ovWho"><b>'+rank+'</b><span>'+escapeTeam(x.tag)+'<small>#'+x.server+'</small></span></span>'+cells+'</button>'
  }).join('')
- out+=card(labels[4]+pick('ovMetric',metrics.map(([m],i)=>[i,m]),overviewMetric),'<small>'+labels[6]+' '+c[4]+' / '+T(21)+'</small>'+rankedBars,true)
+ out+=card(labels[4],'<small>'+labels[6]+'</small><div class="ovMatrix">'+headings+matrix+'</div>',true)
  const thresholds=[0,35,40,45,50,55,60,65,Infinity]
  const bins=thresholds.slice(1).map((max,i)=>full.t.filter(t=>t>=thresholds[i]*1e6&&t<max*1e6).length)
  const histogram=bins.map((n,i)=>'<div><b>'+n+'</b><i style="height:'+Math.round(135*n/Math.max(...bins,1))+'px"></i><span>'+(i===0?'&lt;35':i===7?'65+':thresholds[i]+'–<wbr>'+thresholds[i+1])+'</span></div>').join('')
- out+=card(labels[3],'<small>'+labels[9]+' (M) · '+c[4]+' '+full.t.length+' / '+full.size+'</small><div class="ovHist">'+histogram+'</div>')
+ out+=card(labels[3],'<small>'+labels[9]+' (M)</small><div class="ovHist">'+histogram+'</div>')
  let offset=0
  const pie=units.map((n,i)=>{const start=offset;offset+=n;return overviewColors[i]+' '+100*start/full.size+'% '+100*offset/full.size+'%'}).join(',')
  const legend=units.map((n,i)=>n?'<div>'+ovSwatch(overviewColors[i],unitNames[i])+'<b>'+n+' · '+ovPct(n,full.size)+'</b></div>':'').join('')
@@ -766,6 +817,9 @@ $('overviewTab').onclick=async()=>{
 }
 $('analysisPanel').onclick=e=>{
  const filter=e.target.closest('[data-side-filter]'),rank=e.target.closest('[data-compare]')
+ const day=e.target.closest('[data-ov-day]'),metric=e.target.closest('[data-metric]')
+ if(day){analysisDay=day.dataset.ovDay;showOverview();return}
+ if(metric){overviewMetric=Number(metric.dataset.metric);showOverview();return}
  if(filter){overviewSide=Number(filter.dataset.sideFilter);showOverview()}
  if(rank){
   const k=rank.dataset.compare
@@ -795,30 +849,56 @@ function showAnalysis(){
  let html='<label class="row">'+seasonText(4)+' <select id="analysisDay">'+days.map(d=>'<option '+(d===analysisDay?'selected':'')+'>'+d+'</option>').join('')+'</select></label>'
  html+='<p>'+c[5]+'</p>'
  if(b){
-  const compare=(label,get,format=fmt,bars=true)=>{
+  const text=[
+   ['연맹 비교','1군 투력 비교','일부 데이터 미등록','비교 불가','순위'],
+   ['Head-to-head','T1 comparison','Partial data','Unavailable','Rank'],
+   ['联盟对比','一队战力对比','部分数据缺失','无法对比','排名'],
+   ['เทียบพันธมิตร','เปรียบเทียบพลังทีม 1','ข้อมูลไม่ครบ','เปรียบเทียบไม่ได้','อันดับ'],
+   ['So sánh liên minh','So sánh đội 1','Thiếu dữ liệu','Không thể so sánh','Hạng'],
+   ['Confronto','Comparação T1','Dados parciais','Sem comparação','Posição'],
+   ['聯盟對比','一隊戰力對比','部分資料缺失','無法對比','排名']
+  ][language]
+  const side=(x,i)=>'<div class="duelSide '+(i?'right':'left')+'">'+select(x,i)+'<small>'+sideName(factionOf(x))+'</small><span>'+powerLabels[language][2]+'</span><b>'+fmt(x.tAvg)+'</b></div>'
+  const gap=(x,y,format)=>{
+   if(x==null||y==null)return '<small>'+text[3]+'</small>'
+   if(format(x)===format(y))return '<small>＝</small>'
+   const delta=format===fmt?Math.abs(parseFloat(fmt(x))-parseFloat(fmt(y)))*1e6:Math.abs(x-y)
+   return '<small class="lead '+(x>y?'left':'right')+'">'+(x>y?'◀ ':'')+'+'+(format===fmt&&delta<5000?'&lt;0.01M':format(delta))+(x<y?' ▶':'')+'</small>'
+  }
+  html+='<div class="duel"><div class="duelSides">'+side(a,0)+'<b>VS</b>'+side(b,1)+'</div>'
+  const compare=(label,get,format=fmt,partial=false)=>{
    const x=get(a),y=get(b),max=Math.max(x||0,y||0,1)
-   const cell=v=>'<b>'+(v==null?'—':format(v))+'</b>'
-   const bar=v=>'<span><i style="width:'+((v||0)/max*100)+'%"></i></span>'
-   return '<div class="versus">'+cell(x)+'<span>'+label+'</span>'+cell(y)+'</div>'+(bars&&x!=null&&y!=null?'<div class="versusBars">'+bar(x)+bar(y)+'</div>':'')
+   const value=(v,other,dir)=>'<span class="'+dir+(v!=null&&other!=null&&v>other&&format(v)!==format(other)?' ahead':'')+'"><b>'+(v==null?'—':format(v))+'</b><i><u style="width:'+(v||0)*100/max+'%"></u></i></span>'
+   return '<div class="duelRow">'+value(x,y,'left')+'<div>'+label+gap(x,y,format)+(partial?'<small>'+text[2]+'</small>':'')+'</div>'+value(y,x,'right')+'</div>'
   }
-  const counts=(label,k)=>compare(label+' · '+c[4],x=>x[k].length+' / '+x.size,String,false)
-  html+='<div class="versus comparePick">'+select(a,0)+'<b>VS</b>'+select(b,1)+'</div>'
-  html+=compare(T(21),x=>x.size,String,false)+counts(T(31),'t')+compare(powerLabels[language][2],x=>x.tAvg)+compare(powerLabels[language][0],x=>x.t[0])
-  for(const n of [10,20,30])html+=compare('TOP '+n+' · '+c[2],x=>x.top(n))
-  for(const n of [60,55,50])html+=compare(n+'M '+c[3],x=>x.t.length?x.t.filter(t=>t>=n*1e6).length:null,String)
-  html+=counts(T(30),'h')+compare(T(30)+' · '+c[2],x=>x.hAvg)
-  html+='<h3>'+c[7]+'</h3>'
-  for(const k of [...unitKeys,'unknown']){
-   const ratio=x=>x.rows.filter(m=>(m.unit||'unknown')===k).length/x.size
-   if(k!=='unknown'||ratio(a)||ratio(b))html+=compare(unitText(k),ratio,v=>(100*v).toFixed(1)+'%')
+  const key='<div class="duelKey"><span>'+ovSwatch('#6735da',escapeTeam(a.tag))+'</span><span>'+ovSwatch('#067e79',escapeTeam(b.tag))+'</span></div>'
+  const box=(title,contents)=>'<article class="duelBox"><h3>'+title+'</h3>'+key+contents+'</article>'
+  const cols=['#6735da','#067e79']
+  const maxRank=Math.max(a.t.length,b.t.length,1)
+  const yMax=Math.max(10,Math.ceil(Math.max(a.t[0]||0,b.t[0]||0)/1e7)*10)
+  const xx=i=>42+396*i/Math.max(1,maxRank-1), yy=v=>169-148*v/yMax
+  const lines=[0,.25,.5,.75,1].map(k=>'<path d="M42 '+yy(k*yMax)+'H438" stroke="#e4e0ef"/><text x="36" y="'+(yy(k*yMax)+4)+'" text-anchor="end">'+(k*yMax)+'M</text>').join('')
+  const ticks=[...new Set([1,...[.25,.5,.75,1].map(n=>Math.max(1,Math.round(n*maxRank)))])].map(n=>'<text x="'+xx(n-1)+'" y="190" text-anchor="middle">'+n+'</text>').join('')
+  const paths=[a,b].map((x,i)=>'<polyline stroke="'+cols[i]+'" fill="none" stroke-linejoin="round" stroke-width="3" points="'+x.t.map((v,j)=>xx(j)+','+yy(v/1e6)).join(' ')+'"/>').join('')
+  const curve='<svg class="duelCurve" viewBox="0 0 458 200" role="img" aria-label="'+overviewText()[11]+'">'+lines+ticks+paths+'</svg><small>X · '+text[4]+'　 Y · '+T(31)+'</small>'
+  let core=compare(powerLabels[language][2],x=>x.tAvg)+compare(powerLabels[language][0],x=>x.t[0])
+  for(const n of [10,20,30])core+=compare('TOP '+n+' · '+c[2],x=>x.top(n))
+  const high=[60,55,50].map(n=>compare(n+'M '+c[3],x=>x.t.length?x.t.filter(t=>t>=n*1e6).length:null,String)).join('')
+  const unit=(x,i)=>{
+   const counts=ovUnits(x.rows)
+   return '<div class="duelUnit"><b style="color:'+cols[i]+'">'+escapeTeam(x.tag)+'</b><div class="duelStack">'+counts.map((n,j)=>'<i style="background:'+overviewColors[j]+';width:'+n*100/x.size+'%"></i>').join('')+'</div></div>'
   }
+  const mix=unit(a,0)+unit(b,1)+[...unitKeys,'unknown'].map((k,i)=>{
+   const nr=x=>ovUnits(x.rows)[i]
+   return nr(a)||nr(b)?'<div class="duelLegend"><b>'+ovPct(nr(a),a.size)+'</b>'+ovSwatch(overviewColors[i],unitText(k))+'<b>'+ovPct(nr(b),b.size)+'</b></div>':''
+  }).join('')
+  html+='<div class="duelGrid">'+box(text[1],core)+box(overviewText()[11],curve)+box(overviewText()[10],high+compare(T(30)+' · '+c[2],x=>x.hAvg,fmt,(a.h.length>0&&a.h.length<a.size)||(b.h.length>0&&b.h.length<b.size)))+box(c[7],mix)+'</div></div>'
  }
- html+='<h3>'+c[6]+'</h3>'+sets.map((x,i)=>'<div class="powerRank"><b>'+(x.tAvg?sets.findIndex(z=>z.tAvg===x.tAvg)+1:'—')+'</b><span>'+names(x)+'<small>'+sideName(factionOf(x))+'</small></span><b>'+fmt(x.tAvg)+'<small>'+x.t.length+' / '+x.size+'</small></b></div>').join('')
+ html+='<h3>'+c[6]+'</h3>'+sets.map((x,i)=>'<div class="powerRank"><b>'+(x.tAvg?sets.findIndex(z=>z.tAvg===x.tAvg)+1:'—')+'</b><span>'+names(x)+'<small>'+sideName(factionOf(x))+'</small></span><b>'+fmt(x.tAvg)+'</b></div>').join('')
  panel.innerHTML=html
 }
 $('analysisPanel').onchange=e=>{
- if(e.target.id==='ovMetric')overviewMetric=Number(e.target.value)
- else if(e.target.id==='analysisDay')analysisDay=e.target.value
+ if(e.target.id==='analysisDay')analysisDay=e.target.value
  else if(e.target.hasAttribute('data-pair')){
   const i=Number(e.target.dataset.pair)
   if(pair[1-i]===e.target.value)pair[1-i]=pair[i]

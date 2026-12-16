@@ -253,7 +253,27 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 #altDialog{border:0;color:#28184b;width:min(400px,94vw);border-radius:16px;padding:22px}#altDialog::backdrop{background:#24154670}#altForm,#altForm label{display:grid;gap:12px;min-width:0}#altForm label{gap:5px;flex:1}#altForm input,#altForm select{width:100%;min-width:0}#altError,#deleteAlt{color:#a42342}#altForm button{padding:9px}#board .alt{color:#145344;box-sizing:border-box;border:2px solid #25866b;display:flex;flex-direction:column;justify-content:center;gap:3px;align-items:center;overflow-wrap:anywhere;font-size:12px;cursor:inherit}#board .alt b{max-width:100%;line-height:1.16;overflow:hidden;max-height:43px}#board .alt small{font-size:10px;color:inherit}#viewport.arranging .alt{cursor:move}#viewport.pickAlt #board,#viewport.pickAlt #board *{cursor:crosshair}
 .deadline .matchTimes{margin:6px 0;font-size:13px;letter-spacing:normal}.deadline .matchTimes>span{overflow-wrap:anywhere}#desert>.deadline:has(.timer){background:#f7f5fe;border:1px solid #e7e1fb;border-radius:12px;padding:14px 16px;margin:12px 0;font-weight:600}#desert>.deadline .matchTimes{display:flex;gap:6px 24px;flex-wrap:wrap}#desert>.deadline .timer{font-size:15px}.weekRow .deadline .timer{margin-top:6px}#deadlinePreview .matchTimes{padding:10px;background:white;border-radius:8px}@media(max-width:700px){#desert>.deadline .matchTimes{display:grid;gap:5px}#deadlineEdit label{min-width:0;width:100%}#deadlineValue{display:block;margin-top:5px}}
 #managerSettings{width:100%;border-bottom:1px solid #e5e1f1;padding-bottom:18px;min-width:0}#managerChoice{flex:1;min-width:0;max-width:100%}#managerList{margin:12px 0;color:#56506b}#managerList .row{background:#f7f5ff;border-radius:10px;padding:9px 14px;margin-bottom:6px}#managerList b{overflow-wrap:anywhere}#managerList button{font-size:13px;color:#a32547;padding:6px 10px}.managerBadge{font-size:12px;font-weight:600;background:#efe8ff;color:#5529bc;padding:5px 10px;border-radius:8px}@media(max-width:500px){#managerChoice{flex-basis:100%}}
-.lineSlot .pinBtn{display:grid;place-items:center;padding:4px;min-width:26px;height:30px;color:#6240c7}.pinBtn[aria-pressed=true]{background:#632ade;color:white}.lineSlot.locked{background:#f1ebff}.lineSlot.locked button:disabled{opacity:1;cursor:default}.lineupTools{flex-wrap:wrap}.facility h3:has(.buildingPin){display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}.facility h3 .buildingPin{font-size:12px;padding:5px 8px;color:#5424bf;border:1px solid #c4b1ef;border-radius:8px}.facility h3 .buildingPin[aria-pressed=true]{background:#622bce;color:white}.facility:has(.buildingPin[aria-pressed=true]){outline:2px solid #7545dc}</style>
+.lineSlot .pinBtn{display:grid;place-items:center;padding:4px;min-width:26px;height:30px;color:#6240c7}.pinBtn[aria-pressed=true]{background:#632ade;color:white}.lineSlot.locked{background:#f1ebff}.lineSlot.locked button:disabled{opacity:1;cursor:default}.lineupTools{flex-wrap:wrap}.facility h3:has(.buildingPin){display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}.facility h3 .buildingPin{font-size:12px;padding:5px 8px;color:#5424bf;border:1px solid #c4b1ef;border-radius:8px}.facility h3 .buildingPin[aria-pressed=true]{background:#622bce;color:white}.facility:has(.buildingPin[aria-pressed=true]){outline:2px solid #7545dc}
+.signupCutoff{margin:16px 0;padding:14px 18px;background:#fff7e9;border:1px solid #f4d5a0;border-left:5px solid #db7808;border-radius:12px;color:#813b05}
+.signupCutoff .deadline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;color:inherit}
+.signupCutoff strong,.signupCutoff .deadline .timer{font-size:16px;font-weight:700;color:inherit;margin:0}
+.signupCutoff .timer{background:#ffebc7;border-radius:7px;padding:3px 10px}
+.signupCutoff .timer[data-ended=true]{background:#ffe0df;color:#9f1531}
+.signupCutoff .deadline .matchTimes{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:4px 24px;color:#502f16;margin:0;font-size:14px}
+.signupCutoff .matchTimes>span b{color:#924705}
+.signupCutoff #deadlineEdit{margin:8px 0 0}
+.battleHeading{display:flex;align-items:center;gap:9px;margin:24px 0 12px;font-size:19px;color:#40228d}
+.battleHeading:before{content:"";width:5px;height:19px;background:#703beb;border-radius:4px}
+.battleCards .dsCard{background:#f6f3ff;border-color:#d9ccff;display:flex;flex-direction:column}
+.battleCards .dsCard .matchTimes{background:white;padding:12px 14px;font-size:14px;gap:6px;margin:12px 0;font-weight:600}
+.battleCards .matchTimes>span{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.battleCards .dsCard>button{margin-top:auto;min-height:42px}
+.battleCards h2{color:#5723c9;margin:0}
+.applicantsTitle{color:#154f49}.applicantsTitle:before{background:#108774}
+.applicantCards h3{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:0;font-size:17px}
+.applicantCards h3 span{background:#e2f6f1;color:#126252;border-radius:18px;padding:4px 10px;font-size:14px}
+@media(max-width:700px){.signupCutoff{padding:12px}.signupCutoff .deadline .matchTimes{display:grid;grid-template-columns:1fr}.signupCutoff .matchTimes>span{display:flex;flex-wrap:wrap;justify-content:space-between}.battleCards .dsCard .matchTimes,.signupCutoff .deadline .matchTimes{font-size:13px}}
+</style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
 <label><span id="newCaption"></span><input id="newPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
@@ -1567,7 +1587,7 @@ function deadlineView(d,controls=false){
  const input=at?new Date(at+32400000).toISOString().slice(0,16):''
  const timer=at?'<b class="timer" data-until="'+at+'" data-ended="'+expired(d)+'">'+remaining(at)+'</b>':''
  const edit=controls&&canManageDesert()?'<details id="deadlineEdit"><summary>'+B(5)+'</summary><form class="row" onsubmit="event.preventDefault();setDeadline(false)"><label>'+B(7)+' (KST) <input type="datetime-local" id="deadlineValue" oninput="previewDeadline(this.value)" value="'+input+'" required></label><button class="primary">'+N(5)+'</button>'+(at?'<button type="button" onclick="setDeadline(true)">'+B(6)+'</button>':'')+'</form><div id="deadlinePreview"></div></details>':''
- return '<span class="deadline">'+B(2)+label+timer+'</span>'+edit
+ return '<span class="deadline">'+(controls&&desert===1?'<strong>'+B(2)+'</strong>'+timer+label:B(2)+label+timer)+'</span>'+edit
 }
 function deadlineTimestamp(value){
  return value?Date.parse(value+'+09:00'):NaN
@@ -1881,19 +1901,32 @@ function dsRender(){
  const my=ds.apps[selfId],g=ds.groups[team],mine=position(selfId),count=t=>appIds(t).length
  const stats=desert===1||ds.phase===0?[[D(18),barred(selfId)?A(5):my==null?D(19):D(15+my)],[D(15),count(0)],[D(16),count(1)]]:[[D(24),g.slice(0,12).flat().filter(Boolean).length],[D(14),g[12].filter(Boolean).length],[D(29),mine]]
  $('stats').innerHTML=stats.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
- let out=weekNav()+deadlineView(ds,true)+opponentPanel()
+ let out=weekNav()+(desert===1&&ds.phase===0?'<div class="signupCutoff">'+deadlineView(ds,true)+'</div>':deadlineView(ds,true))+(desert===1?'':opponentPanel())
  if(desert===4&&canManageDesert()&&ds.phase===2){$('desert').innerHTML=out+attendance();return}
  if(barred(selfId))out+='<p class="penalty">'+A(6)+'</p>'
  if(canManageDesert()&&ds.phase!==2&&bans(week).length)out+='<p class="penalty">'+A(5)+' · '+bans(week).map(who).join(', ')+'</p>'
  if(canManageDesert()&&ds.finished)out+='<p class="penalty">'+A(1)+' · '+(ds.absent.map(who).join(', ')||A(11))+'</p>'
  if(dsFailed)out+='<p class="penalty">'+D(37)+'</p>'
- if(ds.phase===0)out+='<p class="dsNote">'+P(9)+'</p>'
+ if(ds.phase===0&&desert!==1)out+='<p class="dsNote">'+P(9)+'</p>'
  if(desert===3){
  $('desert').innerHTML=out+'<div class="dsGrid">'+rivals.map((r,t)=>'<article class="dsCard"><h2>'+D(15+t)+' · vs. '+r+'</h2>'+matchSchedule(week,t)+'<p>'+D(17)+' '+count(t)+' · '+D(24)+' '+ds.groups[t].slice(0,12).flat().filter(Boolean).length+' · '+D(14)+' '+ds.groups[t][12].filter(Boolean).length+'</p>'+signupStats(appIds(t))+'</article>').join('')+'</div><ol class="guide"><li>'+W(8)+'</li><li>'+(ds.phase===0?P(9):W(9))+'</li></ol><p>'+D(27)+'</p>';return
  }
- out+='<div class="row dsTop"><h2>'+D(desert-1)+'</h2></div>'
+ if(desert!==1)out+='<div class="row dsTop"><h2>'+D(desert-1)+'</h2></div>'
  if(desert===1){
- out+='<div class="dsGrid">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div>${matchSchedule(week,t)}${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0&&!expired(ds)?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}<h3>${D(17)} · ${count(t)}</h3>${signupStats(appIds(t))}${appIds(t).map((id,i)=>'<div class="dsName signupRow '+(id===selfId?'own':'')+'">'+signupPerson(id,i)+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
+  const labels=[
+   ['전투 시작 시간','신청 현황','시간 미정'],
+   ['Battle start time','Registration status','Time to be confirmed'],
+   ['开战时间','报名情况','时间待定'],
+   ['เวลาเริ่มรบ','สถานะการสมัคร','รอยืนยันเวลา'],
+   ['Giờ bắt đầu trận','Tình hình đăng ký','Chưa xác định giờ'],
+   ['Início da batalha','Inscrições','Horário a confirmar'],
+   ['開戰時間','報名狀況','時間待定']
+  ][language]
+  out+='<h2 class="battleHeading">'+labels[0]+'</h2>'
+ out+='<div class="dsGrid battleCards">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div>${matchSchedule(week,t)||'<p>'+labels[2]+'</p>'}${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0&&!expired(ds)?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}</article>`).join('')+'</div>'
+  if(ds.phase===0)out+='<p class="dsNote">'+P(9)+'</p>'
+  out+=opponentPanel()
+  out+='<h2 class="battleHeading applicantsTitle">'+labels[1]+'</h2><div class="dsGrid applicantCards">'+[0,1].map(t=>`<article class="dsCard"><h3>${D(15+t)} <span>${D(17)} · ${count(t)}</span></h3>${signupStats(appIds(t))}${appIds(t).map((id,i)=>'<div class="dsName signupRow '+(id===selfId?'own':'')+'">'+signupPerson(id,i)+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
  }else{
  out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="moveFrom=null;team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}${matchSchedule(week,t)}</button>`).join('')+ (!canManageDesert()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+A(3)+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':editing?'<button class="end" onclick="leaveLineup()">'+T(10)+'</button><button class="primary" id="lineSave" onclick="storeLineup()">'+N(5)+'</button>':'<button class="end" onclick="beginLineup()">'+D(25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'
  const waiting=lineupIds().filter(id=>!ds.groups.flat(2).includes(id)).sort((a,b)=>(dsPeople[b-1].h||0)-(dsPeople[a-1].h||0))

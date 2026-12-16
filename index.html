@@ -273,6 +273,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .applicantCards h3{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:0;font-size:17px}
 .applicantCards h3 span{background:#e2f6f1;color:#126252;border-radius:18px;padding:4px 10px;font-size:14px}
 @media(max-width:700px){.signupCutoff{padding:12px}.signupCutoff .deadline .matchTimes{display:grid;grid-template-columns:1fr}.signupCutoff .matchTimes>span{display:flex;flex-wrap:wrap;justify-content:space-between}.battleCards .dsCard .matchTimes,.signupCutoff .deadline .matchTimes{font-size:13px}}
+.battleCards .kickoffLabel{font-size:14px;font-weight:600;color:#493e65;margin:12px 0 0}.battleCards .dsCard .matchTimes{margin-top:5px}.battleHeading.rivalTitle{color:#17497c}.rivalTitle:before{background:#3477c8}.rivalTitle+.rivalGrid .rivalBox{border-color:#c9def8;background:#f4f8ff}.rivalTitle+.rivalGrid summary{color:#1b5595}.rivalTitle+.rivalGrid .rivalBody{background:white;padding:10px;border-radius:8px;margin-top:10px}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -1922,10 +1923,11 @@ function dsRender(){
    ['Início da batalha','Inscrições','Horário a confirmar'],
    ['開戰時間','報名狀況','時間待定']
   ][language]
-  out+='<h2 class="battleHeading">'+labels[0]+'</h2>'
- out+='<div class="dsGrid battleCards">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div>${matchSchedule(week,t)||'<p>'+labels[2]+'</p>'}${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0&&!expired(ds)?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}</article>`).join('')+'</div>'
+  const [signupTitle,rivalTitle]=[["조 신청","상대 연맹 정보"],["Team registration","Opponent alliance details"],["分组报名","对手联盟信息"],["สมัครเข้าทีม","ข้อมูลพันธมิตรฝ่ายตรงข้าม"],["Đăng ký đội","Thông tin liên minh đối thủ"],["Inscrição por equipe","Dados da aliança adversária"],["分組報名","對手聯盟資訊"]][language]
+  out+='<h2 class="battleHeading">'+signupTitle+'</h2>'
+ out+='<div class="dsGrid battleCards">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div><h3 class="kickoffLabel">${labels[0]}</h3>${matchSchedule(week,t)||'<p>'+labels[2]+'</p>'}${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0&&!expired(ds)?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}</article>`).join('')+'</div>'
   if(ds.phase===0)out+='<p class="dsNote">'+P(9)+'</p>'
-  out+=opponentPanel()
+  out+='<h2 class="battleHeading rivalTitle">'+rivalTitle+'</h2>'+opponentPanel()
   out+='<h2 class="battleHeading applicantsTitle">'+labels[1]+'</h2><div class="dsGrid applicantCards">'+[0,1].map(t=>`<article class="dsCard"><h3>${D(15+t)} <span>${D(17)} · ${count(t)}</span></h3>${signupStats(appIds(t))}${appIds(t).map((id,i)=>'<div class="dsName signupRow '+(id===selfId?'own':'')+'">'+signupPerson(id,i)+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
  }else{
  out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="moveFrom=null;team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}${matchSchedule(week,t)}</button>`).join('')+ (!canManageDesert()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+A(3)+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':editing?'<button class="end" onclick="leaveLineup()">'+T(10)+'</button><button class="primary" id="lineSave" onclick="storeLineup()">'+N(5)+'</button>':'<button class="end" onclick="beginLineup()">'+D(25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'

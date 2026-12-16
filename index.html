@@ -290,6 +290,22 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 #everySide{font-size:13px;padding:5px 10px}#everySide[aria-pressed=true]{background:#f3efff;color:#5725c4;border-color:#a88bf5}
 #heroTag{letter-spacing:.6px}
 @media(max-width:550px){#sides{gap:6px}#sides button{font-size:13px;padding:9px;overflow-wrap:anywhere}#sides button>span{display:grid;grid-template-columns:1fr 1fr;gap:4px}#seasonBar{padding:10px}}
+#analysisPanel{padding:clamp(12px,3vw,30px);font-variant-numeric:tabular-nums}
+#analysisPanel p,.powerRank small{display:block;font-size:13px;color:#655e7a;font-weight:500}
+#analysisPanel h3{margin:24px 0 8px;color:#43238a}
+.versus,.versusBars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:8px;text-align:center;align-items:center}
+.versus{padding:12px 0 7px;overflow-wrap:anywhere;word-break:keep-all}
+.versus>b:first-child{color:#5423c7}.versus>b:last-child{color:#086865}
+.versusBars{grid-template-columns:1fr 1fr}
+.versusBars span{background:#f1eef8;border-radius:5px;overflow:hidden}
+.versusBars i{display:block;height:6px;background:#713de6}
+.versusBars span:first-child i{margin-left:auto}
+.versusBars span:last-child i{background:#14988e}
+.comparePick{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);background:#f6f4fc;border-radius:10px;padding:10px;position:sticky;top:0}
+.comparePick select{min-width:0;width:100%;color:#5423c7;font-weight:700}.comparePick select:last-child{color:#086865}
+.powerRank{display:grid;grid-template-columns:2em 1fr auto;align-items:center;gap:8px;border-top:1px solid #eeeaf7;padding:10px 0;overflow-wrap:anywhere}
+.powerRank b:last-child{text-align:right}
+@media(max-width:520px){.versus{font-size:13px;gap:4px}.comparePick{padding:6px}.comparePick select{font-size:12px;padding:8px 2px}#seasonNav button{padding:8px;font-size:13px}}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -304,8 +320,8 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 <div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="seasonTab">시즌 4</button><button id="desertTab">사막 폭풍 전장</button><button id="settingsTab" hidden>R5 설정</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="pt-BR">Português (Brasil)</option><option value="zh-HK">繁體中文（香港）</option></select></nav></header>
 <main><div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path id="roof" d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg>
 <div><div id="heroTag" class="tag">TIKI　/　SEASON 04</div><h1 id="title">연맹원 명단</h1><div class="stats" id="stats"></div></div></div>
-<div hidden id="seasonNav" class="row"><button id="rivalsTab"></button><button id="mapTab"></button></div>
-<div hidden id="seasonBar"><div id="sides"></div><div class="row sideLine"><button id="everySide"></button><small id="missingSide"></small></div><div class="row"><select id="seasonPick"></select><span id="seasonStatus" role="status"></span></div>
+<div hidden id="seasonNav" class="row"><button id="rivalsTab"></button><button id="analysisTab"></button><button id="mapTab"></button></div>
+<section hidden id="analysisPanel"></section><div hidden id="seasonBar"><div id="sides"></div><div class="row sideLine"><button id="everySide"></button><small id="missingSide"></small></div><div class="row"><select id="seasonPick"></select><span id="seasonStatus" role="status"></span></div>
 <details hidden id="seasonAdd"><summary id="seasonAddLabel"></summary><form id="seasonForm" class="row"><input type="file" id="seasonFile" required accept=".csv"><label><span id="seasonDayLabel"></span> <input type="date" required id="seasonDay"></label><button class="primary" id="seasonSubmit"></button></form><small id="seasonNote"></small></details></div>
 <section hidden id="settingsPanel"><div id="managerSettings"><h2 id="managerHeading"></h2><p id="managerHint"></p><div id="managerList" aria-live="polite"></div><div class="row"><select id="managerChoice"></select><button id="managerAdd" class="primary" disabled></button></div></div><div><h2 id="mapOption"></h2><p id="mapHelp"></p></div><label><span id="mapState"></span><input type="checkbox" role="switch" id="mapSwitch" aria-labelledby="mapOption"></label>
 <div style="width:100%;min-width:0;border-top:1px solid #e5e1f1;padding-top:16px">
@@ -633,7 +649,85 @@ function selectFaction(i){
 $('sides').onclick=e=>{const b=e.target.closest('[data-side]');if(b)selectFaction(+b.dataset.side)}
 $('everySide').onclick=()=>selectFaction(-1)
 
+let comparing=false,analysisDay='',pair=[]
+const analysisCopy=()=>[
+ ['전력 분석','비교 연맹','평균','이상','집계 인원','누락값은 평균과 순위에서 제외됩니다.','연맹별 1군 평균 순위','군종 비율'],
+ ['Power analysis','Compare alliances','Average','or higher','Recorded','Missing values are excluded from averages and rankings.','Alliance ranking by average T1','Unit mix'],
+ ['战力分析','联盟对比','平均','及以上','已统计','平均值与排名不含缺失数据。','一队平均战力排名','兵种比例'],
+ ['วิเคราะห์พลัง','เปรียบเทียบพันธมิตร','เฉลี่ย','ขึ้นไป','มีข้อมูล','ไม่รวมข้อมูลที่ขาดในการคำนวณค่าเฉลี่ยและอันดับ','อันดับพลังทีม 1 เฉลี่ย','สัดส่วนประเภททหาร'],
+ ['Phân tích lực chiến','So sánh liên minh','Trung bình','trở lên','Có dữ liệu','Bỏ qua dữ liệu thiếu khi tính trung bình và xếp hạng.','Xếp hạng lực chiến đội 1 trung bình','Tỷ lệ binh chủng'],
+ ['Análise de poder','Comparar alianças','Média','ou mais','Registrados','Valores ausentes não entram nas médias nem no ranking.','Ranking por média T1','Tipos de tropa'],
+ ['戰力分析','聯盟對比','平均','以上','已統計','平均值與排名不含缺失資料。','一隊平均戰力排名','兵種比例']
+][language]
+const tikiKey='1816/tiki'
+function analyzeRoster(x){
+ const t=x.rows.map(m=>m.t).filter(v=>v>0).sort((a,b)=>b-a)
+ const h=x.rows.map(m=>m.h).filter(v=>v>0)
+ const mean=a=>a.length?a.reduce((v,n)=>v+n,0)/a.length:null
+ const top=n=>t.length>=n?mean(t.slice(0,n)):null
+ return {...x,key:seasonKey(x),size:x.rows.length,t,tAvg:mean(t),h,hAvg:mean(h),top}
+}
+function showAnalysis(){
+ const panel=$('analysisPanel'),c=analysisCopy()
+ $('analysisTab').className='on';$('rivalsTab').className=''
+ $('regular').hidden=$('seasonBar').hidden=true;panel.hidden=false
+ $('title').textContent=document.title=c[0];$('heroTag').textContent=seasonText(0)+' / '+powerLabels[language][2]
+ const days=[...new Set(seasonList.map(x=>x.day))].sort().reverse()
+ if(!days.includes(analysisDay))analysisDay=days[0]
+ const sets=seasonList.filter(x=>x.day===analysisDay).map(analyzeRoster).sort((a,b)=>(b.tAvg||0)-(a.tAvg||0))
+ const find=k=>sets.find(x=>x.key===k)
+ const a=find(pair[0])||find(tikiKey)||sets[0]
+ const b=sets.find(x=>x.key===pair[1]&&x!==a)||sets.find(x=>x!==a&&factionOf(x)!==factionOf(a))||sets.find(x=>x!==a)
+ pair=[a.key,b?.key]
+ const names=x=>escapeTeam(x.tag)+' · #'+x.server
+ const stat=(k,v)=>'<div><span>'+k+'</span><b>'+v+'</b></div>'
+ $('stats').innerHTML=[a,b].filter(Boolean).map(x=>stat(names(x),fmt(x.tAvg))).join('')
+ const select=(v,i)=>'<select aria-label="'+c[1]+' '+(i+1)+'" data-pair="'+i+'">'+sets.map(x=>'<option value="'+x.key+'" '+(x===v?'selected':'')+'>'+names(x)+'</option>').join('')+'</select>'
+ let html='<label class="row">'+seasonText(4)+' <select id="analysisDay">'+days.map(d=>'<option '+(d===analysisDay?'selected':'')+'>'+d+'</option>').join('')+'</select></label>'
+ html+='<p>'+c[5]+'</p>'
+ if(b){
+  const compare=(label,get,format=fmt,bars=true)=>{
+   const x=get(a),y=get(b),max=Math.max(x||0,y||0,1)
+   const cell=v=>'<b>'+(v==null?'—':format(v))+'</b>'
+   const bar=v=>'<span><i style="width:'+((v||0)/max*100)+'%"></i></span>'
+   return '<div class="versus">'+cell(x)+'<span>'+label+'</span>'+cell(y)+'</div>'+(bars&&x!=null&&y!=null?'<div class="versusBars">'+bar(x)+bar(y)+'</div>':'')
+  }
+  const counts=(label,k)=>compare(label+' · '+c[4],x=>x[k].length+' / '+x.size,String,false)
+  html+='<div class="versus comparePick">'+select(a,0)+'<b>VS</b>'+select(b,1)+'</div>'
+  html+=compare(T(21),x=>x.size,String,false)+counts(T(31),'t')+compare(powerLabels[language][2],x=>x.tAvg)+compare(powerLabels[language][0],x=>x.t[0])
+  for(const n of [10,20,30])html+=compare('TOP '+n+' · '+c[2],x=>x.top(n))
+  for(const n of [60,55,50])html+=compare(n+'M '+c[3],x=>x.t.length?x.t.filter(t=>t>=n*1e6).length:null,String)
+  html+=counts(T(30),'h')+compare(T(30)+' · '+c[2],x=>x.hAvg)
+  html+='<h3>'+c[7]+'</h3>'
+  for(const k of [...unitKeys,'unknown']){
+   const ratio=x=>x.rows.filter(m=>(m.unit||'unknown')===k).length/x.size
+   if(k!=='unknown'||ratio(a)||ratio(b))html+=compare(unitText(k),ratio,v=>(100*v).toFixed(1)+'%')
+  }
+ }
+ html+='<h3>'+c[6]+'</h3>'+sets.map((x,i)=>'<div class="powerRank"><b>'+(x.tAvg?sets.findIndex(z=>z.tAvg===x.tAvg)+1:'—')+'</b><span>'+names(x)+'<small>'+sideName(factionOf(x))+'</small></span><b>'+fmt(x.tAvg)+'<small>'+x.t.length+' / '+x.size+'</small></b></div>').join('')
+ panel.innerHTML=html
+}
+$('analysisPanel').onchange=e=>{
+ if(e.target.id==='analysisDay')analysisDay=e.target.value
+ else if(e.target.hasAttribute('data-pair')){
+  const i=Number(e.target.dataset.pair)
+  if(pair[1-i]===e.target.value)pair[1-i]=pair[i]
+  pair[i]=e.target.value
+ }
+ showAnalysis()
+}
+$('analysisTab').onclick=async()=>{
+ if(!seasonView)await openSeason()
+ if(!seasonView||!seasonRecord)return
+ if(!comparing){
+  const key=seasonKey(seasonRecord)
+  pair=[tikiKey,key===tikiKey?null:key];analysisDay=seasonRecord.day
+ }
+ comparing=true;showAnalysis()
+}
+
 function seasonLabels(){
+ $('analysisTab').textContent=analysisCopy()[0]
  $('seasonTab').textContent=seasonText(0)
  $('rivalsTab').textContent=sideCopy()[0]
  $('mapTab').textContent=seasonText(2)
@@ -650,6 +744,7 @@ function seasonLabels(){
  if(seasonView){$('title').textContent=document.title=seasonText(0)+' · '+sideCopy()[0];refreshFactions()}
 }
 function exitSeason(){
+ comparing=false;pair=[];analysisDay='';$('analysisPanel').hidden=true;$('analysisPanel').replaceChildren();$('analysisTab').className=''
  $('heroTag').textContent='TIKI　/　SEASON 04';sideFilter=-1
  seasonRequest++;seasonView=false;seasonRecord=null;seasonList=[]
  $('seasonNav').hidden=$('seasonBar').hidden=true;$('seasonTab').className=''
@@ -675,14 +770,15 @@ async function openSeason(key,day){
  try{
   const collection=await api('/season4')
   if(seq!==seasonRequest||!seasonView)return
-  seasonList=collection
-  const latest=collection.filter((x,i)=>collection.findIndex(y=>seasonKey(x)===seasonKey(y))===i)
+  seasonList=collection.filter(x=>x.rows.length).sort((x,y)=>Number(seasonKey(y)===tikiKey)-Number(seasonKey(x)===tikiKey)||y.day.localeCompare(x.day)||Number(x.server)-Number(y.server))
+  const latest=seasonList.filter((x,i)=>seasonList.findIndex(y=>seasonKey(x)===seasonKey(y))===i)
   refreshFactions()
   $('seasonStatus').textContent=latest.length?'':T(17)
   if(latest.length)chooseSeason(key||seasonKey(latest[0]),day)
  }catch(e){if(seq===seasonRequest){if(e===401)endSession();else $('seasonStatus').textContent=S(2)}}
 }
-$('seasonTab').onclick=$('rivalsTab').onclick=()=>openSeason()
+$('seasonTab').onclick=()=>openSeason()
+$('rivalsTab').onclick=()=>comparing?openSeason(pair[1]||pair[0],analysisDay):openSeason()
 $('seasonPick').onchange=e=>chooseSeason(e.target.value)
 $('seasonForm').onsubmit=async e=>{
  e.preventDefault()
@@ -721,6 +817,7 @@ $('updated').onchange=async()=>{
  finally{loadingDay='';$('updated').disabled=false;if(!$('regular').hidden)render()}
 }
 function render(){
+ if(comparing){showAnalysis();return}
  if(seasonView&&!seasonRecord)return
  const past=seasonView?seasonRecord:!mapping&&archive, roster=past?past.list:data,ranks=past?past.ranks:positions
  const mine=$('findMe'),place=a.indexOf(selfId),labels=selfLabels[language]
@@ -1215,7 +1312,12 @@ function hydrate(packet){waitingId=0;originalGroups=null;moveFrom=null;serverOff
  else{week=null;ds=weeks[firstWeek].ds}
 }
 function refreshScreen(){
- if(seasonView){seasonLabels();render();return}
+ if(seasonView){
+  const current=seasonList.find(x=>seasonKey(x)===tikiKey&&x.day===rosterDate)
+  if(current)current.rows=data.filter(Boolean)
+  if(current&&seasonRecord&&seasonKey(seasonRecord)===tikiKey&&seasonRecord.day===rosterDate&&!comparing)chooseSeason(tikiKey,rosterDate)
+  seasonLabels();render();return
+ }
  if(mapping&&!mapAccess()){switchTab(false);return}
  if(settingsOpen)renderSettings();else if(noticesOpen)renderNotices()
  else if(desert){if(week&&ds.phase===0&&desert===2)desert=1;dsRender()}

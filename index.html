@@ -378,6 +378,36 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 #analysisPanel i{padding:0}#analysisPanel .duelStack i{border-radius:0}.duelRow i{display:block}.duelRow u{min-height:7px}.duelSide select{font-weight:700}
 .attLine{display:block;cursor:auto}.attLine label{display:flex;gap:9px;align-items:center;cursor:pointer}.attLine input{flex:none}.attLine .waiver{margin:8px 0 0 26px;font-size:13px;font-weight:600;color:#5032af}.attLine .waiver:has(:disabled){display:none}.attLine .exemptFlag{accent-color:#6433c9}.attLine:has(.exemptFlag:checked){background:#f1edff;color:#49378c}
 .selectionBox{padding-top:14px}.pickGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.pickGrid article{border:1px solid #e3def3;border-radius:12px;overflow:hidden}.pickGrid h3{margin:0;padding:12px;background:#f0eaff;color:#522abb;font-size:15px}.pickGrid article:nth-child(2) h3{background:#e0f6f1;color:#116454}.pickGrid article:nth-child(3) h3{background:#fff1d7;color:#814508}.pickGrid article:nth-child(4) h3{background:#f0f1f7;color:#515774}.pickPerson{padding:5px 10px;border-top:1px solid #efedf5}.pickPerson button{display:flex;width:100%;text-align:left;border:1px solid transparent;background:white;padding:6px;white-space:normal}.pickPerson button:disabled{opacity:1;cursor:default}.pickPerson button[aria-pressed=false]{border-color:#e4dcf8}.pickPerson button[aria-pressed=true]{background:#eee5ff;border-color:#6629d5}.pickPerson summary,.pickNote{color:#655982;font-size:12px;cursor:pointer;padding:4px}.pickPerson small{display:block}.attLine .playedLabel{margin:6px 0 0 26px;color:#0b6a62;font-size:13px}.attLine .playedFlag{accent-color:#0b7661}.selectionBox .row{flex-wrap:wrap}@media(max-width:700px){.pickGrid{grid-template-columns:1fr}.selectionBox .attFooter button{white-space:normal}}
+.exportBar,.exportBar>div,#boardPng{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.exportBar{justify-content:space-between;margin:12px 0 16px;padding:12px 14px;background:#f5f2ff;border-radius:12px;color:#40248a}
+.exportBar>div button{background:white;color:#5426bc;font-size:13px;border-color:#d8c8ff}
+#boardPng{font-size:14px;justify-content:center}
+.dsBoard{gap:12px;background:#f3f2fa;border-radius:15px;padding:12px;align-items:stretch}
+.dsBoard .facility{display:flex;flex-direction:column;background:white;border:1px solid #e0dced;box-shadow:0 2px 4px #23174408}
+.dsBoard .facility h3{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:16px;padding:10px 12px;color:white;background:var(--field)}
+.dsBoard .facility h3 .buildingPin{background:white;color:var(--field);border:0}
+.dsBoard .facility h3 .buildingPin[aria-pressed=true]{background:#ffe696;color:#513300}
+.fieldCount{font-size:13px;color:white;background:#ffffff30;border-radius:6px;min-width:24px;text-align:center;padding:2px 6px;margin-left:auto}
+.dsBoard .facility.home{box-shadow:0 0 0 3px #7e49f6}
+.dsBoard .dsName{min-height:54px;gap:8px;padding:8px 10px;line-height:1.3}
+.dsBoard .dsName.own{background:#ede4ff;color:#4d22bd}
+.dsBoard .dsName.own i{background:#6126d3;color:white;padding:3px 6px}
+.dsBoard .appNo{background:#f0edf9;border-radius:6px;text-align:center;min-width:25px;line-height:25px;color:#544779}
+.dsBoard .appPerson>span:first-child{font-size:15px;font-weight:700;line-height:1.3;color:#211a39}
+.dsBoard .appInfo{font-size:13px;color:#564d70;letter-spacing:0}
+.dsBoard .facility>small{margin-top:auto;color:#5b5470;line-height:1.4;padding:9px 11px;font-size:12px}
+.dsBoard .facility>b{background:#f9f8fd;color:var(--field);font-size:14px;border-top:1px solid #efedf8;padding:7px 11px}
+.dsBoard .vacant{display:grid;place-items:center;min-height:65px;flex:1;color:#817694;font-size:13px}
+.dsBoard .facility.f4{min-height:170px;align-self:center}
+.dsBoard .facility.f12{grid-row:1/4;grid-column:4}
+.dsBoard .facility.f11{grid-row:4;grid-column:4}
+.dsBoard .facility.f12 .dsName{flex:1}
+@media(max-width:850px){.dsBoard .facility.f12{grid-row:auto;grid-column:1/-1}.dsBoard .facility.f11{grid-row:auto;grid-column:auto}.dsBoard .facility.f4{min-height:0;align-self:stretch}}
+@media(max-width:700px){.dsBoard{gap:8px;background:white;padding:2px}.dsBoard .facility h3{font-size:14px;padding:8px;overflow-wrap:anywhere}.dsBoard .dsName{padding:7px;gap:5px;flex-wrap:wrap}.dsBoard .appPerson>span:first-child{font-size:14px}.dsBoard .appInfo{font-size:12px}.dsBoard .appNo{min-width:19px;font-size:11px;line-height:21px}.dsBoard .facility>small,.dsBoard .facility>b{padding:7px;font-size:12px}.dsBoard .dsName .appPerson{min-width:70%}.exportBar{padding:10px}.exportBar>div{justify-content:space-between}#boardPng{width:100%}.dsBoard .facility .moveHandle{min-width:0;overflow-wrap:anywhere}}
+@media(max-width:550px){.dsBoard.editBoard{grid-template-columns:1fr}.dsBoard .facility .moveHandle{font-size:14px}.dsBoard .lineSlot select{width:36px}}
+@media(max-width:355px){.dsBoard .dsName .appPerson{min-width:65%}.dsBoard .appInfo{font-size:11px}}
+@media(min-width:851px){.dsBoard{grid-template-areas:"a b c m" "d e f m" "g e h m" "i j k l"}}
+@media(max-width:850px){.dsBoard:not(.editBoard) .facility.f12{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.dsBoard:not(.editBoard) .f12>h3,.dsBoard:not(.editBoard) .f12>.vacant{grid-column:1/-1}.dsBoard:not(.editBoard) .f12>small:empty{display:none}.dsBoard:not(.editBoard) .f12 .dsName:nth-child(even){border-right:1px solid #eeeaf6}}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -2507,6 +2537,98 @@ function openDesert(n){
  $('listTab').className=$('mapTab').className=''
  dsRender()
 }
+const fieldColor=k=>[2,5,6,8].includes(k)?'#08776f':[3,7].includes(k)?'#a44e0d':k===4?'#97395b':k===11?'#6330ce':k===12?'#354265':'#414fa1'
+const fieldNotes=()=>[D(31)+' +10%',D(32)+' +15%',D(33),'50 pts/s','80 pts/s',D(33),D(33),'50 pts/s',D(33),D(34)+' −15%',D(35)+' −50%','','']
+const pngLabel=()=>[
+ ['이미지 저장','미리보기','이미지를 저장하지 못했습니다.','미배치'],
+ ['Save image','Preview','Unable to save image.','Unassigned'],
+ ['保存图片','预览','图片保存失败','未分配'],
+ ['บันทึกภาพ','ตัวอย่าง','บันทึกภาพไม่ได้','ยังไม่จัด'],
+ ['Lưu ảnh','Xem trước','Không thể lưu ảnh','Chưa bố trí'],
+ ['Salvar imagem','Prévia','Não foi possível salvar a imagem.','Sem atribuição'],
+ ['儲存圖片','預覽','圖片儲存失敗','未分配']
+][language]
+function boardExportBar(g){
+ const mine=g.findIndex(row=>row.includes(selfId))
+ return '<div class="exportBar"><div><b>'+D(15+team)+' · '+(ds.finished?A(10):P(ds.phase))+'</b>'+(mine<0?'':'<button onclick="document.querySelector(\'.dsBoard .home\')?.scrollIntoView({block:\'center\'})">'+D(29)+' · '+D(2+mine)+' ↓</button>')+'</div><button id="boardPng" class="primary" onclick="saveBoardPng(this)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>'+pngLabel()[0]+' · PNG</button></div>'
+}
+function fieldCanvas(){
+ const g=ds.groups[team],notes=fieldNotes(),ids=g.flat().filter(Boolean)
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
+ const W=1600,H=1470
+ canvas.width=W*1.5;canvas.height=H*1.5;ctx.scale(1.5,1.5)
+ const box=(x,y,w,h,fill,r=0)=>{
+  ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()
+ }
+ const label=(text,x,y,size,color,width,bold=600,align='left')=>{
+  ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle'
+  ctx.font=bold+' '+size+'px "IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif'
+  ctx.fillText(String(text),x,y,width)
+ }
+ const white='#ffffff',ink='#201a38',muted='#554e70',purple='#5b2dc6'
+ box(0,0,W,H,'#f1eff9')
+ const tint=ctx.createLinearGradient(0,0,W,0)
+ tint.addColorStop(0,'#241451');tint.addColorStop(1,'#6133c5')
+ box(0,0,W,178,tint)
+ label('TIKI   /   '+weekTitle(week),40,35,23,'#dfd3ff',940)
+ label(D(1)+'   ·   '+D(15+team),40,91,44,white,960,700)
+ label('vs. '+(rivals[team]||'—'),40,145,25,white,930)
+ const draft=ds.phase===1
+ box(1060,25,500,51,draft?'#ffeaac':'#e0fff6',12)
+ label((draft?pngLabel()[1]+' · ':'')+(ds.finished?A(10):P(ds.phase)),1310,50,23,draft?'#784100':'#045e57',460,700,'center')
+ label(D(24)+'  '+g.slice(0,12).flat().filter(Boolean).length+'     /     '+D(14)+'  '+g[12].filter(Boolean).length,1560,108,23,white,500,700,'right')
+ const time=matchSchedule(week,team)
+ if(time){
+  const holder=document.createElement('div');holder.innerHTML=time
+  const times=[...holder.querySelectorAll('.matchTimes>span')].slice(0,2).map(n=>n.textContent)
+  label(times.join('   ·   '),1560,146,18,'#f6efff',560,500,'right')
+ }
+ const cells=[[0,0],[1,0],[2,0],[0,1],[1,1.5],[2,1],[0,2],[2,2],[0,3],[1,3],[2,3],[3,3],[3,0]]
+ for(const [k,row] of g.entries()){
+  const [col,line]=cells[k],members=row.filter(Boolean),x=32+col*388,y=204+line*304,w=372,h=k===12?896:288,color=fieldColor(k)
+  box(x,y,w,h,'#ded9ee',16);box(x+1,y+1,w-2,h-2,white,15)
+  box(x,y,w,52,color,[15,15,0,0])
+  label(D(k+2),x+16,y+26,24,white,w-85,700)
+  label(members.length,x+w-20,y+26,22,white,45,700,'right')
+  if(!members.length)label(pngLabel()[3],x+w/2,y+145,20,'#746c88',w-40,500,'center')
+  const step=k===12?83:59
+  members.forEach((id,i)=>{
+   const m=dsPeople[id-1],ty=y+52+step*i,cy=ty+step/2
+   if(i%2)box(x+2,ty,w-4,step,'#f6f5fb')
+   box(x+12,cy-15,34,30,'#eae6fb',8)
+   label(ids.indexOf(id)+1,x+29,cy,17,purple,28,700,'center')
+   label(m?.n||'—',x+57,cy-10,22,ink,w-72,700)
+   const info=m?.r?['R'+m.r,unitText(m.unit),fmt(m.t)].join('  ·  '):D(36)
+   label(info,x+57,cy+13,16,muted,w-72,500)
+  })
+  if(k===12)continue
+  box(x+1,y+h-57,w-2,56,'#f9f8fe',[0,0,15,15])
+  if(notes[k])label(notes[k],x+15,y+h-39,16,muted,w-30)
+  if(members.length){
+   const total=members.every(id=>dsPeople[id-1]?.h)?fmt(members.reduce((v,id)=>v+dsPeople[id-1].h,0)):'—'
+   label('THP   '+total,x+15,y+h-(notes[k]?16:28),18,color,w-30,700)
+  }
+ }
+ label('1816 TIKI    /    '+weekTitle(week)+'    /    '+D(15+team),36,H-32,18,muted,900)
+ label('1816tiki.github.io',W-36,H-32,18,muted,460,600,'right')
+ return canvas
+}
+async function saveBoardPng(button){
+ if(desert!==2||!week||ds.phase===0||button.disabled)return
+ button.disabled=true
+ const key=week,t=team
+ try{
+  await Promise.race([document.fonts.ready,new Promise(done=>setTimeout(done,1800))])
+  if(!button.isConnected||week!==key||team!==t)return
+  const canvas=fieldCanvas()
+  const file='TIKI-DesertStorm-'+key+'-'+(t?'B':'A')+(ds.phase===1?'-draft':'')+'.png'
+  const blob=await new Promise(done=>canvas.toBlob(done,'image/png'))
+  if(!blob)throw Error()
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=file
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+ }catch{alert(pngLabel()[2])}finally{button.disabled=false}
+}
+
 function dsRender(){
  if(!canManageDesert()){editing=false;if(desert===4)desert=2}
  if(week&&desert===5&&!ds.selection&&!pickAllowed())desert=1
@@ -2544,12 +2666,12 @@ function dsRender(){
   out+='<div class="lineupTools"><select aria-label="THP / T1" onchange="basis=this.value;dsSave()"><option value="h" '+(basis==='h'?'selected':'')+'>THP</option><option value="t" '+(basis==='t'?'selected':'')+'>'+pinText(5)+'</option></select><button class="primary" id="balance" onclick="distribute()" '+(lineupIds().length?'':'disabled')+'>'+pinText(0)+'</button><button onclick="distribute(true)" '+(pinCount()?'':'disabled')+'>'+pinText(1)+' ('+pinCount()+')</button><button onclick="undoTeam()" '+(historyByTeam[team].length?'':'disabled')+'>'+pinText(4)+'</button><small>'+B(1)+' '+(lineupChanged()?M(4):'')+'</small></div>'
   out+='<div class="lineupPool" data-slot="-1,-1"><b>'+P(8)+' ('+waiting.length+')</b> · '+B(10)+'<div class="poolRows">'+waiting.map(lineButton).join('')+'</div></div>'
  }else if(waiting.length)out+='<p>'+P(8)+' ('+waiting.length+') · '+waiting.map(who).join(', ')+'</p>'
- const notes=[D(31)+' +10%',D(32)+' +15%',D(33),'50 pts/s','80 pts/s',D(33),D(33),'50 pts/s',D(33),D(34)+' −15%',D(35)+' −50%','','']
+ const notes=fieldNotes()
  const used=new Set(ds.groups.flat(2)),free=candidates(team).filter(id=>!used.has(id)).sort((a,b)=>Number(ds.apps[b]===team)-Number(ds.apps[a]===team))
  const choices=free.map(id=>'<option value="'+id+'">'+(ds.apps[id]!=null?D(15+ds.apps[id])+' · ':'')+plainWho(id)+'</option>').join('')
- out+='<div class="dsBoard">'+g.map((r,k)=>{
+ out+=boardExportBar(g)+'<div class="dsBoard '+(editing?'editBoard':'')+'">'+g.map((r,k)=>{
  const metric=editing?basis:'h',active=r.filter(Boolean),power=active.reduce((s,id)=>s+(dsPeople[id-1][metric]||0),0),missing=active.some(id=>!dsPeople[id-1][metric])
- return `<article class="facility f${k} ${r.includes(selfId)?'home':''}"><h3>${D(k+2)}${editing?buildingButton(k):''}</h3>${r.map((id,j)=>editing?editSlot(id,k,j,choices):`<div class="dsName ${id===selfId?'own':''}">${signupPerson(id,id?g.flat().filter(Boolean).indexOf(id):null)}${id===selfId?'<i>'+selfLabels[language][0]+'</i>':[94,95].includes(id)?'<small>'+D(36)+'</small>':''}</div>`).join('')}<small>${notes[k]}</small>${active.length&&k!==12?'<b>'+(metric==='t'?'T1':'THP')+' · '+(missing?'—':fmt(power))+'</b>':''}</article>`
+ return `<article style="--field:${fieldColor(k)}" class="facility f${k} ${r.includes(selfId)?'home':''}"><h3>${D(k+2)}<span class="fieldCount">${active.length}</span>${editing?buildingButton(k):''}</h3>${!editing&&!active.length?'<div class="vacant">'+pngLabel()[3]+'</div>':''}${(editing?r:active).map((id,j)=>editing?editSlot(id,k,j,choices):`<div class="dsName ${id===selfId?'own':''}">${signupPerson(id,id?g.flat().filter(Boolean).indexOf(id):null)}${id===selfId?'<i>'+selfLabels[language][0]+'</i>':[94,95].includes(id)?'<small>'+D(36)+'</small>':''}</div>`).join('')}<small>${notes[k]}</small>${active.length&&k!==12?'<b>'+(metric==='t'?'T1':'THP')+' · '+(missing?'—':fmt(power))+'</b>':''}</article>`
  }).join('')+'</div>'
  }
  if(canManageDesert()&&desert===1&&ds.phase===0&&(!ds.deadline||expired(ds)))out+='<p><button class="primary" onclick="changePhase(1)" '+(Object.keys(ds.apps).length?'':'disabled')+'>'+(expired(ds)?pickCopy()[0]:pickCopy()[12])+'</button></p>'

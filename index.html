@@ -279,6 +279,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .weekRow .weekKickoff+.matchTimes{margin-top:4px}
 .weekRow .deadline{border-left:3px solid #e58b24;padding-left:10px}
 .weekRow .deadline .weekCutoff,.weekRow .deadline .matchTimes b,.weekRow .deadline .timer:not([data-ended=true]){color:#914600}
+#seasonNav{gap:6px;margin:16px 0;flex-wrap:wrap}#seasonNav .on{background:#602bd4;color:white}#seasonBar{background:white;padding:16px;border-radius:14px;border:1px solid #e5e1f1;margin-bottom:12px}#seasonPick{width:100%;font-size:16px;color:#5626c0;font-weight:700}#seasonAdd summary{cursor:pointer;color:#5725c4;font-weight:600;margin:10px 0}#seasonForm{flex-wrap:wrap;margin-bottom:10px}#seasonForm input{max-width:100%}#seasonBar[hidden],#seasonNav[hidden]{display:none!important}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -290,9 +291,12 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 <label for="passwd" id="passLabel">비밀번호</label><input id="passwd" type="password" required autocomplete="off">
 <div class="loginOptions"><label><input type="checkbox" id="rememberName"><span id="rememberNameLabel"></span></label><label><input type="checkbox" id="rememberSession"><span id="rememberSessionLabel"></span></label></div><small id="deviceHint"></small>
 <div id="loginError" role="alert"></div><button class="primary" id="submitLogin" type="submit">로그인</button></div></form></div>
-<div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="mapTab">시즌4 방어 배치</button><button id="desertTab">사막 폭풍 전장</button><button id="settingsTab" hidden>R5 설정</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="pt-BR">Português (Brasil)</option><option value="zh-HK">繁體中文（香港）</option></select></nav></header>
+<div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="seasonTab">시즌 4</button><button id="desertTab">사막 폭풍 전장</button><button id="settingsTab" hidden>R5 설정</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="pt-BR">Português (Brasil)</option><option value="zh-HK">繁體中文（香港）</option></select></nav></header>
 <main><div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path id="roof" d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg>
 <div><div class="tag">TIKI　/　SEASON 04</div><h1 id="title">연맹원 명단</h1><div class="stats" id="stats"></div></div></div>
+<div hidden id="seasonNav" class="row"><button id="rivalsTab"></button><button id="mapTab"></button></div>
+<div hidden id="seasonBar"><div class="row"><select id="seasonPick"></select><span id="seasonStatus" role="status"></span></div>
+<details hidden id="seasonAdd"><summary id="seasonAddLabel"></summary><form id="seasonForm" class="row"><input type="file" id="seasonFile" required accept=".csv"><label><span id="seasonDayLabel"></span> <input type="date" required id="seasonDay"></label><button class="primary" id="seasonSubmit"></button></form><small id="seasonNote"></small></details></div>
 <section hidden id="settingsPanel"><div id="managerSettings"><h2 id="managerHeading"></h2><p id="managerHint"></p><div id="managerList" aria-live="polite"></div><div class="row"><select id="managerChoice"></select><button id="managerAdd" class="primary" disabled></button></div></div><div><h2 id="mapOption"></h2><p id="mapHelp"></p></div><label><span id="mapState"></span><input type="checkbox" role="switch" id="mapSwitch" aria-labelledby="mapOption"></label>
 <div style="width:100%;min-width:0;border-top:1px solid #e5e1f1;padding-top:16px">
 <h2 id="csvTitle"></h2><p id="csvHelp"></p>
@@ -428,6 +432,7 @@ function parseRoster(raw,opponent=false){
  const col=(...names)=>names.map(x=>headers.indexOf(x)).find(i=>i>=0)
  const N=col('name','닉네임'),R=col('rank','등급'),U=col('t1 type','1군 군종'),T1=col('t1 power','1군 투력'),H=col('total hero power','총 영웅 투력',...(opponent||$('useHero').checked?['hero power']:[]))
  check(N!=null&&(R!=null||T1!=null||H!=null||U!=null))
+ if(opponent==='season')check(R!=null&&T1!=null&&U!=null)
  const seen=new Set(),key=s=>s.normalize().replace(/\s+/g,' ')
  const existing=new Map(data.filter(Boolean).map(m=>[key(m.n),m.id]))
  const result=rows.filter(r=>!(sep==='|'&&/^:?-+:?$/.test(r[N]))).map(r=>{
@@ -438,7 +443,7 @@ function parseRoster(raw,opponent=false){
   const rank=number(r[R]?.replace(/^r/i,''));check(!rank||rank<=5)
   const unit=r[U]?unitKeys.find((key,i)=>key.toLowerCase()===r[U].toLowerCase()||unitLabels.some(l=>l[i+2].toLowerCase()===r[U].toLowerCase())||['전차','항공기','Míssil'][i]===r[U]||key==='Aircraft'&&r[U]==='อากาศยาน'):null
   check(!r[U]||unit)
-  return {n,unit,r:rank,h:number(r[H]),t:number(r[T1]),id:existing.get(key(n))??-1}
+  return {n,unit,r:rank,h:opponent==='season'?null:number(r[H]),t:opponent==='season'&&r[T1]==='0'?null:number(r[T1]),id:existing.get(key(n))??-1}
  })
  check(result.length&&result.length<=300)
  return result
@@ -540,7 +545,7 @@ function renderSettings(){
  $('mapSwitch').checked=publicMap
  $('mapState').textContent=publicMap?(["연맹원 공개 중","Visible to members","成员可见","สมาชิกมองเห็น","Thành viên xem được","Visível aos membros","成員可見"][language]):(["R5만 열람","R5 only","仅R5","เฉพาะ R5","Chỉ R5","Somente R5","僅R5"][language])
 }
-$('settingsTab').onclick=()=>{
+$('settingsTab').onclick=()=>{exitSeason()
  if(!isAdmin())return
  leaveNotices();desert=0;mapping=false;selected=-1;editing=false
  $('regular').hidden=$('desert').hidden=true
@@ -555,9 +560,89 @@ $('mapSwitch').onchange=async()=>{
  if(settingsOpen)renderSettings()
 }
 
+let seasonView=false,seasonList=[],seasonRecord=null,seasonRequest=0
+const seasonText=i=>[
+ ['시즌 4','상대 연맹','방어 배치','명부 추가','기준일','같은 날짜의 명부가 이미 있습니다.','서버','연맹','총 영웅 투력은 제외됩니다.'],
+ ['Season 4','Opponents','Defense','Add roster','Roster date','Roster date already exists.','Server','Alliance','Total hero power is excluded.'],
+ ['第4赛季','对手联盟','防守布阵','添加名单','名单日期','该日期已存在。','服务器','联盟','不导入英雄总战力。'],
+ ['ฤดูกาล 4','พันธมิตรคู่แข่ง','ผังป้องกัน','เพิ่มรายชื่อ','วันที่','มีรายชื่อวันที่นี้แล้ว','เซิร์ฟเวอร์','พันธมิตร','ไม่รวมพลังฮีโร่รวม'],
+ ['Mùa 4','Liên minh đối thủ','Phòng thủ','Thêm danh sách','Ngày','Ngày đã tồn tại.','Máy chủ','Liên minh','Không nhập tổng lực chiến anh hùng.'],
+ ['Temporada 4','Adversários','Defesa','Adicionar lista','Data','Já há uma lista nesta data.','Servidor','Aliança','Poder total de heróis excluído.'],
+ ['第4季','對手聯盟','防守部署','新增名單','名單日期','該日期已存在。','伺服器','聯盟','不匯入英雄總戰力。']
+][language][i]
+const seasonKey=x=>x.server+'/'+x.tag.toLowerCase()
+function seasonLabels(){
+ $('seasonTab').textContent=seasonText(0)
+ $('rivalsTab').textContent=seasonText(1)
+ $('mapTab').textContent=seasonText(2)
+ $('seasonAdd').hidden=!isAdmin()
+ $('seasonAddLabel').textContent=seasonText(3)+' · CSV'
+ $('seasonNote').textContent=seasonText(8)
+ $('seasonDayLabel').textContent=seasonText(4)
+ $('seasonSubmit').textContent=seasonText(3)
+ $('seasonPick').setAttribute('aria-label',seasonText(1))
+ $('seasonNav').hidden=!(seasonView||mapping)
+ $('seasonBar').hidden=!seasonView
+ $('seasonTab').className=seasonView||mapping?'on':''
+ $('rivalsTab').className=seasonView?'on':''
+ if(seasonView)$('title').textContent=document.title=seasonText(0)+' · '+seasonText(1)
+}
+function exitSeason(){
+ seasonRequest++;seasonView=false;seasonRecord=null;seasonList=[]
+ $('seasonNav').hidden=$('seasonBar').hidden=true;$('seasonTab').className=''
+ $('seasonPick').replaceChildren();$('seasonForm').reset();$('seasonAdd').open=false;$('seasonStatus').textContent=''
+}
+function chooseSeason(key,day){
+ const history=seasonList.filter(x=>seasonKey(x)===key)
+ if(!history.length)return
+ const record=history.find(x=>x.day===day)||history[0]
+ const list=record.rows.slice().sort((a,b)=>b.t-a.t)
+ const values=list.map(x=>x.t).filter(Boolean)
+ seasonRecord={day:record.day,list,ranks:[0,...list.map((_,i)=>i+1)],days:history.map(x=>x.day),stats:values.length?[Math.max(...values),Math.min(...values),Math.round(values.reduce((s,v)=>s+v,0)/values.length)]:[null,null,null]}
+ $('seasonPick').value=key
+ $('query').value='';$('rank').value='';unitFilter='';sort='t';dir=-1
+ $('regular').hidden=false;render()
+}
+async function openSeason(key,day){
+ if(!selfId||!discardMap()||!leaveLineup())return
+ switchTab(false);seasonView=true;seasonLabels()
+ $('regular').hidden=true;$('listTab').className='';$('stats').replaceChildren()
+ const seq=++seasonRequest
+ $('seasonStatus').textContent='…'
+ try{
+  const collection=await api('/season4')
+  if(seq!==seasonRequest||!seasonView)return
+  seasonList=collection
+  const latest=collection.filter((x,i)=>collection.findIndex(y=>seasonKey(x)===seasonKey(y))===i)
+  $('seasonPick').replaceChildren(...latest.map(x=>new Option('#'+x.server+' · '+x.tag+' ('+x.rows.length+')',seasonKey(x))))
+  $('seasonStatus').textContent=latest.length?'':T(17)
+  if(latest.length)chooseSeason(key||seasonKey(latest[0]),day)
+ }catch(e){if(seq===seasonRequest){if(e===401)endSession();else $('seasonStatus').textContent=S(2)}}
+}
+$('seasonTab').onclick=$('rivalsTab').onclick=()=>openSeason()
+$('seasonPick').onchange=e=>chooseSeason(e.target.value)
+$('seasonForm').onsubmit=async e=>{
+ e.preventDefault()
+ if(!isAdmin()||!seasonView)return
+ const file=$('seasonFile').files[0],day=$('seasonDay').value
+ const parts=/^LWMap_([a-zA-Z0-9_-]{1,16})_S(\d{1,6})_\d{8}\.csv$/i.exec(file.name)
+ if(!parts)return alert('LWMap_TAG_S1234_YYYYMMDD.csv')
+ const [,tag,server]=parts
+ const seq=seasonRequest
+ $('seasonSubmit').disabled=true
+ try{
+  const rows=parseRoster(await file.text(),'season').map(({n,r,t,unit})=>({n,r,t,unit}))
+  if(seq!==seasonRequest||!confirm('#'+server+' · '+tag+' · '+day+' · '+rows.length+'\n'+seasonText(8)))return
+  await api('/season4',{server,tag,day,rows})
+  if(seq===seasonRequest)await openSeason(seasonKey({server,tag}),day)
+ }catch(err){if(err===401)endSession();else alert(err===409?seasonText(5):typeof err==='string'?err:S(2))}
+ finally{$('seasonSubmit').disabled=false}
+}
+
 let dates=[],archive=null,loadingDay=''
 $('updated').onchange=async()=>{
  const day=$('updated').value
+ if(seasonView)return chooseSeason($('seasonPick').value,day)
  archive=null
  if(sort==='p'){sort='t';dir=-1}
  if(day===rosterDate){loadingDay='';render();return}
@@ -573,9 +658,10 @@ $('updated').onchange=async()=>{
  finally{loadingDay='';$('updated').disabled=false;if(!$('regular').hidden)render()}
 }
 function render(){
- const past=!mapping&&archive, roster=past?past.list:data,ranks=past?past.ranks:positions
+ if(seasonView&&!seasonRecord)return
+ const past=seasonView?seasonRecord:!mapping&&archive, roster=past?past.list:data,ranks=past?past.ranks:positions
  const mine=$('findMe'),place=a.indexOf(selfId),labels=selfLabels[language]
- mine.hidden=!selfId||!roster[selfId-1]
+ mine.hidden=seasonView||!selfId||!roster[selfId-1]
  mine.disabled=mapping&&place<0
  mine.textContent=!selfId?'':mapping?labels[2]+' · '+coord(place):labels[1]+' #'+ranks[selfId]
 
@@ -587,7 +673,8 @@ $('count').textContent=mapping?($('query').value?T(24)+' '+rows.length:T(25)):T(
 const picker=$('updated')
 $('dateBox').hidden=mapping; $('dateTitle').textContent=["명부 기준일","Roster date","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language]
 picker.setAttribute('aria-label',["명부 기준일","Roster date","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language])
-if(!mapping&&!loadingDay){
+if(seasonView){picker.replaceChildren(...seasonRecord.days.map(day=>new Option(day,day)));picker.value=seasonRecord.day}
+else if(!mapping&&!loadingDay){
  picker.replaceChildren(...dates.map(day=>new Option(day+(day===rosterDate?([" · 최신"," · Latest"," · 最新"," · ล่าสุด"," · Mới nhất"," · Atual"," · 最新"][language]):''),day)))
  picker.value=archive?.day||rosterDate
 }
@@ -598,18 +685,18 @@ $('sortField').replaceChildren(...Object.entries(fields).map(([k,v])=>new Option
 $('sortField').value=sort;$('direction').textContent=dir===1?'↑':'↓'
 $('sortField').setAttribute('aria-label',fields[sort]);$('direction').title=fields[sort]+' ↕'
 rows.sort((x,y)=>sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='unit'?unitText(x.unit).localeCompare(unitText(y.unit),langs[language]):sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
-$('body').innerHTML=rows.map(m=>`<tr${m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${m.n}${m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">R${m.r}</i></td><td data-caption="${T(30)}">${fmt(m.h)}</td><td data-caption="${T(31)}">${fmt(m.t)}</td><td>${unitBadge(m.unit)}</td>${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
+$('body').innerHTML=rows.map(m=>`<tr${!seasonView&&m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${seasonView?escapeTeam(m.n):m.n}${!seasonView&&m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">${m.r?'R'+m.r:'—'}</i></td><td data-caption="${T(30)}">${seasonView&&!m.h?'—':fmt(m.h)}</td><td data-caption="${T(31)}">${seasonView&&!m.t?'—':fmt(m.t)}</td><td>${seasonView&&!m.unit?'—':unitBadge(m.unit)}</td>${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(!seasonView&&m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
 }
 $('sortField').onchange=e=>order(e.target.value);$('direction').onclick=()=>order(sort)
 function order(k){dir=k===sort?-dir:k==='n'||k==='place'?1:-1;sort=k;render()}
 function go(i,id){if(!mapAccess())return;mapping=true;selected=i;switchTab(true);if(i>=0)focusSlot(i);else{$('query').value=data[id-1].n;render();$('hint').textContent=canArrange()?T(34):T(18)}}
 function switchTab(b){altPick=null;
- if(b&&!mapAccess())return;waitingId=0
+ if(b&&!mapAccess())return;exitSeason();waitingId=0
  leaveSettings()
  leaveNotices()
  desert=0;editing=false;$('regular').hidden=false;$('desert').hidden=true;$('desert').innerHTML=''
  $('desertTab').className=''
-mapping=b;document.title='TIKI · '+T(b?1:0);$('query').value='';if(!b)selected=-1;for(let k of ['map','maptools'])$(k).hidden=!b;for(let k of ['filters','list'])$(k).hidden=b;$('mapTab').className=b?'on':'';$('listTab').className=b?'':'on';$('title').textContent=b?T(1):T(0);render()}
+mapping=b;seasonLabels();document.title='TIKI · '+T(b?1:0);$('query').value='';if(!b)selected=-1;for(let k of ['map','maptools'])$(k).hidden=!b;for(let k of ['filters','list'])$(k).hidden=b;$('mapTab').className=b?'on':'';$('listTab').className=b?'':'on';$('title').textContent=b?T(1):T(0);render()}
 const cell=32, boardWidth=60*cell,boardHeight=65*cell,baseSize=3*cell
 function pos(x,y,w=baseSize,h=baseSize){return 'left:'+((x+.5)*cell-w/2)+'px;top:'+((64.5-y)*cell-h/2)+'px;width:'+w+'px;height:'+h+'px;'}
 const initialAlts=[[28,48],[28,43],[31,40],[36,40],[26,38],[26,33],[26,28],[31,26],[36,26],[12,7],[12,3],...[3,8,13,18,23].flatMap(v=>[[v,12],[53,v],[58,v]])].map(([x,y])=>({x,y,n:''}))
@@ -1065,6 +1152,7 @@ function hydrate(packet){waitingId=0;originalGroups=null;moveFrom=null;serverOff
  else{week=null;ds=weeks[firstWeek].ds}
 }
 function refreshScreen(){
+ if(seasonView){seasonLabels();render();return}
  if(mapping&&!mapAccess()){switchTab(false);return}
  if(settingsOpen)renderSettings();else if(noticesOpen)renderNotices()
  else if(desert){if(week&&ds.phase===0&&desert===2)desert=1;dsRender()}
@@ -1148,7 +1236,7 @@ async function restoreDevice(){
 window.addEventListener('storage',e=>{
  if(savedRef&&(e.key===devicePref||e.key===null)&&e.newValue!==savedRef)endSession()
 })
-async function endSession(){mapOriginal=null;
+async function endSession(){mapOriginal=null;exitSeason();
  const ref=savedRef
  savedRef='';token='';selfId=null;$('app').hidden=true
  clearTimeout(expiryTimer)
@@ -1427,7 +1515,7 @@ function battleLabels(){return [
    ['Início da batalha','Inscrições','Horário a confirmar'],
    ['開戰時間','報名狀況','時間待定']
   ][language]}
-function showWeeks(){
+function showWeeks(){exitSeason()
  if(!leaveLineup())return
  leaveSettings()
  leaveNotices()
@@ -1980,7 +2068,7 @@ function leaveNotices(){
  $('noticeTab').className='';$('noticePanel').hidden=true;$('postForm').hidden=true
  $('postTitle').value=$('postBody').value=$('postError').textContent=''
 }
-function showNotices(){
+function showNotices(){exitSeason()
  leaveSettings()
  if(!selfId)return
  noticesOpen=true;desert=0;mapping=false;editing=false;selected=-1
@@ -2043,7 +2131,7 @@ function translate(){
  document.documentElement.lang=langs[language]
  $('lang').value=langs[language]
  document.title='TIKI · '+T(mapping?1:0)
- for(let [k,v] of Object.entries({listTab:0,mapTab:1,undo:6,reset:7,clear:9,cancel:10}))$(k).textContent=T(v)
+ for(let [k,v] of Object.entries({listTab:0,undo:6,reset:7,clear:9,cancel:10}))$(k).textContent=T(v)
  $('title').textContent=T(mapping?1:0)
  loginLabels()
  $('rank').options[0].textContent=T(4)
@@ -2051,7 +2139,7 @@ function translate(){
  $('query').setAttribute('aria-label',T(3))
  $('save').textContent='●  '+T(2)
 
- if(settingsOpen)renderSettings();else if(noticesOpen)renderNotices();else if(desert)dsRender();else render()
+ seasonLabels();if(settingsOpen)renderSettings();else if(noticesOpen)renderNotices();else if(desert)dsRender();else render()
 }
 words.forEach((row,i)=>{if(row.length)row.push(["Membros","Defesa da temporada 4","Dados compartilhados","Buscar apelido","Todos os cargos","","Desfazer","Restaurar","","Remover da posição","Cancelar","Toque em duas posições ou arraste para trocar.","Defesa e captura","Farol","Centro da aliança","Conta extra","Luz","Sem dados","Sem posição","Posicionados","Vagas","Membros","Poder T1 total","Poder dos heróis registrado","Resultados","Mapa de defesa","Membros","Posição T1","Apelido","Cargo","Poder total dos heróis","Poder T1","Posição","Nenhum resultado.","Escolha uma posição e depois um membro na lista.","Fortaleza de recursos Nv. 1","Selecione uma base","Atribuir ou trocar um membro","Falha ao salvar","Restaurar as posições originais?","Ajustar à largura"][i],["同盟成員","第4賽季防守佈陣","共享資料","搜索暱稱","全部等級","","撤銷","重置","","移出陣位","取消","依次點擊兩個位置或拖動即可交換。","防守與佔領隊","燈塔","同盟中心","小號","照明","未填寫","未佈陣","已佈陣","空位","成員總數","一隊總戰力","已錄入英雄戰力","搜索結果","防守佈陣圖","成員","一隊排名","暱稱","等級","英雄總戰力","一隊戰力","座標","沒有找到結果。","請選擇位置，然後從列表中選擇成員。","1級資源要塞","請選擇基地","分配或交換成員","自動保存失敗","恢復此文件的初始佈局？","適應寬度"][i])})
 loginWords.push(["Acesso de membros","ID · Apelido","Senha","Entrar","Sair","Confira seu apelido ou senha."],["成員登入","帳號 · 暱稱","密碼","登入","登出","請檢查暱稱或密碼。"])

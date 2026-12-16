@@ -703,13 +703,13 @@ const factionServers=[['1816','1822','1798','1823'],['1781','1783','1765','1787'
 const factionOf=x=>factionServers.findIndex(group=>group.includes(String(x.server)))
 let sideFilter=-1
 const sideCopy=()=>[
- ['연맹 명부','아군','상대','전체 진영','명부 미등록','미분류'],
- ['Alliance rosters','Allies','Opponents','All factions','No roster','Unassigned'],
- ['联盟名单','我方','对方','全部阵营','暂无名单','未分组'],
- ['รายชื่อพันธมิตร','ฝ่ายเรา','ฝ่ายตรงข้าม','ทุกฝ่าย','ยังไม่มีรายชื่อ','ไม่ระบุ'],
- ['Danh sách liên minh','Phe ta','Đối thủ','Tất cả các phe','Chưa có danh sách','Chưa phân loại'],
- ['Listas de alianças','Aliados','Adversários','Todas as facções','Sem lista','Sem facção'],
- ['聯盟名單','我方','對方','全部陣營','暫無名單','未分組']
+ ['상대 연맹원 목록','아군','상대','전체 진영','명부 미등록','미분류'],
+ ['Opponent alliance members','Allies','Opponents','All factions','No roster','Unassigned'],
+ ['对手联盟成员名单','我方','对方','全部阵营','暂无名单','未分组'],
+ ['รายชื่อสมาชิกพันธมิตรคู่แข่ง','ฝ่ายเรา','ฝ่ายตรงข้าม','ทุกฝ่าย','ยังไม่มีรายชื่อ','ไม่ระบุ'],
+ ['Thành viên liên minh đối thủ','Phe ta','Đối thủ','Tất cả các phe','Chưa có danh sách','Chưa phân loại'],
+ ['Membros das alianças adversárias','Aliados','Adversários','Todas as facções','Sem lista','Sem facção'],
+ ['對手聯盟成員名單','我方','對方','全部陣營','暫無名單','未分組']
 ][language]
 function sideName(i){
  if(i<0)return sideCopy()[5]

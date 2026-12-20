@@ -1524,7 +1524,7 @@ function hydrate(packet){selectionDraft=null;swapId=0;waitingId=0;originalGroups
  if(packet.data){
   data=[];packet.data.forEach((m,i)=>{m.id??=i+1;data[m.id-1]=m})
   positions=[];packet.data.slice().sort((a,b)=>b.t-a.t||a.id-b.id).forEach((m,i)=>positions[m.id]=i+1)
-  dsPeople=data.slice();packet.dsExtra.forEach((m,i)=>dsPeople[93+i]=m);base=packet.base
+  dsPeople=data.slice();packet.dsExtra.forEach((m,i)=>dsPeople[(m.id??(94+i))-1]=m);base=packet.base
   const values=data.filter(Boolean).map(m=>m.t)
   summary=[Math.max(...values),Math.min(...values),Math.round(values.reduce((s,v)=>s+v,0)/values.length)]
  }

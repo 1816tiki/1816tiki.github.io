@@ -412,8 +412,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 @media(max-width:850px){.dsBoard:not(.editBoard) .facility.f12{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.dsBoard:not(.editBoard) .f12>h3,.dsBoard:not(.editBoard) .f12>.vacant{grid-column:1/-1}.dsBoard:not(.editBoard) .f12>small:empty{display:none}.dsBoard:not(.editBoard) .f12 .dsName:nth-child(even){border-right:1px solid #eeeaf6}}
 
 #list #body td button.memberLink,.memberLink{border:0;background:none;padding:4px 0;text-align:left;font:inherit;font-weight:600;color:#5024b5;text-decoration:underline;text-decoration-color:#c9bbeb;text-underline-offset:3px;overflow-wrap:anywhere;white-space:normal}
-#memberCard{width:min(500px,94vw);max-height:88dvh;border:none;border-radius:18px;padding:20px;color:#252335;box-shadow:0 14px 50px #16112d30;overflow-wrap:anywhere}
-#memberCard::backdrop{background:#16112d66}
+
 #memberCard header,#memberCard .personRow{position:static;display:flex;justify-content:space-between;align-items:center;gap:12px;background:white;color:inherit;padding:8px 0;box-shadow:none;border:0;min-height:0}
 #memberCard h2{font-size:21px;margin:0}#memberCard h3{font-size:15px;margin:18px 0 4px}
 #memberCard .personRow{border-top:1px solid #eae8ef;font-size:14px;flex-wrap:wrap}
@@ -422,8 +421,25 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 #memberCard .personStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#f5f3fb;border-radius:12px;padding:12px 8px;text-align:center;font-size:12px;color:#605970}
 #memberCard .personStats b{display:block;color:#382467;font-size:15px;margin-top:6px}
 #memberCard .personClose{font-size:23px;padding:2px 10px}
+#memberCard{margin:24px auto;width:min(940px,94%);background:white;border:1px solid #e3e2eb;border-radius:18px;padding:clamp(14px,3vw,32px);color:#252335;overflow-wrap:anywhere}
+#memberCard .backLink{background:none;color:#5728bd;padding:6px 0;border:none;font-size:14px}
+#memberCard h2{font-size:26px;margin:18px 0 0}
+#memberCard h3{font-size:18px;margin:26px 0 10px}
+#memberCard p,#memberCard small,.powerAxis{color:#646074;font-size:13px;margin:6px 0 14px}
+.powerCharts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 18px}
+.powerCharts article{padding:16px;border:1px solid #e1dfea;border-radius:14px}
+.powerCharts svg{display:block;width:100%;color:#673ad6;margin-top:12px}
+.powerCharts article+article svg{color:#436c94}
+.powerAxis{display:flex;justify-content:space-between;margin:0}
+.powerValue{font-size:25px;font-weight:700;margin:5px 0}
+.powerLine{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;border-top:1px solid #ebe9f0;padding:10px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.powerLine>:not(:first-child){text-align:right}
+#memberCard .change{color:#686577;font-weight:600;font-size:13px}
+#memberCard .gain{color:#04735a}#memberCard .loss{color:#b73149}
+.powerLine .change{display:block}
+@media(max-width:560px){.powerCharts{grid-template-columns:1fr}.powerLine{font-size:12px}#memberCard .personStats b{font-size:13px}}
 </style>
-<body><dialog id="memberCard" aria-labelledby="personTitle"></dialog><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
+<body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
 <label><span id="newCaption"></span><input id="newPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
 <label><span id="repeatCaption"></span><input id="repeatPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
@@ -434,7 +450,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 <div class="loginOptions"><label><input type="checkbox" id="rememberName"><span id="rememberNameLabel"></span></label><label><input type="checkbox" id="rememberSession"><span id="rememberSessionLabel"></span></label></div><small id="deviceHint"></small>
 <div id="loginError" role="alert"></div><button class="primary" id="submitLogin" type="submit">로그인</button></div></form></div>
 <div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="seasonTab">시즌 4</button><button id="desertTab">사막 폭풍 전장</button><button id="settingsTab" hidden>R5 설정</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="pt-BR">Português (Brasil)</option><option value="zh-HK">繁體中文（香港）</option></select></nav></header>
-<main><div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path id="roof" d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg>
+<section id="memberCard" hidden aria-labelledby="personTitle"></section><main><div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path id="roof" d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg>
 <div><div id="heroTag" class="tag">TIKI　/　SEASON 04</div><h1 id="title">연맹원 명단</h1><div class="stats" id="stats"></div></div></div>
 <div hidden id="seasonNav" class="row"><button id="rivalsTab"></button><button id="overviewTab"></button><button id="analysisTab"></button><button id="mapTab"></button></div>
 <section hidden id="analysisPanel"></section><div hidden id="seasonBar"><div id="sides"></div><div class="row sideLine"><button id="everySide"></button><small id="missingSide"></small></div><div class="row"><select id="seasonPick"></select><span id="seasonStatus" role="status"></span></div>
@@ -1055,9 +1071,92 @@ $('updated').onchange=async()=>{
  finally{loadingDay='';$('updated').disabled=false;if(!$('regular').hidden)render()}
 }
 const nameCache=new Map()
+const profileId=()=>Number(/^#member\/(\d+)$/.exec(location.hash)?.[1]||0)
+function hidePerson(){
+ $('memberCard').hidden=true
+ $('memberCard').replaceChildren()
+ document.querySelector('#app>main').hidden=false
+ document.title='TIKI · '+T(0)
+}
+function leavePerson(){
+ hidePerson()
+ history.replaceState(null,'',location.pathname+location.search)
+}
 function memberDetails(id){
- const m=(archive?.list||data)[id-1],dlg=$('memberCard')
- if(!m||seasonView)return
+ history.replaceState({...history.state,rosterScroll:scrollY},'')
+ history.pushState({fromRoster:true},'','#member/'+id)
+ showPerson(id)
+ scrollTo(0,0)
+}
+function returnRoster(){
+ if(history.state?.fromRoster)history.back()
+ else {leavePerson();switchTab(false);scrollTo(0,0)}
+}
+addEventListener('popstate',()=>{
+ if(!selfId||$('app').hidden)return
+ if(profileId()){
+  if($('regular').hidden||seasonView||mapping)switchTab(false)
+  showPerson(profileId())
+ }else if(!$('memberCard').hidden){
+  hidePerson()
+  requestAnimationFrame(()=>scrollTo(0,history.state?.rosterScroll||0))
+ }
+})
+document.querySelector('#app nav').addEventListener('click',e=>{
+ if(!$('memberCard').hidden&&e.target.closest('button[id$="Tab"]'))leavePerson()
+},true)
+const growthText=()=>[
+ '투력 변화|직전 기록 대비|기록 없음|비교 기록 없음',
+ 'Power history|Since previous record|No data|No comparison yet',
+ '战力变化|较上次记录|暂无数据|暂无对比记录',
+ 'การเปลี่ยนแปลงพลัง|เทียบกับครั้งก่อน|ไม่มีข้อมูล|ยังไม่มีข้อมูลเปรียบเทียบ',
+ 'Biến động lực chiến|So với lần trước|Không có dữ liệu|Chưa có dữ liệu so sánh',
+ 'Evolução do poder|Desde o registro anterior|Sem dados|Sem comparação',
+ '戰力變化|較上次紀錄|暫無資料|暫無比較紀錄'
+][language].split('|')
+function powerHistory(points){
+ const [title,vs,empty,first]=growthText()
+ const delta=d=>'<span class="change '+(d>0?'gain':d<0?'loss':'')+'">'+(d>0?'+':d<0?'−':'')+(Math.abs(d)/1e6).toFixed(d&&Math.abs(d)<5000?6:2)+'M</span>'
+ const charts=['t','h'].map((key,j)=>{
+  const vals=points.filter(p=>p[key]>0),last=vals.at(-1),prev=vals.at(-2)
+  const diff=prev?last[key]-prev[key]:0
+  let chart=''
+  if(prev){
+   const nums=vals.map(p=>p[key]),lo=Math.min(...nums),hi=Math.max(...nums)
+   const stamp=p=>Date.parse(p.day)
+   const xy=vals.map(p=>[12+276*(stamp(p)-stamp(vals[0]))/(stamp(last)-stamp(vals[0])),hi===lo?42:70-56*(p[key]-lo)/(hi-lo)])
+   chart='<svg viewBox="0 0 300 84" aria-hidden="true"><path stroke="#e7e6ed" d="M12 14H288M12 42H288M12 70H288"/><polyline fill="none" stroke="currentColor" stroke-width="2.5" points="'+xy.map(p=>p.join(',')).join(' ')+'"/>'+xy.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="currentColor"><title>'+vals[i].day+' · '+fmt(nums[i])+'</title></circle>').join('')+'</svg><div class="powerAxis"><span>'+vals[0].day+'</span><span>'+last.day+'</span></div>'
+  }
+  return '<article><strong>'+T(31-j)+'</strong><div class="powerValue">'+(last?fmt(last[key]):'—')+'</div>'+(prev?delta(diff)+' <small>('+ (diff>0?'+':'')+(100*diff/prev[key]).toFixed(2)+'%)</small>':'<small>'+(last?first:empty)+'</small>')+chart+'</article>'
+ }).join('')
+ const prior={}
+ const rows=points.map(p=>'<div class="powerLine"><time>'+p.day+'</time>'+['t','h'].map(k=>{
+  if(!p[k])return '<div>—</div>'
+  const change=prior[k]?delta(p[k]-prior[k]):''
+  prior[k]=p[k]
+  return '<div>'+fmt(p[k])+change+'</div>'
+ }).join('')+'</div>').reverse().join('')
+ return '<h3>'+title+'</h3><p>'+vs+'</p><div class="powerCharts">'+charts+'</div><div class="powerLine"><b>'+$('dateTitle').textContent+'</b><b>'+T(31)+'</b><b>'+T(30)+'</b></div>'+rows
+}
+
+async function showPerson(id){
+ let m=data[id-1]||archive?.list[id-1],asOf=data[id-1]?rosterDate:archive?.day
+ if(!m){
+  for(const day of [...dates].sort().reverse()){
+   if(day===rosterDate)continue
+   try{
+    if(!nameCache.has(day))nameCache.set(day,api('/roster?day='+day).then(xs=>new Map(xs.map(x=>[x.id,x]))))
+    m=(await nameCache.get(day)).get(id)
+    if(profileId()!==id||!selfId)return
+    if(m){asOf=day;break}
+   }catch(e){nameCache.delete(day);if(e===401){endSession();return}}
+  }
+ }
+ const dlg=$('memberCard')
+ if(!m||seasonView){leavePerson();return}
+ document.querySelector('#app>main').hidden=true
+ dlg.hidden=false
+ document.title=m.n+' · TIKI'
  const [names,battle,applied,notApplied,noRecord,missing,standby,close,err]=[
  '닉네임 변경 이력|사막전 신청 · 참여|신청|미신청|기록 없음|불참|교체 대기|닫기|일부 명부 조회 실패',
  'Nickname history|Desert Storm · Registration & attendance|Registered|Not registered|No record|Absent|Reserve · not deployed|Close|Some rosters unavailable',
@@ -1078,19 +1177,22 @@ function memberDetails(id){
   else if(d.finished&&group>=0&&d.legacy)info.push(noRecord)
   return row(weekTitle(key),info.join(' · '))
  }).join('')
- dlg.innerHTML='<header><h2 id="personTitle">'+escapeTeam(m.n)+'</h2><button class="personClose" aria-label="'+close+'" onclick="this.closest(\'dialog\').close()">×</button></header><p>'+(archive?.day||rosterDate)+' · R'+m.r+'</p><div class="personStats">'+[[unitLabels[language][0],unitText(m.unit)],[T(31),fmt(m.t)],[T(30),fmt(m.h)]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')+'</div><h3>'+names+'</h3><div id="personNames">…</div><h3>'+battle+'</h3>'+ (games||noRecord)
- dlg.showModal()
+ dlg.innerHTML='<button class="backLink" onclick="returnRoster()">← '+T(0)+'</button><h2 id="personTitle">'+escapeTeam(m.n)+'</h2><p>'+asOf+' · R'+m.r+'</p><div class="personStats">'+[[unitLabels[language][0],unitText(m.unit)],[T(31),fmt(m.t)],[T(30),fmt(m.h)]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')+'</div><div id="powerHistory">…</div><h3>'+names+'</h3><div id="personNames">…</div><h3>'+battle+'</h3>'+ (games||noRecord)
  const target=$('personNames')
  ;(async()=>{
-  let last='',html='',failed=false
+  const points=[];let last='',html='',failed=false
   for(const day of [...dates].sort()){
-   if(!target.isConnected||!dlg.open)return
+   if(!target.isConnected||dlg.hidden)return
    try{
-    if(day!==rosterDate&&!nameCache.has(day))nameCache.set(day,api('/roster?day='+day).then(xs=>new Map(xs.map(x=>[x.id,x.n]))))
-    const name=day===rosterDate?data[id-1]?.n:(await nameCache.get(day)).get(id)
+    if(day!==rosterDate&&!nameCache.has(day))nameCache.set(day,api('/roster?day='+day).then(xs=>new Map(xs.map(x=>[x.id,x]))))
+    const entry=day===rosterDate?data[id-1]:(await nameCache.get(day)).get(id)
+    const name=entry?.n
+    if(entry)points.push({...entry,day})
     if(name&&name!==last){html+=row(day,escapeTeam(name));last=name}
    }catch(e){nameCache.delete(day);failed=true;if(e===401){endSession();return}}
   }
+  if(!target.isConnected)return
+  $('powerHistory').innerHTML=powerHistory(points)
   target.innerHTML=(html||noRecord)+(failed?'<p>'+err+'</p>':'')
  })()
 }
@@ -1124,7 +1226,7 @@ $('sortField').replaceChildren(...Object.entries(fields).map(([k,v])=>new Option
 $('sortField').value=sort;$('direction').textContent=dir===1?'↑':'↓'
 $('sortField').setAttribute('aria-label',fields[sort]);$('direction').title=fields[sort]+' ↕'
 rows.sort((x,y)=>sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='unit'?unitText(x.unit).localeCompare(unitText(y.unit),langs[language]):sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
-$('body').innerHTML=rows.map(m=>`<tr${!seasonView&&m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${seasonView?escapeTeam(m.n):`<button class="memberLink" onclick="memberDetails(${m.id})">${escapeTeam(m.n)}</button>`}${!seasonView&&m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">${m.r?'R'+m.r:'—'}</i></td><td data-caption="${T(30)}">${seasonView&&!m.h?'—':fmt(m.h)}</td><td data-caption="${T(31)}">${seasonView&&!m.t?'—':fmt(m.t)}</td><td>${seasonView&&!m.unit?'—':unitBadge(m.unit)}</td>${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(!seasonView&&m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
+$('body').innerHTML=rows.map(m=>`<tr${!seasonView&&m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${seasonView?escapeTeam(m.n):`<a class="memberLink" href="#member/${m.id}" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();memberDetails(${m.id})}">${escapeTeam(m.n)}</a>`}${!seasonView&&m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">${m.r?'R'+m.r:'—'}</i></td><td data-caption="${T(30)}">${seasonView&&!m.h?'—':fmt(m.h)}</td><td data-caption="${T(31)}">${seasonView&&!m.t?'—':fmt(m.t)}</td><td>${seasonView&&!m.unit?'—':unitBadge(m.unit)}</td>${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(!seasonView&&m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
 }
 $('sortField').onchange=e=>order(e.target.value);$('direction').onclick=()=>order(sort)
 function order(k){dir=k===sort?-dir:k==='n'||k==='place'?1:-1;sort=k;render()}
@@ -1591,6 +1693,7 @@ function hydrate(packet){selectionDraft=null;swapId=0;waitingId=0;originalGroups
  else{week=null;ds=weeks[firstWeek].ds}
 }
 function refreshScreen(){
+ if(profileId()&&!$('memberCard').hidden){render();showPerson(profileId());return}
  if(seasonView){
   const current=seasonList.find(x=>seasonKey(x)===tikiKey&&x.day===rosterDate)
   if(current)current.rows=data.filter(Boolean)
@@ -1650,7 +1753,7 @@ function enterSite(packet){
  $('userId').value='';$('loginError').textContent=''
  $('currentName').textContent=data[selfId-1].n
  $('login').hidden=true;$('app').hidden=false
- switchTab(false);showNotices();window.scrollTo(0,0)
+ switchTab(false);if(profileId())showPerson(profileId());else showNotices();window.scrollTo(0,0)
  expiryAt(packet.expires)
 }
 async function restoreDevice(){
@@ -1680,7 +1783,7 @@ async function restoreDevice(){
 window.addEventListener('storage',e=>{
  if(savedRef&&(e.key===devicePref||e.key===null)&&e.newValue!==savedRef)endSession()
 })
-async function endSession(){$('memberCard').close();nameCache.clear();mapOriginal=null;exitSeason();
+async function endSession(){if(!$('memberCard').hidden)leavePerson();nameCache.clear();mapOriginal=null;exitSeason();
  const ref=savedRef
  savedRef='';token='';selfId=null;$('app').hidden=true
  clearTimeout(expiryTimer)
@@ -2862,7 +2965,7 @@ phaseLabels.forEach((row,i)=>{if(row.length)row.push(["Inscrições abertas","Em
 attText.forEach((row,i)=>{if(row.length)row.push(["Presença","Ausente","Encerrar partida e registrar faltas","Corrigir faltas","Marque apenas quem faltou. Essas pessoas não poderão se inscrever na próxima partida.","Inscrição bloqueada","Você faltou na partida anterior e não pode se inscrever nesta rodada.","Próxima partida","Inscrições ou posições a remover","Salvar presença?","Encerrada","Nenhum","Titulares","Reservas","As formações confirmadas serão mantidas."][i],["出勤確認","缺席","結束比賽並記錄缺席","修改缺席記錄","僅勾選缺席者，限制其下一次報名。","禁止報名","上次缺席，本次無法報名。","下一場","將移除的報名及位置","保存記錄？","已結束","無","首發名單","替補名單","已確定的佈陣不變。"][i])})
 postWords.forEach((row,i)=>{if(row.length)row.push(["Avisos","Novo aviso","Nenhum aviso.","Título","Mensagem","Salvar","Editar","Excluir","Excluir este aviso?","Somente leitura","Compartilhado com membros","Informe o título e a mensagem."][i],["公告","發佈公告","暫無公告。","標題","內容","保存","編輯","刪除","刪除此公告？","僅查看","同盟共享","請輸入標題和內容。"][i])})
 try{language=Math.max(0,langs.indexOf(localStorage.getItem('tiki-lang')))}catch{}
-$('lang').onchange=()=>{language=langs.indexOf($('lang').value);try{localStorage.setItem('tiki-lang',langs[language])}catch{}translate()}
+$('lang').onchange=()=>{language=langs.indexOf($('lang').value);try{localStorage.setItem('tiki-lang',langs[language])}catch{}translate();if(profileId()&&!$('memberCard').hidden)showPerson(profileId())}
 
 switchTab(false)
 translate()

@@ -1188,7 +1188,7 @@ async function showPerson(id){
     const entry=day===rosterDate?data[id-1]:(await nameCache.get(day)).get(id)
     const name=entry?.n
     if(entry)points.push({...entry,day})
-    if(name&&name!==last){html+=row(day,escapeTeam(name));last=name}
+    if(name&&name!==last){html=row(day,escapeTeam(name))+html;last=name}
    }catch(e){nameCache.delete(day);failed=true;if(e===401){endSession();return}}
   }
   if(!target.isConnected)return

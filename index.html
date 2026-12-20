@@ -410,8 +410,20 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 @media(max-width:355px){.dsBoard .dsName .appPerson{min-width:65%}.dsBoard .appInfo{font-size:11px}}
 @media(min-width:851px){.dsBoard{grid-template-areas:"a b c m" "d e f m" "g e h m" "i j k l"}}
 @media(max-width:850px){.dsBoard:not(.editBoard) .facility.f12{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.dsBoard:not(.editBoard) .f12>h3,.dsBoard:not(.editBoard) .f12>.vacant{grid-column:1/-1}.dsBoard:not(.editBoard) .f12>small:empty{display:none}.dsBoard:not(.editBoard) .f12 .dsName:nth-child(even){border-right:1px solid #eeeaf6}}
+
+#list #body td button.memberLink,.memberLink{border:0;background:none;padding:4px 0;text-align:left;font:inherit;font-weight:600;color:#5024b5;text-decoration:underline;text-decoration-color:#c9bbeb;text-underline-offset:3px;overflow-wrap:anywhere;white-space:normal}
+#memberCard{width:min(500px,94vw);max-height:88dvh;border:none;border-radius:18px;padding:20px;color:#252335;box-shadow:0 14px 50px #16112d30;overflow-wrap:anywhere}
+#memberCard::backdrop{background:#16112d66}
+#memberCard header,#memberCard .personRow{position:static;display:flex;justify-content:space-between;align-items:center;gap:12px;background:white;color:inherit;padding:8px 0;box-shadow:none;border:0;min-height:0}
+#memberCard h2{font-size:21px;margin:0}#memberCard h3{font-size:15px;margin:18px 0 4px}
+#memberCard .personRow{border-top:1px solid #eae8ef;font-size:14px;flex-wrap:wrap}
+#memberCard .personRow span{color:#656075}
+#memberCard .personRow b{margin-left:auto;text-align:right}
+#memberCard .personStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#f5f3fb;border-radius:12px;padding:12px 8px;text-align:center;font-size:12px;color:#605970}
+#memberCard .personStats b{display:block;color:#382467;font-size:15px;margin-top:6px}
+#memberCard .personClose{font-size:23px;padding:2px 10px}
 </style>
-<body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
+<body><dialog id="memberCard" aria-labelledby="personTitle"></dialog><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
 <label><span id="newCaption"></span><input id="newPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
 <label><span id="repeatCaption"></span><input id="repeatPw" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
@@ -1042,6 +1054,47 @@ $('updated').onchange=async()=>{
  }catch(e){if(e===401)endSession();else alert(["명부를 불러오지 못했습니다.","Unable to load roster.","无法加载名单。","โหลดรายชื่อไม่ได้","Không tải được danh sách.","Erro ao carregar lista.","無法加載名單。"][language])}
  finally{loadingDay='';$('updated').disabled=false;if(!$('regular').hidden)render()}
 }
+const nameCache=new Map()
+function memberDetails(id){
+ const m=(archive?.list||data)[id-1],dlg=$('memberCard')
+ if(!m||seasonView)return
+ const [names,battle,applied,notApplied,noRecord,missing,standby,close,err]=[
+ '닉네임 변경 이력|사막전 신청 · 참여|신청|미신청|기록 없음|불참|교체 대기|닫기|일부 명부 조회 실패',
+ 'Nickname history|Desert Storm · Registration & attendance|Registered|Not registered|No record|Absent|Reserve · not deployed|Close|Some rosters unavailable',
+ '昵称记录|沙漠风暴 · 报名与参战|已报名|未报名|无记录|缺席|替补待命|关闭|部分名单加载失败',
+ 'ประวัติชื่อ|พายุทะเลทราย · สมัครและเข้าร่วม|สมัครแล้ว|ไม่ได้สมัคร|ไม่มีข้อมูล|ขาด|ตัวสำรองรอ|ปิด|โหลดบางรายชื่อไม่ได้',
+ 'Lịch sử tên|Bão sa mạc · Đăng ký và tham gia|Đã đăng ký|Chưa đăng ký|Không có dữ liệu|Vắng mặt|Dự bị chờ|Đóng|Không tải được một số danh sách',
+ 'Histórico de nomes|Tempestade no Deserto · Inscrição e presença|Inscrito|Não inscrito|Sem registro|Ausente|Reserva não utilizado|Fechar|Algumas listas indisponíveis',
+ '暱稱紀錄|沙漠風暴 · 報名與參戰|已報名|未報名|無紀錄|缺席|替補待命|關閉|部分名單載入失敗'
+ ][language].split('|')
+ const row=(a,b)=>'<div class="personRow"><span>'+a+'</span><b>'+b+'</b></div>'
+ const games=Object.keys(weeks).sort((a,b)=>b.localeCompare(a,'en',{numeric:true})).map(key=>{
+  const d=weeks[key].ds,teamNo=d.apps[id],group=d.groups.findIndex(g=>g.flat().includes(id))
+  const reserve=group>=0&&d.groups[group][12].includes(id)
+  const info=[teamNo!=null?D(15+teamNo)+' · '+applied:group>=0?D(15+group):d.legacy||d.finished?noRecord:notApplied]
+  if(group>=0)info.push(D(reserve?14:24))
+  if(d.finished&&(canManageDesert()||selfId===id)&&group>=0&&!d.legacy)
+   info.push(d.absent?.includes(id)?missing:reserve&&!d.subPlayed?.includes(id)?standby:pickCopy()[19])
+  else if(d.finished&&group>=0&&d.legacy)info.push(noRecord)
+  return row(weekTitle(key),info.join(' · '))
+ }).join('')
+ dlg.innerHTML='<header><h2 id="personTitle">'+escapeTeam(m.n)+'</h2><button class="personClose" aria-label="'+close+'" onclick="this.closest(\'dialog\').close()">×</button></header><p>'+(archive?.day||rosterDate)+' · R'+m.r+'</p><div class="personStats">'+[[unitLabels[language][0],unitText(m.unit)],[T(31),fmt(m.t)],[T(30),fmt(m.h)]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')+'</div><h3>'+names+'</h3><div id="personNames">…</div><h3>'+battle+'</h3>'+ (games||noRecord)
+ dlg.showModal()
+ const target=$('personNames')
+ ;(async()=>{
+  let last='',html='',failed=false
+  for(const day of [...dates].sort()){
+   if(!target.isConnected||!dlg.open)return
+   try{
+    if(day!==rosterDate&&!nameCache.has(day))nameCache.set(day,api('/roster?day='+day).then(xs=>new Map(xs.map(x=>[x.id,x.n]))))
+    const name=day===rosterDate?data[id-1]?.n:(await nameCache.get(day)).get(id)
+    if(name&&name!==last){html+=row(day,escapeTeam(name));last=name}
+   }catch(e){nameCache.delete(day);failed=true;if(e===401){endSession();return}}
+  }
+  target.innerHTML=(html||noRecord)+(failed?'<p>'+err+'</p>':'')
+ })()
+}
+
 function render(){
  if(comparing){showAnalysis();return}
  if(seasonView&&!seasonRecord)return
@@ -1071,7 +1124,7 @@ $('sortField').replaceChildren(...Object.entries(fields).map(([k,v])=>new Option
 $('sortField').value=sort;$('direction').textContent=dir===1?'↑':'↓'
 $('sortField').setAttribute('aria-label',fields[sort]);$('direction').title=fields[sort]+' ↕'
 rows.sort((x,y)=>sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='unit'?unitText(x.unit).localeCompare(unitText(y.unit),langs[language]):sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
-$('body').innerHTML=rows.map(m=>`<tr${!seasonView&&m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${seasonView?escapeTeam(m.n):m.n}${!seasonView&&m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">${m.r?'R'+m.r:'—'}</i></td><td data-caption="${T(30)}">${seasonView&&!m.h?'—':fmt(m.h)}</td><td data-caption="${T(31)}">${seasonView&&!m.t?'—':fmt(m.t)}</td><td>${seasonView&&!m.unit?'—':unitBadge(m.unit)}</td>${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(!seasonView&&m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
+$('body').innerHTML=rows.map(m=>`<tr${!seasonView&&m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${seasonView?escapeTeam(m.n):`<button class="memberLink" onclick="memberDetails(${m.id})">${escapeTeam(m.n)}</button>`}${!seasonView&&m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">${m.r?'R'+m.r:'—'}</i></td><td data-caption="${T(30)}">${seasonView&&!m.h?'—':fmt(m.h)}</td><td data-caption="${T(31)}">${seasonView&&!m.t?'—':fmt(m.t)}</td><td>${seasonView&&!m.unit?'—':unitBadge(m.unit)}</td>${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(!seasonView&&m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
 }
 $('sortField').onchange=e=>order(e.target.value);$('direction').onclick=()=>order(sort)
 function order(k){dir=k===sort?-dir:k==='n'||k==='place'?1:-1;sort=k;render()}
@@ -1627,7 +1680,7 @@ async function restoreDevice(){
 window.addEventListener('storage',e=>{
  if(savedRef&&(e.key===devicePref||e.key===null)&&e.newValue!==savedRef)endSession()
 })
-async function endSession(){mapOriginal=null;exitSeason();
+async function endSession(){$('memberCard').close();nameCache.clear();mapOriginal=null;exitSeason();
  const ref=savedRef
  savedRef='';token='';selfId=null;$('app').hidden=true
  clearTimeout(expiryTimer)

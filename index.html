@@ -443,6 +443,9 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 #list.weekly th small{display:block;font-size:11px;font-weight:500;color:#706985;margin-top:2px}
 @media(min-width:1001px){#list.weekly td,#list.weekly th{padding-inline:8px}#list.weekly th button,#list.weekly th{white-space:normal}#list.weekly td:nth-child(2){white-space:normal;overflow-wrap:anywhere;min-width:96px}}
 @media(max-width:1000px){#list.weekly #body td:nth-child(9){grid-column:1/3}#list.weekly #body td:nth-child(10){grid-column:3/5;text-align:right}}
+#analysisPanel :is(.duelSide,.duelRow>div,.ovValue,.ovFaction span,.ovKey,.ovColumns button,.ovTools button){min-width:0;overflow-wrap:anywhere;white-space:normal}
+#analysisPanel .duelRow{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr)}
+#analysisTab,#overviewTab{white-space:normal;overflow-wrap:anywhere}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -552,7 +555,7 @@ $('unitStats').onclick=e=>{
 let rosterDate='',positions=[],reviewVersion,reviewRows=[]
 
 function csvLabels(){
- $('dayLabel').textContent=["명부 기준일","Roster date","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language]
+ $('dayLabel').textContent=["명부 기준일","Update","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language]
  const field=$('csvDay')
  if(!field.value||field.min!==rosterDate){
   field.min=rosterDate
@@ -724,20 +727,20 @@ $('mapSwitch').onchange=async()=>{
 }
 
 let seasonView=false,seasonList=[],seasonRecord=null,seasonRequest=0
-const seasonText=i=>[
+const seasonText=(i,lang=language)=>[
  ['시즌 4','상대 연맹','방어 배치','명부 추가','기준일','같은 날짜의 명부가 이미 있습니다.','서버','연맹','총 영웅 투력은 제외됩니다.'],
- ['Season 4','Opponents','Defense','Add roster','Roster date','Roster date already exists.','Server','Alliance','Total hero power is excluded.'],
+ ['Season 4','Opponents','Defense','Add roster','Update','Roster date already exists.','Server','Alliance','Total hero power is excluded.'],
  ['第4赛季','对手联盟','防守布阵','添加名单','名单日期','该日期已存在。','服务器','联盟','不导入英雄总战力。'],
  ['ฤดูกาล 4','พันธมิตรคู่แข่ง','ผังป้องกัน','เพิ่มรายชื่อ','วันที่','มีรายชื่อวันที่นี้แล้ว','เซิร์ฟเวอร์','พันธมิตร','ไม่รวมพลังฮีโร่รวม'],
  ['Mùa 4','Liên minh đối thủ','Phòng thủ','Thêm danh sách','Ngày','Ngày đã tồn tại.','Máy chủ','Liên minh','Không nhập tổng lực chiến anh hùng.'],
  ['Temporada 4','Adversários','Defesa','Adicionar lista','Data','Já há uma lista nesta data.','Servidor','Aliança','Poder total de heróis excluído.'],
  ['第4季','對手聯盟','防守部署','新增名單','名單日期','該日期已存在。','伺服器','聯盟','不匯入英雄總戰力。']
-][language][i]
+][lang][i]
 const seasonKey=x=>x.server+'/'+x.tag.toLowerCase()
 const factionServers=[['1816','1822','1798','1823'],['1781','1783','1765','1787']]
 const factionOf=x=>factionServers.findIndex(group=>group.includes(String(x.server)))
 let sideFilter=-1
-const sideCopy=()=>[
+const sideCopy=(lang=language)=>[
  ['상대 연맹원 목록','아군','상대','전체 진영','명부 미등록','미분류'],
  ['Opponent alliance members','Allies','Opponents','All factions','No roster','Unassigned'],
  ['对手联盟成员名单','我方','对方','全部阵营','暂无名单','未分组'],
@@ -745,7 +748,7 @@ const sideCopy=()=>[
  ['Thành viên liên minh đối thủ','Phe ta','Đối thủ','Tất cả các phe','Chưa có danh sách','Chưa phân loại'],
  ['Membros das alianças adversárias','Aliados','Adversários','Todas as facções','Sem lista','Sem facção'],
  ['對手聯盟成員名單','我方','對方','全部陣營','暫無名單','未分組']
-][language]
+][lang]
 function sideName(i){
  if(i<0)return sideCopy()[5]
  const name=language===0?['광회단','월영단'][i]:['Koubutai','Kage no Sato'][i]
@@ -787,7 +790,7 @@ $('sides').onclick=e=>{const b=e.target.closest('[data-side]');if(b)selectFactio
 $('everySide').onclick=()=>selectFaction(-1)
 
 let comparing=false,analysisDay='',pair=[]
-const analysisCopy=()=>[
+const analysisCopy=(lang=language)=>[
  ['전력 분석','비교 연맹','평균','이상','집계 인원','누락값은 평균과 순위에서 제외됩니다.','연맹별 1군 평균 순위','군종 비율'],
  ['Power analysis','Compare alliances','Average','or higher','Recorded','Missing values are excluded from averages and rankings.','Alliance ranking by average T1','Unit mix'],
  ['战力分析','联盟对比','平均','及以上','已统计','平均值与排名不含缺失数据。','一队平均战力排名','兵种比例'],
@@ -795,7 +798,7 @@ const analysisCopy=()=>[
  ['Phân tích lực chiến','So sánh liên minh','Trung bình','trở lên','Có dữ liệu','Bỏ qua dữ liệu thiếu khi tính trung bình và xếp hạng.','Xếp hạng lực chiến đội 1 trung bình','Tỷ lệ binh chủng'],
  ['Análise de poder','Comparar alianças','Média','ou mais','Registrados','Valores ausentes não entram nas médias nem no ranking.','Ranking por média T1','Tipos de tropa'],
  ['戰力分析','聯盟對比','平均','以上','已統計','平均值與排名不含缺失資料。','一隊平均戰力排名','兵種比例']
-][language]
+][lang]
 const tikiKey='1816/tiki'
 function analyzeRoster(x){
  const t=x.rows.map(m=>m.t).filter(v=>v>0).sort((a,b)=>b-a)
@@ -805,7 +808,7 @@ function analyzeRoster(x){
  return {...x,key:seasonKey(x),size:x.rows.length,t,tAvg:mean(t),h,hAvg:mean(h),top}
 }
 let overview=false,overviewSide=-1,overviewMetric=0
-const overviewText=()=>[
+const overviewText=(lang=language)=>[
  ['종합 분석','연맹 수','진영별 전력','1군 투력 분포','연맹별 전력','연맹별 군종 구성','연맹을 선택하면 전력 비교가 열립니다.','선택한 기준일에 등록된 명부만 집계합니다.','등록 인원 기준','투력 구간','상위권 전력','순위별 1군 투력','전체 평균'],
  ['Overview','Alliances','Faction strength','T1 distribution','Alliance strength','Unit mix by alliance','Select an alliance to compare.','Only rosters for the selected date are included.','By member','Power range','Top players','T1 by rank','Overall average'],
  ['综合分析','联盟数','阵营实力','一队战力分布','联盟实力','联盟兵种构成','选择联盟进行对比。','仅统计所选日期的名单。','按成员统计','战力区间','顶尖成员','各排名一队战力','整体平均'],
@@ -813,15 +816,27 @@ const overviewText=()=>[
  ['Tổng quan','Liên minh','Sức mạnh các phe','Phân bố lực chiến đội 1','Sức mạnh liên minh','Binh chủng theo liên minh','Chọn liên minh để so sánh.','Chỉ tính danh sách trong ngày đã chọn.','Theo thành viên','Khoảng lực chiến','Top người chơi','Lực chiến đội 1 theo hạng','Trung bình chung'],
  ['Visão geral','Alianças','Força por facção','Distribuição T1','Força das alianças','Tropas por aliança','Selecione uma aliança para comparar.','Apenas listas da data selecionada.','Por membro','Faixa de poder','Melhores jogadores','Poder T1 por posição','Média geral'],
  ['綜合分析','聯盟數','陣營實力','一隊戰力分布','聯盟實力','聯盟兵種構成','選擇聯盟進行比較。','僅統計所選日期的名單。','按成員統計','戰力區間','頂尖成員','各排名一隊戰力','整體平均']
-][language]
+][lang]
 const overviewColors=['#148669','#386cd6','#de506c','#9992ac']
 const ovPct=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—'
 const ovUnits=rows=>[...unitKeys,'unknown'].map(u=>rows.filter(x=>(x.unit||'unknown')===u).length)
 const ovSwatch=(color,label)=>'<span class="ovKey"><i style="background:'+color+'"></i>'+label+'</span>'
 const ovColor=x=>x.key===tikiKey?'#642de1':['#3977c9','#da5772'][factionOf(x)]||'#928da3'
 const ovName=x=>escapeTeam(x.tag)+' · #'+x.server
+
+const pairedText=(local,en)=>language===1||local===en?local:local+' / '+en
+const pairedLabels=rows=>rows[language].map((v,i)=>pairedText(v,rows[1][i]))
+const pairedCopy=copy=>copy().map((v,i)=>pairedText(v,copy(1)[i]))
+const analysisSeason=i=>pairedText(seasonText(i),seasonText(i,1))
+const analysisWord=i=>pairedText(T(i),words[i][1])
+const analysisUnit=k=>pairedText(unitText(k),unitLabels[1][unitKeys.includes(k)?unitKeys.indexOf(k)+2:5])
+function analysisSide(i){
+ if(i<0)return pairedCopy(sideCopy)[5]
+ const name=['Koubutai','Kage no Sato'][i]
+ return language===0?pairedText(sideName(i),sideCopy(1)[i+1]+' · '+name):pairedCopy(sideCopy)[i+1]+' · '+name
+}
 function showOverview(){
- const labels=overviewText(),c=analysisCopy(),panel=$('analysisPanel')
+ const labels=pairedCopy(overviewText),c=pairedCopy(analysisCopy),panel=$('analysisPanel')
  $('overviewTab').className='on';$('analysisTab').className=$('rivalsTab').className=''
  $('regular').hidden=$('seasonBar').hidden=true;panel.hidden=false
  $('title').textContent=document.title=labels[0]
@@ -833,28 +848,28 @@ function showOverview(){
  const sets=bySide(overviewSide)
  const combine=arr=>analyzeRoster({server:'',tag:'',rows:arr.flatMap(x=>x.rows)})
  const full=combine(sets)
- const units=ovUnits(full.rows),unitNames=[...unitKeys,'unknown'].map(unitText)
+ const units=ovUnits(full.rows),unitNames=[...unitKeys,'unknown'].map(analysisUnit)
  const high=x=>x.t.filter(y=>y>=60000000).length
- $('heroTag').textContent=seasonText(0)+' / '+(overviewSide<0?sideCopy()[3]:sideName(overviewSide))
- $('stats').innerHTML=[[powerLabels[language][2],fmt(full.tAvg)],[powerLabels[language][0],fmt(full.t[0])],["TOP 30 · "+c[2],fmt(full.top(30))],['60M '+c[3],high(full)]].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
- let out='<div class="ovTools"><div>'+seasonText(4)+' '+days.map(d=>'<button data-ov-day="'+d+'" aria-pressed="'+(d===analysisDay)+'">'+d+'</button>').join('')+'</div><div>'+[-1,0,1].map(i=>'<button data-side-filter="'+i+'" aria-pressed="'+(i===overviewSide)+'" '+(bySide(i).length?'':'disabled')+'>'+(i===-1?sideCopy()[3]:sideName(i))+'</button>').join('')+'</div></div>'
+ $('heroTag').textContent=analysisSeason(0)+' / '+(overviewSide<0?pairedCopy(sideCopy)[3]:analysisSide(overviewSide))
+ $('stats').innerHTML=[[pairedLabels(powerLabels)[2],fmt(full.tAvg)],[pairedLabels(powerLabels)[0],fmt(full.t[0])],["TOP 30 · "+c[2],fmt(full.top(30))],['60M '+c[3],high(full)]].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
+ let out='<div class="ovTools"><div>'+analysisSeason(4)+' '+days.map(d=>'<button data-ov-day="'+d+'" aria-pressed="'+(d===analysisDay)+'">'+d+'</button>').join('')+'</div><div>'+[-1,0,1].map(i=>'<button data-side-filter="'+i+'" aria-pressed="'+(i===overviewSide)+'" '+(bySide(i).length?'':'disabled')+'>'+(i===-1?pairedCopy(sideCopy)[3]:analysisSide(i))+'</button>').join('')+'</div></div>'
  out+='<p>'+labels[7]+' '+c[5]+'</p><div class="ovGrid">'
  const card=(heading,content,wide=false)=>'<article class="ovCard '+(wide?'ovWide':'')+'"><h3>'+heading+'</h3>'+content+'</article>'
  if(overviewSide<0){
  const sideCards=[0,1].map(i=>{
  const items=bySide(i),x=combine(items)
- return '<div class="ovFaction" style="--tone:'+['#2766ab','#bd3859'][i]+'"><b>'+sideName(i)+'</b><small>'+items.map(y=>escapeTeam(y.tag)).join(' · ')+'</small>'+[[powerLabels[language][2],fmt(x.tAvg)],[powerLabels[language][0],fmt(x.t[0])],['TOP 10 · '+c[2],fmt(x.top(10))],['TOP 30 · '+c[2],fmt(x.top(30))],['60M '+c[3],high(x)]].map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+'</div>'
+ return '<div class="ovFaction" style="--tone:'+['#2766ab','#bd3859'][i]+'"><b>'+analysisSide(i)+'</b><small>'+items.map(y=>escapeTeam(y.tag)).join(' · ')+'</small>'+[[pairedLabels(powerLabels)[2],fmt(x.tAvg)],[pairedLabels(powerLabels)[0],fmt(x.t[0])],['TOP 10 · '+c[2],fmt(x.top(10))],['TOP 30 · '+c[2],fmt(x.top(30))],['60M '+c[3],high(x)]].map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+'</div>'
  }).join('')
  out+=card(labels[2],'<div class="ovSides">'+sideCards+'</div>',true)
  }
- const metrics=[[powerLabels[language][2],x=>x.tAvg],[powerLabels[language][0],x=>x.t[0]],...[10,20,30].map(n=>['TOP '+n+' · '+c[2],x=>x.top(n)]),['60M '+c[3],x=>x.t.length?high(x):null],[T(30)+' · '+c[2],x=>x.hAvg]]
+ const metrics=[[pairedLabels(powerLabels)[2],x=>x.tAvg],[pairedLabels(powerLabels)[0],x=>x.t[0]],...[10,20,30].map(n=>['TOP '+n+' · '+c[2],x=>x.top(n)]),['60M '+c[3],x=>x.t.length?high(x):null],[analysisWord(30)+' · '+c[2],x=>x.hAvg]]
  const get=metrics[overviewMetric][1],ranked=[...sets].sort((a,b)=>(get(b)??-1)-(get(a)??-1))
 
  const columns=metrics.map(([label,read],i)=>{
   const values=sets.map(read).filter(n=>n!=null)
   return {label,read,i,max:Math.max(0,...values),unique:new Set(values).size>1}
  })
- const headings='<div class="ovColumns"><b>'+seasonText(7)+'</b>'+columns.map(({label,i})=>'<button data-metric="'+i+'" aria-pressed="'+(i===overviewMetric)+'">'+label+(i===overviewMetric?' ↓':'')+'</button>').join('')+'</div>'
+ const headings='<div class="ovColumns"><b>'+analysisSeason(7)+'</b>'+columns.map(({label,i})=>'<button data-metric="'+i+'" aria-pressed="'+(i===overviewMetric)+'">'+label+(i===overviewMetric?' ↓':'')+'</button>').join('')+'</div>'
  const matrix=ranked.map(x=>{
   const rank=get(x)==null?'—':ranked.findIndex(y=>get(y)===get(x))+1
   const cells=columns.map(({label,read,i,max,unique})=>{
@@ -898,10 +913,10 @@ $('analysisPanel').onclick=e=>{
 function showAnalysis(){
  if(overview)return showOverview()
  $('overviewTab').className=''
- const panel=$('analysisPanel'),c=analysisCopy()
+ const panel=$('analysisPanel'),c=pairedCopy(analysisCopy)
  $('analysisTab').className='on';$('rivalsTab').className=''
  $('regular').hidden=$('seasonBar').hidden=true;panel.hidden=false
- $('title').textContent=document.title=c[0];$('heroTag').textContent=seasonText(0)+' / '+powerLabels[language][2]
+ $('title').textContent=document.title=c[0];$('heroTag').textContent=analysisSeason(0)+' / '+pairedLabels(powerLabels)[2]
  const days=[...new Set(seasonList.map(x=>x.day))].sort().reverse()
  if(!days.includes(analysisDay))analysisDay=days[0]
  const sets=seasonList.filter(x=>x.day===analysisDay).map(analyzeRoster).sort((a,b)=>(b.tAvg||0)-(a.tAvg||0))
@@ -913,10 +928,10 @@ function showAnalysis(){
  const stat=(k,v)=>'<div><span>'+k+'</span><b>'+v+'</b></div>'
  $('stats').innerHTML=[a,b].filter(Boolean).map(x=>stat(names(x),fmt(x.tAvg))).join('')
  const select=(v,i)=>'<select aria-label="'+c[1]+' '+(i+1)+'" data-pair="'+i+'">'+sets.map(x=>'<option value="'+x.key+'" '+(x===v?'selected':'')+'>'+names(x)+'</option>').join('')+'</select>'
- let html='<label class="row">'+seasonText(4)+' <select id="analysisDay">'+days.map(d=>'<option '+(d===analysisDay?'selected':'')+'>'+d+'</option>').join('')+'</select></label>'
+ let html='<label class="row">'+analysisSeason(4)+' <select id="analysisDay">'+days.map(d=>'<option '+(d===analysisDay?'selected':'')+'>'+d+'</option>').join('')+'</select></label>'
  html+='<p>'+c[5]+'</p>'
  if(b){
-  const text=[
+  const text=pairedLabels([
    ['연맹 비교','1군 투력 비교','일부 데이터 미등록','비교 불가','순위'],
    ['Head-to-head','T1 comparison','Partial data','Unavailable','Rank'],
    ['联盟对比','一队战力对比','部分数据缺失','无法对比','排名'],
@@ -924,8 +939,8 @@ function showAnalysis(){
    ['So sánh liên minh','So sánh đội 1','Thiếu dữ liệu','Không thể so sánh','Hạng'],
    ['Confronto','Comparação T1','Dados parciais','Sem comparação','Posição'],
    ['聯盟對比','一隊戰力對比','部分資料缺失','無法對比','排名']
-  ][language]
-  const side=(x,i)=>'<div class="duelSide '+(i?'right':'left')+'">'+select(x,i)+'<small>'+sideName(factionOf(x))+'</small><span>'+powerLabels[language][2]+'</span><b>'+fmt(x.tAvg)+'</b></div>'
+  ])
+  const side=(x,i)=>'<div class="duelSide '+(i?'right':'left')+'">'+select(x,i)+'<small>'+analysisSide(factionOf(x))+'</small><span>'+pairedLabels(powerLabels)[2]+'</span><b>'+fmt(x.tAvg)+'</b></div>'
   const gap=(x,y,format)=>{
    if(x==null||y==null)return '<small>'+text[3]+'</small>'
    if(format(x)===format(y))return '<small>＝</small>'
@@ -947,8 +962,8 @@ function showAnalysis(){
   const lines=[0,.25,.5,.75,1].map(k=>'<path d="M42 '+yy(k*yMax)+'H438" stroke="#e4e0ef"/><text x="36" y="'+(yy(k*yMax)+4)+'" text-anchor="end">'+(k*yMax)+'M</text>').join('')
   const ticks=[...new Set([1,...[.25,.5,.75,1].map(n=>Math.max(1,Math.round(n*maxRank)))])].map(n=>'<text x="'+xx(n-1)+'" y="190" text-anchor="middle">'+n+'</text>').join('')
   const paths=[a,b].map((x,i)=>'<polyline stroke="'+cols[i]+'" fill="none" stroke-linejoin="round" stroke-width="3" points="'+x.t.map((v,j)=>xx(j)+','+yy(v/1e6)).join(' ')+'"/>').join('')
-  const curve='<svg class="duelCurve" viewBox="0 0 458 200" role="img" aria-label="'+overviewText()[11]+'">'+lines+ticks+paths+'</svg><small>X · '+text[4]+'　 Y · '+T(31)+'</small>'
-  let core=compare(powerLabels[language][2],x=>x.tAvg)+compare(powerLabels[language][0],x=>x.t[0])
+  const curve='<svg class="duelCurve" viewBox="0 0 458 200" role="img" aria-label="'+pairedCopy(overviewText)[11]+'">'+lines+ticks+paths+'</svg><small>X · '+text[4]+'　 Y · '+analysisWord(31)+'</small>'
+  let core=compare(pairedLabels(powerLabels)[2],x=>x.tAvg)+compare(pairedLabels(powerLabels)[0],x=>x.t[0])
   for(const n of [10,20,30])core+=compare('TOP '+n+' · '+c[2],x=>x.top(n))
   const high=[60,55,50].map(n=>compare(n+'M '+c[3],x=>x.t.length?x.t.filter(t=>t>=n*1e6).length:null,String)).join('')
   const unit=(x,i)=>{
@@ -957,11 +972,11 @@ function showAnalysis(){
   }
   const mix=unit(a,0)+unit(b,1)+[...unitKeys,'unknown'].map((k,i)=>{
    const nr=x=>ovUnits(x.rows)[i]
-   return nr(a)||nr(b)?'<div class="duelLegend"><b>'+ovPct(nr(a),a.size)+'</b>'+ovSwatch(overviewColors[i],unitText(k))+'<b>'+ovPct(nr(b),b.size)+'</b></div>':''
+   return nr(a)||nr(b)?'<div class="duelLegend"><b>'+ovPct(nr(a),a.size)+'</b>'+ovSwatch(overviewColors[i],analysisUnit(k))+'<b>'+ovPct(nr(b),b.size)+'</b></div>':''
   }).join('')
-  html+='<div class="duelGrid">'+box(text[1],core)+box(overviewText()[11],curve)+box(overviewText()[10],high+compare(T(30)+' · '+c[2],x=>x.hAvg,fmt,(a.h.length>0&&a.h.length<a.size)||(b.h.length>0&&b.h.length<b.size)))+box(c[7],mix)+'</div></div>'
+  html+='<div class="duelGrid">'+box(text[1],core)+box(pairedCopy(overviewText)[11],curve)+box(pairedCopy(overviewText)[10],high+compare(analysisWord(30)+' · '+c[2],x=>x.hAvg,fmt,(a.h.length>0&&a.h.length<a.size)||(b.h.length>0&&b.h.length<b.size)))+box(c[7],mix)+'</div></div>'
  }
- html+='<h3>'+c[6]+'</h3>'+sets.map((x,i)=>'<div class="powerRank"><b>'+(x.tAvg?sets.findIndex(z=>z.tAvg===x.tAvg)+1:'—')+'</b><span>'+names(x)+'<small>'+sideName(factionOf(x))+'</small></span><b>'+fmt(x.tAvg)+'</b></div>').join('')
+ html+='<h3>'+c[6]+'</h3>'+sets.map((x,i)=>'<div class="powerRank"><b>'+(x.tAvg?sets.findIndex(z=>z.tAvg===x.tAvg)+1:'—')+'</b><span>'+names(x)+'<small>'+analysisSide(factionOf(x))+'</small></span><b>'+fmt(x.tAvg)+'</b></div>').join('')
  panel.innerHTML=html
 }
 $('analysisPanel').onchange=e=>{
@@ -984,8 +999,8 @@ $('analysisTab').onclick=async()=>{
 }
 
 function seasonLabels(){
- $('overviewTab').textContent=overviewText()[0]
- $('analysisTab').textContent=analysisCopy()[0]
+ $('overviewTab').textContent=pairedCopy(overviewText)[0]
+ $('analysisTab').textContent=pairedCopy(analysisCopy)[0]
  $('seasonTab').textContent=seasonText(0)
  $('rivalsTab').textContent=sideCopy()[0]
  $('mapTab').textContent=seasonText(2)
@@ -1255,8 +1270,8 @@ unitStats(roster)
 let rows=(mapping?mapPeople:roster).map((m,j)=>({...m,id:j+1,place:ranks[j+1],p:a.indexOf(j+1)})).filter(m=>match(m)&&(mapping||!unitFilter||(m.unit||"unknown")===unitFilter)&&(mapping||!$('rank').value||$('rank').value==='R'+m.r))
 $('count').textContent=mapping?($('query').value?T(24)+' '+rows.length:T(25)):T(26)+' '+rows.length
 const picker=$('updated')
-$('dateBox').hidden=mapping; $('dateTitle').textContent=["명부 기준일","Roster date","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language]
-picker.setAttribute('aria-label',["명부 기준일","Roster date","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language])
+$('dateBox').hidden=mapping; $('dateTitle').textContent=["명부 기준일","Update","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language]
+picker.setAttribute('aria-label',["명부 기준일","Update","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language])
 if(seasonView){picker.replaceChildren(...seasonRecord.days.map(day=>new Option(day,day)));picker.value=seasonRecord.day}
 else if(!mapping&&!loadingDay){
  picker.replaceChildren(...dates.map(day=>new Option(day+(day===rosterDate?([" · 최신"," · Latest"," · 最新"," · ล่าสุด"," · Mới nhất"," · Atual"," · 最新"][language]):''),day)))

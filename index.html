@@ -2882,13 +2882,18 @@ function defenseCanvas(){
   ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(t,x,y,max)
  }
  function name(n,x,y,color){
-  ctx.font='700 22px "IBM Plex Sans KR","Malgun Gothic",sans-serif'
-  if(ctx.measureText(n).width<=132)return text(n,x,y,22,132,color,'center',700)
-  const chars=Array.from(n),mid=Math.ceil(chars.length/2)
-  let cut=mid
-  for(let i=1;i<=2;i++)for(const j of [mid+i,mid-i])if(chars[j]===' ')cut=j
-  text(chars.slice(0,cut).join('').trim(),x,y-12,20,132,color)
-  text(chars.slice(cut).join('').trim(),x,y+12,20,132,color)
+  ctx.font='700 30px "IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo","Segoe UI Symbol",sans-serif'
+  const width=v=>ctx.measureText(v).width
+  if(width(n)<=178)return text(n,x,y,30,132,color,'center',700)
+  const chars=Array.from(n)
+  let best=Infinity,lines=[n,'']
+  for(let i=1;i<chars.length;i++){
+   const first=chars.slice(0,i).join('').trim(),second=chars.slice(i).join('').trim()
+   if(!first||!second)continue
+   const score=Math.max(width(first),width(second))+(chars[i]===' '?0:18)
+   if(score<best){best=score;lines=[first,second]}
+  }
+  lines.forEach((line,i)=>text(line,x,y+(i?15:-15),28,132,color,'center',700))
  }
  rect(0,0,W,H,'#f8f9fc')
  text('TIKI   /   '+seasonText(0),left,53,32,850,purple,'left',700)
@@ -2924,14 +2929,14 @@ function defenseCanvas(){
   rect(X(x)-size/2,Y(y)-size/2,size,size,x===33?'#f5e9cb':'#ece6fc',x===33?'#a68034':'#8770bc',3,10)
   text('♜',X(x),Y(y)-66,68,110)
   text(label,X(x),Y(y)+8,35,size-38)
-  text(x+', '+y,X(x),Y(y)+66,28,size-38)
+  text(x+', '+y,X(x),Y(y)+66,36,size-38,ink,'center',700)
  }
  for(const {x,y,n} of alts){
   const cx=X(x),cy=Y(y)
   rect(cx-71,cy-71,142,142,'#def3ed','#34846f',3,8)
   text('TIKL · '+T(15),cx,cy-46,17,130,'#236551')
   if(n)name(n,cx,cy,ink)
-  text(x+', '+y,cx,cy+46,20,122)
+  text(x+', '+y,cx,cy+46,26,126,ink,'center',700)
  }
  slots.forEach(({x,y,c},i)=>{
   const id=seats[i],m=mapPeople[id-1],cx=X(x),cy=Y(y),color=colors[c]
@@ -2941,14 +2946,15 @@ function defenseCanvas(){
   rect(cx-70,cy-70,140,140,m?color:white,tower?gold:color,tower?5:2,7)
   if(m){
    if(unitArt[m.unit]){
-    ctx.save();ctx.translate(cx-50,cy-61);ctx.fillStyle=white;ctx.fill(new Path2D(unitArt[m.unit]),'evenodd');ctx.restore()
+    ctx.save();ctx.translate(cx-62,cy-63);ctx.scale(.85,.85);ctx.fillStyle=white;ctx.fill(new Path2D(unitArt[m.unit]),'evenodd');ctx.restore()
    }
-   text((tower?'♜ ':'')+(positions[id]?'#'+positions[id]:''),cx+11,cy-49,18,78,white)
-   name(m.n,cx,cy-11,white)
-   text(m.t?fmt(m.t):'—',cx,cy+27,19,125,white)
-  }else text(T(20),cx,cy,19,128,color)
-  rect(cx-66,cy+42,132,24,crew?'#382953':m?'#ffffffee':'#f4f4f8')
-  text(x+', '+y+crew,cx,cy+54,17,127,crew?white:ink)
+   text((tower?'♜':'')+(positions[id]?'#'+positions[id]:''),cx-38,cy-52,16,41,white,'left')
+   text(m.t?fmt(m.t):'—',cx+62,cy-52,16,58,white,'right')
+   name(m.n,cx,cy-4,white)
+  }else text(T(20),cx,cy-6,20,128,color)
+  rect(cx-66,cy+30,132,36,crew?'#382953':m?'#ffffffee':'#f4f4f8')
+  text(x+', '+y,cx-(crew?26:0),cy+48,26,crew?76:126,crew?white:ink,'center',700)
+  if(crew)text(crewName(),cx+40,cy+48,15,46,white)
  })
  return canvas
 }

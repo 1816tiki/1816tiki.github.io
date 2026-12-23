@@ -1439,7 +1439,7 @@ const planLabels=()=>[
 function visibleSeats(){
  if(!mapping||!powerPreview||!mapAccess())return a
  // Keep the prior T1 preview through rank 16, including fixed leaders and towers.
- const excluded=new Set([93,96]) // Excluded member IDs for the defense preview
+ const excluded=new Set([57,93,96]) // Excluded member IDs for the defense preview
  const ranked=data.filter(Boolean).sort((x,y)=>y.t-x.t||x.id-y.id)
  const locked=a.map((id,i)=>!excluded.has(id)&&(data[id-1]?.r>=4||towers.some(([x,y])=>x===slots[i].x&&y===slots[i].y)))
  const seats=a.map((id,i)=>locked[i]?id:0)

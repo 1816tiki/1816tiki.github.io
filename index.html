@@ -477,7 +477,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 <small id="noticeStorage"></small>
 <form hidden id="postForm"><input id="postTitle" maxlength="140" required><textarea id="postBody" rows="7" maxlength="12000" required></textarea><div class="row"><span id="postError" role="alert"></span><button type="button" id="cancelPost" class="end"></button><button id="savePost" class="primary"></button></div></form><div id="posts"></div></section>
 <section id="desert" hidden></section><section id="regular"><div class="row tools"><h2 id="count"></h2><label id="dateBox" class="row"><b id="dateTitle"></b><select id="updated" style="color:#5223bf;font-weight:600;background-color:#f7f5ff"></select></label><button id="findMe" hidden></button><input id="query" class="end" type="search" placeholder="닉네임 검색" aria-label="닉네임 검색"><div class="row" id="filters"><select id="rank"><option value="">전체 등급</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select><div id="mobileSort"><select id="sortField"></select><button id="direction"></button></div></div>
-<div class="row" id="maptools" hidden><button id="minus">−</button><button id="zoom"></button><button id="plus">＋</button><button id="mapEdit" hidden class="primary"></button><button id="altManage" hidden></button><button id="undo" hidden>실행 취소</button><button id="reset" hidden>초기화</button><button id="mapDiscard" hidden></button><button id="mapSave" hidden class="primary"></button><small id="mapNote" role="status"></small></div></div>
+<div class="row" id="maptools" hidden><button id="minus">−</button><button id="zoom"></button><button id="plus">＋</button><button id="defensePng" class="primary"></button><button id="mapEdit" hidden class="primary"></button><button id="altManage" hidden></button><button id="undo" hidden>실행 취소</button><button id="reset" hidden>초기화</button><button id="mapDiscard" hidden></button><button id="mapSave" hidden class="primary"></button><small id="mapNote" role="status"></small></div></div>
 <div class="row" id="unitStats"></div><div class="scroll" id="list"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <div id="map" hidden><div class="planBar"><div><button id="currentPlan"></button><button id="powerPlan"></button></div><small id="planInfo" role="status"></small></div><div id="status"><div class="row"><b id="hint"></b><select id="chooser"></select><button id="clear">배치 해제</button><button id="cancel">선택 취소</button></div><small id="panHelp"></small><div id="legend"></div><div id="teams"></div><div id="waiting" hidden></div></div><div id="viewport" tabindex="0" role="region"><div id="wrap"><div id="board"></div></div></div></div></section></main></div>
 <script src="./config.js"></script><script>
@@ -1515,6 +1515,7 @@ const mapCopy=[
 ]
 const M=i=>mapCopy[language][i]
 function mapControls(){
+ $('defensePng').textContent=pngLabel()[0]+' · PNG'
  planControls()
  const active=canArrange()
  $('altManage').hidden=!active
@@ -2865,6 +2866,109 @@ function boardExportBar(g){
  const mine=g.findIndex(row=>row.includes(selfId))
  return '<div class="exportBar"><div><b>'+D(15+team)+' · '+(ds.finished?A(10):P(ds.phase))+'</b>'+(mine<0?'':'<button onclick="document.querySelector(\'.dsBoard .home\')?.scrollIntoView({block:\'center\'})">'+D(29)+' · '+D(2+mine)+' ↓</button>')+'</div><button id="boardPng" class="primary" onclick="saveBoardPng(this)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>'+pngLabel()[0]+' · PNG</button></div>'
 }
+function defenseCanvas(){
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
+ const seats=visibleSeats(),alts=powerDraft()?altList:activePower()?.alts??altList
+ const unit=48,left=80,top=208,W=canvas.width=left*2+61*unit,H=canvas.height=top+66*unit+84
+ const X=x=>left+(x+.5)*unit,Y=y=>top+(65.5-y)*unit
+ const ink='#252139',purple='#5629bd',white='#fff',red='#db3245',gold='#ffe16a'
+ function rect(x,y,w,h,fill,stroke='',line=2,r=0){
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r)
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke()}
+ }
+ function text(t,x,y,size,max,color=ink,align='center',weight=600){
+  ctx.font=weight+' '+size+'px "IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo","Segoe UI Symbol",sans-serif'
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(t,x,y,max)
+ }
+ function name(n,x,y,color){
+  ctx.font='700 22px "IBM Plex Sans KR","Malgun Gothic",sans-serif'
+  if(ctx.measureText(n).width<=132)return text(n,x,y,22,132,color,'center',700)
+  const chars=Array.from(n),mid=Math.ceil(chars.length/2)
+  let cut=mid
+  for(let i=1;i<=2;i++)for(const j of [mid+i,mid-i])if(chars[j]===' ')cut=j
+  text(chars.slice(0,cut).join('').trim(),x,y-12,20,132,color)
+  text(chars.slice(cut).join('').trim(),x,y+12,20,132,color)
+ }
+ rect(0,0,W,H,'#f8f9fc')
+ text('TIKI   /   '+seasonText(0),left,53,32,850,purple,'left',700)
+ text(T(1)+'   ·   '+planLabels()[+powerPreview],left,127,56,W-1050,ink,'left',700)
+ text(rosterDate+(canArrange()?'   ·   '+M(4):''),W-left,66,36,930,canArrange()?red:ink,'right')
+ text(T(19)+'  '+seats.filter(id=>id&&id!==94).length+'     /     '+T(20)+'  '+seats.filter(id=>!id).length,W-left,132,30,930,ink,'right')
+ rect(left,top,61*unit,66*unit,white)
+ towers.forEach(([x,y],i)=>rect(X(x)-600,Y(y)-600,1200,1200,colors[i]+'14',colors[i],3))
+ for(let i=0;i<=66;i++){
+  const tone=i%5?'#63658018':'#63658033'
+  if(i<=61)rect(left+i*unit,top,1,66*unit,tone)
+  rect(left,top+i*unit,61*unit,1,tone)
+  if(i%5===0){
+   if(i<=60)text(i,X(i),H-43,24,65)
+   text(i,40,Y(i),24,65)
+  }
+ }
+ const lx=X(29),ly=Y(63)
+ text('TIKI  ·  1816',lx,ly,36,550,purple,'left',700)
+ const notes=[[M(5),white,red],[M(6),'#574199',gold],['TIKL · '+T(15),'#d7eee9','#27896c'],[selfLabels[language][2],white,purple]]
+ if(powerPreview)notes.push([crewName(),'#382953','#382953'])
+ notes.forEach(([label,fill,line],i)=>{
+  const y=ly+69+i*62
+  rect(lx,y-17,42,34,fill,line,5,5);text(label,lx+64,y,28,760,ink,'left')
+ })
+ towers.forEach(([x,y],i)=>{
+  const at=slots.findIndex(p=>p.x===x&&p.y===y),cy=ly+56+i*81
+  rect(lx+872,cy-24,14,49,colors[i],'',0,6)
+  text(teamNames[language][i]+' · '+(mapPeople[seats[at]-1]?.n||T(20)),lx+907,cy,27,505,ink,'left')
+ })
+ for(const [x,y,w,label] of [[33,33,13,T(35)],[4,4,9,'TIKI '+T(14)],[20,4,9,'TIKL '+T(14)]]){
+  const size=w*unit
+  rect(X(x)-size/2,Y(y)-size/2,size,size,x===33?'#f5e9cb':'#ece6fc',x===33?'#a68034':'#8770bc',3,10)
+  text('♜',X(x),Y(y)-66,68,110)
+  text(label,X(x),Y(y)+8,35,size-38)
+  text(x+', '+y,X(x),Y(y)+66,28,size-38)
+ }
+ for(const {x,y,n} of alts){
+  const cx=X(x),cy=Y(y)
+  rect(cx-71,cy-71,142,142,'#def3ed','#34846f',3,8)
+  text('TIKL · '+T(15),cx,cy-46,17,130,'#236551')
+  if(n)name(n,cx,cy,ink)
+  text(x+', '+y,cx,cy+46,20,122)
+ }
+ slots.forEach(({x,y,c},i)=>{
+  const id=seats[i],m=mapPeople[id-1],cx=X(x),cy=Y(y),color=colors[c]
+  const tower=towers.some(([tx,ty])=>tx===x&&ty===y),crew=crewLabel(id)
+  if(id===selfId)rect(cx-82,cy-82,164,164,null,purple,6,14)
+  if(i<15)rect(cx-74,cy-74,148,148,null,red,6,10)
+  rect(cx-70,cy-70,140,140,m?color:white,tower?gold:color,tower?5:2,7)
+  if(m){
+   if(unitArt[m.unit]){
+    ctx.save();ctx.translate(cx-50,cy-61);ctx.fillStyle=white;ctx.fill(new Path2D(unitArt[m.unit]),'evenodd');ctx.restore()
+   }
+   text((tower?'♜ ':'')+(positions[id]?'#'+positions[id]:''),cx+11,cy-49,18,78,white)
+   name(m.n,cx,cy-11,white)
+   text(m.t?fmt(m.t):'—',cx,cy+27,19,125,white)
+  }else text(T(20),cx,cy,19,128,color)
+  rect(cx-66,cy+42,132,24,crew?'#382953':m?'#ffffffee':'#f4f4f8')
+  text(x+', '+y+crew,cx,cy+54,17,127,crew?white:ink)
+ })
+ return canvas
+}
+$('defensePng').onclick=async function(){
+ if(!mapping||!mapAccess()||this.disabled)return
+ this.disabled=true
+ try{
+  await Promise.race([document.fonts.ready,new Promise(done=>setTimeout(done,1800))])
+  if(!mapping||!mapAccess())return
+  const file='TIKI-S4-'+(powerPreview?'T1':'current')+'-'+rosterDate+(canArrange()?'-draft':'')+'.png'
+  await downloadPng(defenseCanvas(),file)
+ }catch{alert(pngLabel()[2])}finally{this.disabled=false}
+}
+async function downloadPng(canvas,file){
+ const blob=await new Promise(done=>canvas.toBlob(done,'image/png'))
+ if(!blob)throw Error()
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=file
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+
 function fieldCanvas(){
  const g=ds.groups[team],notes=fieldNotes(),ids=g.flat().filter(Boolean)
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
@@ -2950,10 +3054,7 @@ async function saveBoardPng(button){
   if(!button.isConnected||week!==key||team!==t)return
   const canvas=fieldCanvas()
   const file='TIKI-DesertStorm-'+key+'-'+(t?'B':'A')+(ds.phase===1?'-draft':'')+'.png'
-  const blob=await new Promise(done=>canvas.toBlob(done,'image/png'))
-  if(!blob)throw Error()
-  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=file
-  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+  await downloadPng(canvas,file)
  }catch{alert(pngLabel()[2])}finally{button.disabled=false}
 }
 

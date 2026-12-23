@@ -447,6 +447,9 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 #analysisPanel .duelRow{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr)}
 #analysisTab,#overviewTab{white-space:normal;overflow-wrap:anywhere}
 .planBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0;color:#574883}.planBar>div{display:flex;gap:3px;background:#efedf7;padding:4px;border-radius:12px;max-width:100%}.planBar button{background:transparent;color:#514968;border:none;font-size:14px;white-space:normal;padding:8px 12px}.planBar button[aria-pressed=true]{background:#fff;color:#5727c3;box-shadow:0 1px 4px #26165720;font-weight:700}
+#board .seat em .crewBadge,#legend .key.crew{background:#382953;color:white;border-radius:4px}
+#board .seat em .crewBadge{display:inline-block;font:700 11px/15px "IBM Plex Sans KR",sans-serif;padding:0 4px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+#board .seat:has(.crewBadge) em{padding:2px 0}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -1426,6 +1429,9 @@ const qLabels=[
  ['Fila de espera','Selecione um nome e uma posição. Arraste a base aqui para removê-la do mapa.','Mover para a fila','Escolha uma posição. O ocupante volta para a fila.'],
  ['待佈陣','依次選擇成員和位置。拖動基地到這裏可取消佈陣。','移至等候區','請選擇位置，原成員會回到等候區。']
 ]
+const outerIds=new Set([23,48,59,66,67])
+const crewName=()=>['철거반','Demo','拆迁队','ทีมรื้อ','Phá dỡ','Demol.','拆遷隊'][language]
+const crewLabel=id=>powerPreview&&outerIds.has(id)?' · '+crewName():''
 let powerPreview=false,savedPower=null,powerSource=null
 function powerDraft(){return powerPreview&&powerSource!==null}
 function activePower(){return powerPreview&&savedPower?.day===rosterDate?savedPower:null}
@@ -1451,7 +1457,7 @@ function automaticPower(a){
  // Keep the prior T1 preview through rank 16, including fixed leaders and towers.
  const excluded=new Set([57,93,96]) // Excluded member IDs for the defense preview
  const ranked=data.filter(Boolean).sort((x,y)=>y.t-x.t||x.id-y.id)
- const outerIds=new Set([23,48,59,66,67])
+
  const towerAt=i=>towers.some(([x,y])=>x===slots[i].x&&y===slots[i].y)
  const locked=a.map((id,i)=>!excluded.has(id)&&(towerAt(i)||(!outerIds.has(id)&&data[id-1]?.r>=4)))
  const seats=a.map((id,i)=>locked[i]?id:0)
@@ -1523,6 +1529,7 @@ function mapControls(){
  mapView.setAttribute('aria-label',T(1))
  $('panHelp').textContent=M(3)+(active?' '+T(11):'')
  const items=[['base',['기지','Base','基地','ฐาน','Căn cứ','Base','基地'][language]+' 3 × 3'],['defense',M(5)],['tower',M(6)],['own',selfLabels[language][2]],['choice',M(7)],['vacant',T(20)],['center',T(14)],['altKey','TIKL '+T(15)],['area',T(16)+' 25 × 25']]
+ if(powerPreview)items.push(['crew',crewName()])
  $('legend').innerHTML=items.map(([k,label])=>'<span><i class="key '+k+'">'+(k==='tower'?'♜':'')+'</i>'+label+'</span>').join('')
 }
 function resetMapTools(){altDrag=altPick=null;
@@ -1607,7 +1614,7 @@ function queueRender(){
  $('clear').disabled=!a[selected]
  box.innerHTML='<div class="row"><b>'+q[0]+' · '+ids.length+'</b><small>'+q[1]+'</small></div><div class="queueList">'+ids.map(id=>{
   const m=mapPeople[id-1]
-  return '<button draggable="true" data-wait="'+id+'" aria-pressed="'+(waitingId===id)+'">'+m.n+(m.t?' · '+fmt(m.t):'')+'</button>'
+  return '<button draggable="true" data-wait="'+id+'" aria-pressed="'+(waitingId===id)+'">'+m.n+crewLabel(id)+(m.t?' · '+fmt(m.t):'')+'</button>'
  }).join('')+'</div>'
  if(waitingId){
   $('hint').textContent=mapPeople[waitingId-1].n+' · '+q[3]
@@ -1647,14 +1654,14 @@ $('teams').innerHTML=towers.map(([x,y],c)=>{
 }).join('')
 
 $('undo').disabled=!historyStack.length
-$('hint').textContent=selected<0?T(36):teamNames[language][slots[selected].c]+' · '+coord(selected)+'　'+(mapPeople[a[selected]-1]?.n||T(20))
+$('hint').textContent=selected<0?T(36):teamNames[language][slots[selected].c]+' · '+coord(selected)+'　'+(mapPeople[a[selected]-1]?.n||T(20))+crewLabel(a[selected])
 for(let k of ['chooser','clear','cancel'])$(k).hidden=selected<0||(!canArrange()&&k!=='cancel')
-$('chooser').innerHTML='<option value="">'+T(37)+'</option>'+mapPeople.map((m,i)=>[i+1,a.indexOf(i+1),m.n]).filter(row=>row&&(!powerPreview||row[0]!==94)).sort((x,y)=>x[1]-y[1]).map(([id,p,n])=>`<option value="${id}">${coord(p)} · ${n}</option>`).join('')
+$('chooser').innerHTML='<option value="">'+T(37)+'</option>'+mapPeople.map((m,i)=>[i+1,a.indexOf(i+1),m.n]).filter(row=>row&&(!powerPreview||row[0]!==94)).sort((x,y)=>x[1]-y[1]).map(([id,p,n])=>`<option value="${id}">${coord(p)} · ${n}${crewLabel(id)}</option>`).join('')
 queueRender()
 if(altPick){$('cancel').hidden=false;$('hint').textContent=AT(2)}
 $('board').innerHTML=bg+slots.map(({x,y,c},i)=>{
 let id=a[i],m=mapPeople[id-1],l=['13, 51','13, 26','41, 38','38, 13'].includes(coord(i))
-return `<button draggable="${canArrange()}" data-i="${i}" ${id===selfId?'data-self="'+selfLabels[language][0]+'" aria-current="true"':''} class="seat zone${c} ${id===selfId?'mine':''} ${i<15?'team':''} ${l?'light':''} ${id?'':'blank'} ${selected===i?'picked':''} ${$('query').value&&m&&!match(m)?'dim':''}" style="${pos(x,y)}--c:${colors[c]}" title="${teamNames[language][c]+' · '+(m?m.n+(m.unit?' · '+unitText(m.unit):'')+(m.r?' · R'+m.r:'')+' · '+fmt(m.t):T(20))}"><span>${unitIcon(m?.unit)} ${l?'♜ ':''}${id===94?'':id?'#'+positions[id]:''}</span><b>${m?.n||'＋ '+T(20)}</b><span>${m?.t?fmt(m.t):id===94?'—':''}</span><em>${coord(i)}</em></button>`
+return `<button draggable="${canArrange()}" data-i="${i}" ${id===selfId?'data-self="'+selfLabels[language][0]+'" aria-current="true"':''} class="seat zone${c} ${id===selfId?'mine':''} ${i<15?'team':''} ${l?'light':''} ${id?'':'blank'} ${selected===i?'picked':''} ${$('query').value&&m&&!match(m)?'dim':''}" style="${pos(x,y)}--c:${colors[c]}" title="${teamNames[language][c]+' · '+(m?m.n+(m.unit?' · '+unitText(m.unit):'')+(m.r?' · R'+m.r:'')+' · '+fmt(m.t):T(20))}"><span>${unitIcon(m?.unit)} ${l?'♜ ':''}${id===94?'':id?'#'+positions[id]:''}</span><b>${m?.n||'＋ '+T(20)}</b><span>${m?.t?fmt(m.t):id===94?'—':''}</span><em>${coord(i)}${crewLabel(id)?'<strong class=crewBadge>'+crewName()+'</strong>':''}</em></button>`
 }).join('')
 resize()
 fitNames()

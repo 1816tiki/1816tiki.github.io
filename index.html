@@ -1428,7 +1428,7 @@ const qLabels=[
 ]
 let powerPreview=false
 const planLabels=()=>[
- ['기존 배치','1군 투력순','등대와 R5·R4 고정 · 미리보기'],
+ ['기존 배치','1군 투력순','등대·R5·R4 고정 · 17위부터 TIKI 센터 거리순'],
  ['Current','By T1 power','Lighthouses and R5/R4 fixed · Preview'],
  ['原布局','按一队战力','灯塔和 R5/R4 固定 · 预览'],
  ['แผนเดิม','เรียงตามพลังทีม 1','ล็อกประภาคารและ R5/R4 · ตัวอย่าง'],
@@ -1438,11 +1438,23 @@ const planLabels=()=>[
 ][language]
 function visibleSeats(){
  if(!mapping||!powerPreview||!mapAccess())return a
- const locked=a.map((id,i)=>data[id-1]?.r>=4||towers.some(([x,y])=>x===slots[i].x&&y===slots[i].y))
- const taken=new Set(a.filter((id,i)=>locked[i]))
- const pool=data.filter(m=>m&&!taken.has(m.id)).sort((x,y)=>y.t-x.t||x.id-y.id)
- let j=0
- return a.map((id,i)=>locked[i]?id:pool[j++]?.id||0)
+ // Keep the prior T1 preview through rank 16, including fixed leaders and towers.
+ const excluded=new Set([93,96]) // 2026-12-20: 라고, TAKA JISOO
+ const ranked=data.filter(Boolean).sort((x,y)=>y.t-x.t||x.id-y.id)
+ const locked=a.map((id,i)=>!excluded.has(id)&&(data[id-1]?.r>=4||towers.some(([x,y])=>x===slots[i].x&&y===slots[i].y)))
+ const seats=a.map((id,i)=>locked[i]?id:0)
+ const taken=new Set(seats)
+ const free=slots.map((_,i)=>i).filter(i=>!locked[i])
+ const available=m=>!excluded.has(m.id)&&!taken.has(m.id)
+ for(const m of ranked.slice(0,16).filter(available)){
+  if(!free.length)break
+  seats[free.shift()]=m.id
+ }
+ const distance=i=>(slots[i].x-4)**2+(slots[i].y-4)**2
+ free.sort((i,j)=>distance(i)-distance(j)||i-j)
+ const pool=ranked.slice(16).filter(available)
+ free.forEach((slot,i)=>{seats[slot]=pool[i]?.id||0})
+ return seats
 }
 function showPlan(preview){
  if(!mapping||!mapAccess()||pending||mapOriginal||preview===powerPreview)return
@@ -1459,7 +1471,7 @@ function planControls(){
  $('currentPlan').setAttribute('aria-pressed',!powerPreview)
  $('powerPlan').setAttribute('aria-pressed',powerPreview)
  $('powerPlan').disabled=!!mapOriginal
- $('planInfo').textContent=powerPreview?rosterDate+' · '+info:''
+ $('planInfo').textContent=powerPreview?rosterDate+' · '+info+(language?' · #17+ → TIKI (4, 4)':''):''
 }
 
 let mapOriginal=null

@@ -1428,20 +1428,22 @@ const qLabels=[
 ]
 let powerPreview=false
 const planLabels=()=>[
- ['기존 배치','1군 투력순','등대·R5·R4 고정 · 17위부터 TIKI 센터 거리순'],
- ['Current','By T1 power','Lighthouses and R5/R4 fixed · Preview'],
- ['原布局','按一队战力','灯塔和 R5/R4 固定 · 预览'],
- ['แผนเดิม','เรียงตามพลังทีม 1','ล็อกประภาคารและ R5/R4 · ตัวอย่าง'],
- ['Hiện tại','Theo lực chiến đội 1','Giữ hải đăng và R5/R4 · Xem trước'],
- ['Atual','Por poder T1','Faróis e R5/R4 fixos · Prévia'],
- ['原佈局','按一隊戰力','燈塔與 R5/R4 固定 · 預覽']
+ ['기존 배치','1군 투력순','등대·지정석 고정 · 17위부터 TIKI 센터 거리순'],
+ ['Current','By T1 power','Lighthouses and assigned seats fixed · Preview'],
+ ['原布局','按一队战力','灯塔和指定位置固定 · 预览'],
+ ['แผนเดิม','เรียงตามพลังทีม 1','ล็อกประภาคารและตำแหน่งที่กำหนด · ตัวอย่าง'],
+ ['Hiện tại','Theo lực chiến đội 1','Giữ hải đăng và vị trí chỉ định · Xem trước'],
+ ['Atual','Por poder T1','Faróis e posições definidas fixos · Prévia'],
+ ['原佈局','按一隊戰力','燈塔與指定位置固定 · 預覽']
 ][language]
 function visibleSeats(){
  if(!mapping||!powerPreview||!mapAccess())return a
  // Keep the prior T1 preview through rank 16, including fixed leaders and towers.
  const excluded=new Set([57,93,96]) // Excluded member IDs for the defense preview
  const ranked=data.filter(Boolean).sort((x,y)=>y.t-x.t||x.id-y.id)
- const locked=a.map((id,i)=>!excluded.has(id)&&(data[id-1]?.r>=4||towers.some(([x,y])=>x===slots[i].x&&y===slots[i].y)))
+ const outerIds=new Set([23,48,59,66,67])
+ const towerAt=i=>towers.some(([x,y])=>x===slots[i].x&&y===slots[i].y)
+ const locked=a.map((id,i)=>!excluded.has(id)&&(towerAt(i)||(!outerIds.has(id)&&data[id-1]?.r>=4)))
  const seats=a.map((id,i)=>locked[i]?id:0)
  const taken=new Set(seats)
  const free=slots.map((_,i)=>i).filter(i=>!locked[i])
@@ -1452,6 +1454,15 @@ function visibleSeats(){
  }
  const distance=i=>(slots[i].x-4)**2+(slots[i].y-4)**2
  free.sort((i,j)=>distance(i)-distance(j)||i-j)
+ // Reserve the eastern edge of the yellow zone before filling the distance queue.
+ const outer=free.filter(i=>slots[i].c===2).sort((i,j)=>slots[j].x-slots[i].x||slots[j].y-slots[i].y)
+ const group=ranked.slice(16).filter(m=>outerIds.has(m.id)&&available(m))
+ const edge=outer.slice(0,group.length).sort((i,j)=>distance(i)-distance(j)||i-j)
+ edge.forEach((i,j)=>{
+  seats[i]=group[j].id
+  taken.add(seats[i])
+  free.splice(free.indexOf(i),1)
+ })
  const pool=ranked.slice(16).filter(available)
  free.forEach((slot,i)=>{seats[slot]=pool[i]?.id||0})
  return seats

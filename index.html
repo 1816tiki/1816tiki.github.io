@@ -1294,7 +1294,7 @@ $('body').innerHTML=rows.map(m=>`<tr${!seasonView&&m.id===selfId?' class="mine" 
 $('sortField').onchange=e=>order(e.target.value);$('direction').onclick=()=>order(sort)
 function order(k){dir=k===sort?-dir:k==='n'||k==='place'?1:-1;sort=k;render()}
 function go(i,id){if(!mapAccess())return;mapping=true;selected=i;switchTab(true);if(i>=0)focusSlot(i);else{$('query').value=data[id-1].n;render();$('hint').textContent=canArrange()?T(34):T(18)}}
-function switchTab(b){altPick=null;powerPreview=false;
+function switchTab(b){if(mapOriginal&&!discardMap())return;altPick=null;powerPreview=false;
  if(b&&!mapAccess())return;exitSeason();waitingId=0
  leaveSettings()
  leaveNotices()
@@ -1412,7 +1412,7 @@ $('board').addEventListener('drop',e=>{
 $('board').addEventListener('dragend',()=>{altDrag=null})
 function makeBg(){let bg=towers.map(([x,y],i)=>`<div class="zone" style="${pos(x,y,25*cell,25*cell)}color:${i===2?"#b58400":colors[i]};background:${colors[i]}${i===2?"36":"19"}"></div>`).join('')
 for(let [x,y,w,n] of [[33,33,13*cell,T(35)],[4,4,9*cell,'TIKI '+T(14)],[20,4,9*cell,'TIKL '+T(14)]])bg+=`<div class="fort" style="${pos(x,y,w,w)}${x===33?'':'background:#eae1fc;color:#644c88;border-color:#997aca'}">♜<br>${n}<br>${x}, ${y}</div>`
-altList.forEach(({x,y,n},i)=>{
+;(powerDraft()?altList:activePower()?.alts??altList).forEach(({x,y,n},i)=>{
  bg+='<button type="button" class="alt" data-alt="'+i+'" draggable="'+canArrange()+'" tabindex="'+(canArrange()?0:-1)+'" style="'+pos(x,y)+'" title="TIKL · '+escapeTeam(n||T(15))+'"><small>TIKL · '+T(15)+'</small>'+(n?'<b>'+escapeTeam(n)+'</b>':'')+'<span>'+x+', '+y+'</span></button>'
 })
 return bg}
@@ -1426,7 +1426,13 @@ const qLabels=[
  ['Fila de espera','Selecione um nome e uma posição. Arraste a base aqui para removê-la do mapa.','Mover para a fila','Escolha uma posição. O ocupante volta para a fila.'],
  ['待佈陣','依次選擇成員和位置。拖動基地到這裏可取消佈陣。','移至等候區','請選擇位置，原成員會回到等候區。']
 ]
-let powerPreview=false
+let powerPreview=false,savedPower=null,powerSource=null
+function powerDraft(){return powerPreview&&powerSource!==null}
+function activePower(){return powerPreview&&savedPower?.day===rosterDate?savedPower:null}
+function cancelPowerDraft(){
+ if(!powerSource)return
+ a=powerSource.a;altList=powerSource.alts;powerSource=null
+}
 const planLabels=()=>[
  ['기존 배치','1군 투력순','등대·지정석 고정 · 17위부터 TIKI 센터 거리순'],
  ['Current','By T1 power','Lighthouses and assigned seats fixed · Preview'],
@@ -1437,7 +1443,11 @@ const planLabels=()=>[
  ['原佈局','按一隊戰力','燈塔與指定位置固定 · 預覽']
 ][language]
 function visibleSeats(){
- if(!mapping||!powerPreview||!mapAccess())return a
+ if(!mapping||!powerPreview||!mapAccess()||powerDraft())return a
+ return activePower()?.a??automaticPower(a)
+}
+function automaticPower(a){
+ if(data[43]&&a.includes(94))a=a.map(id=>id===94?44:id===44?0:id)
  // Keep the prior T1 preview through rank 16, including fixed leaders and towers.
  const excluded=new Set([57,93,96]) // Excluded member IDs for the defense preview
  const ranked=data.filter(Boolean).sort((x,y)=>y.t-x.t||x.id-y.id)
@@ -1481,12 +1491,12 @@ function planControls(){
  $('powerPlan').textContent=preview
  $('currentPlan').setAttribute('aria-pressed',!powerPreview)
  $('powerPlan').setAttribute('aria-pressed',powerPreview)
- $('powerPlan').disabled=!!mapOriginal
- $('planInfo').textContent=powerPreview?rosterDate+' · '+info+(language?' · #17+ → TIKI (4, 4)':''):''
+ $('currentPlan').disabled=$('powerPlan').disabled=!!mapOriginal
+ $('planInfo').textContent=powerPreview?rosterDate+' · '+(activePower()||powerDraft()?['개별 배치','Custom layout','自定义布局','แผนกำหนดเอง','Bố trí tùy chỉnh','Formação personalizada','自訂佈局'][language]:info+(language?' · #17+ → TIKI (4, 4)':'')):''
 }
 
 let mapOriginal=null
-const canArrange=()=>!powerPreview&&mapping&&isAdmin()&&mapOriginal!==null
+const canArrange=()=>mapping&&isAdmin()&&mapOriginal!==null
 const changedMap=()=>mapOriginal!==null&&(a.some((v,i)=>v!==mapOriginal[i])||altKey(altList)!==altKey(altOriginal))
 const mapCopy=[
  ['배치 편집','편집 취소','저장하지 않은 변경을 버릴까요?','스크롤하거나 지도를 잡아 끌어 이동하세요.','편집 중 · 저장 전','미사일 방어·무역센터 점령팀','등대','선택한 기지','배치 저장 완료'],
@@ -1504,7 +1514,7 @@ function mapControls(){
  $('altManage').hidden=!active
  $('altManage').textContent='TIKL '+T(15)+' · '+altList.length
  $('viewport').classList.toggle('pickAlt',!!altPick)
- $('mapEdit').hidden=powerPreview||!isAdmin()||active
+ $('mapEdit').hidden=!isAdmin()||active
  $('mapSave').hidden=$('mapDiscard').hidden=!active
  $('mapSave').disabled=!changedMap()
  $('mapEdit').textContent=M(0);$('mapSave').textContent=N(5);$('mapDiscard').textContent=M(1)
@@ -1522,10 +1532,15 @@ function resetMapTools(){altDrag=altPick=null;
 function discardMap(){
  if(!mapOriginal)return true
  if(pending||changedMap()&&!confirm(M(2)))return false
- a=mapOriginal;altList=altOriginal;mapOriginal=null;resetMapTools();render();return true
+ a=mapOriginal;altList=altOriginal;cancelPowerDraft();mapOriginal=null;resetMapTools();render();return true
 }
 $('mapEdit').onclick=()=>{
- if(powerPreview||!isAdmin()||!mapping||pending||mapOriginal)return
+ if(!isAdmin()||!mapping||pending||mapOriginal)return
+ if(powerPreview){
+  const draft=visibleSeats().slice()
+  powerSource={a,alts:altList,saved:JSON.stringify(savedPower),day:rosterDate}
+  a=draft;altList=(activePower()?.alts??altList).slice()
+ }
  mapOriginal=a.slice();altOriginal=altList;resetMapTools();render()
 }
 $('mapDiscard').onclick=()=>{if(discardMap())checkShared()}
@@ -1534,9 +1549,18 @@ $('mapSave').onclick=async()=>{
  pending=true;$('app').inert=true;$('sync').textContent=S(0)
  try{
   const latest=await api('/state?init=1')
+  if(powerDraft()){
+   if(latest.rosterDate!==powerSource.day||JSON.stringify(latest.state.powerPlan??null)!==powerSource.saved)throw 409
+   if(!activePower()&&(latest.state.a.some((id,i)=>id!==powerSource.a[i])||altKey(latest.state.alts??initialAlts)!==altKey(powerSource.alts)))throw 409
+   const value={day:powerSource.day,a,alts:altList}
+   const result=await api('/save',{field:'powerPlan',value,version:latest.version})
+   latest.state.powerPlan=value;latest.version=result.version
+   powerSource=null
+  }else{
   if(altKey(latest.state.alts??initialAlts)!==altKey(altOriginal)||latest.state.a.length!==mapOriginal.length||latest.state.a.some((id,i)=>id!==mapOriginal[i]))throw 409
   const result=await api('/save',{field:'a',value:a,alts:altList,version:latest.version})
   latest.state.a=a;latest.state.alts=altList;latest.version=result.version
+  }
   mapOriginal=null;resetMapTools();hydrate(latest);render()
   $('mapNote').textContent=M(8)
  }catch(e){
@@ -1577,7 +1601,7 @@ function queueRender(){
  box.hidden=!canArrange()
  if(!canArrange()){box.replaceChildren();return}
  const q=qLabels[language]
- const ids=mapPeople.map((_,i)=>i+1).filter(id=>!a.includes(id))
+ const ids=mapPeople.map((_,i)=>i+1).filter(id=>!a.includes(id)&&(!powerPreview||id!==94))
  if(!ids.includes(waitingId))waitingId=0
  $('clear').textContent=q[2]
  $('clear').disabled=!a[selected]
@@ -1625,7 +1649,7 @@ $('teams').innerHTML=towers.map(([x,y],c)=>{
 $('undo').disabled=!historyStack.length
 $('hint').textContent=selected<0?T(36):teamNames[language][slots[selected].c]+' · '+coord(selected)+'　'+(mapPeople[a[selected]-1]?.n||T(20))
 for(let k of ['chooser','clear','cancel'])$(k).hidden=selected<0||(!canArrange()&&k!=='cancel')
-$('chooser').innerHTML='<option value="">'+T(37)+'</option>'+mapPeople.map((m,i)=>[i+1,a.indexOf(i+1),m.n]).filter(Boolean).sort((x,y)=>x[1]-y[1]).map(([id,p,n])=>`<option value="${id}">${coord(p)} · ${n}</option>`).join('')
+$('chooser').innerHTML='<option value="">'+T(37)+'</option>'+mapPeople.map((m,i)=>[i+1,a.indexOf(i+1),m.n]).filter(row=>row&&(!powerPreview||row[0]!==94)).sort((x,y)=>x[1]-y[1]).map(([id,p,n])=>`<option value="${id}">${coord(p)} · ${n}</option>`).join('')
 queueRender()
 if(altPick){$('cancel').hidden=false;$('hint').textContent=AT(2)}
 $('board').innerHTML=bg+slots.map(({x,y,c},i)=>{
@@ -1661,9 +1685,9 @@ $('chooser').onchange=e=>{if(!canArrange()||selected<0)return;let id=+e.target.v
 $('clear').onclick=()=>unseat(selected)
 $('cancel').onclick=()=>{altPick=null;waitingId=0;selected=-1;draw()}
 $('undo').onclick=()=>{if(!canArrange())return;if(historyStack.length){const last=historyStack.pop();commit(last.a,false,last.alts)}}
-$('reset').onclick=()=>{if(!canArrange())return;if(confirm(T(39)))commit(base.slice(),true,initialAlts)}
+$('reset').onclick=()=>{if(!canArrange())return;if(confirm(T(39)))commit(powerDraft()?automaticPower(powerSource.a):base.slice(),true,powerDraft()?powerSource.alts:initialAlts)}
 $('listTab').onclick=()=>switchTab(false);$('mapTab').onclick=()=>{
- if(!mapAccess())return
+ if(!mapAccess()||!discardMap())return
  switchTab(true)
  const i=visibleSeats().indexOf(selfId)
  if(i>=0)centerMine(i)
@@ -1811,7 +1835,7 @@ function hydrate(packet){selectionDraft=null;swapId=0;waitingId=0;originalGroups
  desertManagers=state.desertManagers||[]
  selfId=packet.memberId;publicMap=state.publicMap===true;mapPeople=data.slice();packet.mapExtra.forEach((m,i)=>mapPeople[93+i]=m)
  rosterDate=packet.rosterDate||'';dates=packet.dates||[rosterDate];$('currentName').textContent=data[selfId-1].n;syncAccess()
- altList=state.alts??initialAlts;a=state.a;posts=state.posts;weeks=state.weeks
+ savedPower=state.powerPlan??null;powerSource=null;altList=state.alts??initialAlts;a=state.a;posts=state.posts;weeks=state.weeks
  if(week&&weeks[week]){ds=weeks[week].ds;rivals=weeks[week].rivals}
  else{week=null;ds=weeks[firstWeek].ds}
 }
@@ -1906,7 +1930,7 @@ async function restoreDevice(){
 window.addEventListener('storage',e=>{
  if(savedRef&&(e.key===devicePref||e.key===null)&&e.newValue!==savedRef)endSession()
 })
-async function endSession(){if(!$('memberCard').hidden)leavePerson();nameCache.clear();weeklyCache.clear();mapOriginal=null;exitSeason();
+async function endSession(){if(!$('memberCard').hidden)leavePerson();nameCache.clear();weeklyCache.clear();powerSource=savedPower=null;mapOriginal=null;exitSeason();
  const ref=savedRef
  savedRef='';token='';selfId=null;$('app').hidden=true
  clearTimeout(expiryTimer)

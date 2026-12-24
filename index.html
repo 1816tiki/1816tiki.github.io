@@ -454,6 +454,12 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 @media(max-width:580px){.manualPick select,.manualPick button{width:100%}#manualMember{flex:auto}}
 .lateAdd{margin:14px 0;padding:12px 16px;border-radius:12px;border:1px solid #d7cef8;background:#faf9ff}.lateAdd summary{font-weight:700;cursor:pointer;color:#5625bf}.lateAdd p{font-size:14px;color:#534d69}.lateAdd .manualPick{padding:0;background:none;margin-bottom:4px}#lateMember{flex:1 1 190px}
 @media(max-width:580px){#lateMember{flex:auto}}
+
+.battleResults{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding:14px 16px;background:#f6f4ff;border-radius:12px;margin:14px 0}
+.battleResults label{font-weight:600}.battleResults select{margin-left:5px}
+.battleResults .matchResult,.weekRow .matchResult{display:inline-block;padding:3px 9px;font-size:13px;font-weight:700;background:#eeedf3;color:#514e63;border-radius:12px;white-space:nowrap}
+.matchResult.resW.resW{background:#d9f6ea;color:#086346}.matchResult.resL.resL{background:#ffe5ea;color:#a22240}.matchResult.resD.resD{background:#e6e0ff;color:#52329a}
+@media(max-width:600px){.battleResults>*{width:100%}.battleResults label{display:flex;align-items:center;justify-content:space-between}}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -1995,7 +2001,7 @@ $('loginForm').onsubmit=async e=>{
 $('logout').onclick=async()=>{try{await api('/logout',{})}catch{}finally{await endSession()}}
 async function checkShared(){
  if(mapOriginal||!token||!selfId||pending||checking||document.hidden||!$('postForm').hidden)return
- const busy=()=>document.querySelector('.lateAdd[open]')||$('rivalDialog').open||$('deadlineEdit')?.open||editing||desert===4||desert===5||$('newWeek')&&!$('newWeek').hidden
+ const busy=()=>document.querySelector('.lateAdd[open],.battleResults.dirty')||$('rivalDialog').open||$('deadlineEdit')?.open||editing||desert===4||desert===5||$('newWeek')&&!$('newWeek').hidden
  if(busy()&&(!desertManagers.includes(selfId)||isAdmin()))return
  const old=version
  checking=true
@@ -2878,6 +2884,35 @@ function signupStats(ids){
  const lines=groups.map(g=>'<span class="signupType" style="--shade:'+g.color+'"><span>'+unitText(g.k)+'</span><span>'+g.count+' <em>'+g.pct+'</em></span></span>').join('')
  return '<span class="signupStats"><span class="signupAvg">'+powerLabels[language][2]+'<em>'+avg+'</em></span><span class="pieRow">'+pie+'<span>'+lines+'</span></span></span>'
 }
+
+const resultWords=()=>[
+ '전투 결과|미입력|승리|패배|무승부|결과 저장',
+ 'Battle results|Not set|Win|Loss|Draw|Save results',
+ '战斗结果|未填写|胜利|失败|平局|保存结果',
+ 'ผลการรบ|ยังไม่ระบุ|ชนะ|แพ้|เสมอ|บันทึกผล',
+ 'Kết quả|Chưa nhập|Thắng|Thua|Hòa|Lưu kết quả',
+ 'Resultado|Não informado|Vitória|Derrota|Empate|Salvar resultado',
+ '戰鬥結果|未填寫|勝利|失敗|平手|儲存結果'
+][language].split('|')
+const resultCodes=['','W','L','D']
+function resultBadge(d,t){
+ if(d.phase!==2)return ''
+ const code=d.results?.[t]||''
+ return ' <span class="matchResult res'+code+'">'+resultWords()[1+resultCodes.indexOf(code)]+'</span>'
+}
+function resultPanel(){
+ if(ds.phase!==2)return ''
+ const labels=resultWords(),edit=canManageDesert()&&!editing&&desert===2
+ return '<section class="battleResults"><strong>'+labels[0]+'</strong>'+[0,1].map(t=>'<label>'+D(15+t)+' '+(edit?'<select id="result'+t+'" onchange="markResultDirty()">'+resultCodes.map((c,i)=>'<option value="'+c+'" '+(c===(ds.results?.[t]||'')?'selected':'')+'>'+labels[i+1]+'</option>').join('')+'</select>':resultBadge(ds,t))+'</label>').join('')+(edit?'<button class="primary" disabled id="saveResult" onclick="saveResults()">'+labels[5]+'</button>':'')+'</section>'
+}
+function markResultDirty(){$('saveResult').disabled=false;$('saveResult').closest('.battleResults').classList.add('dirty')}
+async function saveResults(){
+ if(pending||!canManageDesert()||editing||ds.phase!==2||!$('result0'))return
+ const prev=ds.results, target=ds
+ target.results=[$('result0').value,$('result1').value]
+ if(!await saveWeeks())target.results=prev
+ dsRender()
+}
 function weekList(){
  const keys=Object.keys(weeks).sort().reverse()
  $('stats').innerHTML=''
@@ -2892,13 +2927,13 @@ function weekList(){
  const item=weeks[key],d=item.ds
  return '<button class="weekRow" onclick="selectWeek(\''+key+'\')"><strong>'+weekTitle(key)+deadlineView(d)+'</strong>'+d.groups.map((g,t)=>{
  const ids=data.map((m,i)=>i+1).filter(id=>d.apps[id]===t&&!barred(id,key))
- return '<span>'+D(15+t)+' · vs. '+item.rivals[t]+allianceSummary(item,t)+(matchTimes[key]?.[t]?'<b class="weekKickoff">'+battleLabels()[0]+'</b>'+matchSchedule(key,t):'')+'<small>'+(open?D(17)+' '+ids.length:D(24)+' '+(d.selection?Math.min(20,d.selection.order[t].length):g.slice(0,12).flat().filter(Boolean).length)+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?signupStats(ids):'')+'</span>'
+ return '<span>'+D(15+t)+resultBadge(d,t)+' · vs. '+item.rivals[t]+allianceSummary(item,t)+(matchTimes[key]?.[t]?'<b class="weekKickoff">'+battleLabels()[0]+'</b>'+matchSchedule(key,t):'')+'<small>'+(open?D(17)+' '+ids.length:D(24)+' '+(d.selection?Math.min(20,d.selection.order[t].length):g.slice(0,12).flat().filter(Boolean).length)+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?signupStats(ids):'')+'</span>'
  }).join('')+'<b>'+W(open?5:4)+' →</b></button>'
  }).join('')
  }).join('')+'<p class="dsNote">'+(dsFailed?D(37):W(10))+'</p>'
 }
 const lateText=()=>[
- '미신청자 추가|신청 마감과 기존 배치를 유지합니다. 정원이 차면 대기로 추가하세요.|현재 배치 편집 내용도 먼저 저장합니다.|추가 완료',
+ '미신청자 추가|기존 배치는 유지됩니다. 정원이 차면 대기로 추가하세요.|현재 배치 편집 내용도 먼저 저장합니다.|추가 완료',
  'Add unregistered member|Registration stays closed. Existing assignments stay in place. Use the waiting list if full.|Save current lineup edits first.|Member added',
  '添加未报名成员|报名保持关闭，保留现有布阵。满员时请加入候补。|先保存当前布阵。|已添加',
  'เพิ่มผู้ที่ไม่ได้สมัคร|คงการปิดรับสมัครและตำแหน่งเดิม หากเต็มให้เพิ่มในรายชื่อรอ|บันทึกการจัดทีมก่อน|เพิ่มแล้ว',
@@ -2906,11 +2941,11 @@ const lateText=()=>[
  'Adicionar não inscrito|Inscrições fechadas e posições mantidas. Se lotado, use a lista de espera.|Salvar alterações atuais primeiro.|Membro adicionado',
  '新增未報名成員|報名維持關閉，保留現有佈陣。額滿時請加入候補。|先儲存目前佈陣。|已新增'
 ][language].split('|')
-const lateAllowed=()=>canManageDesert()&&!ds.finished&&!ds.legacy&&(ds.phase===0?expired(ds):!!ds.selection)
+const lateAllowed=()=>canManageDesert()&&!ds.finished&&!ds.legacy&&(ds.phase===0||!!ds.selection)
 function latePanel(){
  if(!lateAllowed()||selectionDraft)return ''
  const l=lateText(),people=data.filter(m=>m&&ds.apps[m.id]==null&&!bans(week).includes(m.id)&&!ds.groups.flat(2).includes(m.id)).sort((a,b)=>b.t-a.t||a.id-b.id)
- return '<details class="lateAdd"><summary>'+l[0]+'</summary><p>'+l[1]+'</p><div class="manualPick"><select id="lateTeam" onchange="lateOptions()">'+[0,1].map(t=>'<option value="'+t+'" '+(t===team?'selected':'')+'>'+D(15+t)+'</option>').join('')+'</select><select id="lateMember" aria-label="'+manualWords()[1]+'" onchange="lateOptions()"><option value="">'+manualWords()[1]+'</option>'+people.map(m=>'<option value="'+m.id+'">'+escapeTeam(m.n)+' · '+fmt(m.t)+'</option>').join('')+'</select><select id="lateSlot" aria-label="'+lateText()[0]+'" hidden></select><button id="lateSubmit" class="primary" onclick="submitLate()" disabled>'+l[0]+'</button></div></details>'
+ return '<details class="lateAdd"><summary>＋ '+l[0]+'</summary><p>'+(ds.phase===0?D(17):l[1])+'</p><div class="manualPick"><select id="lateTeam" onchange="lateOptions()">'+[0,1].map(t=>'<option value="'+t+'" '+(t===team?'selected':'')+'>'+D(15+t)+'</option>').join('')+'</select><select id="lateMember" aria-label="'+manualWords()[1]+'" onchange="lateOptions()"><option value="">'+manualWords()[1]+'</option>'+people.map(m=>'<option value="'+m.id+'">'+escapeTeam(m.n)+' · '+fmt(m.t)+'</option>').join('')+'</select><select id="lateSlot" aria-label="'+lateText()[0]+'" hidden></select><button id="lateSubmit" class="primary" onclick="submitLate()" disabled>'+l[0]+'</button></div></details>'
 }
 function lateOptions(){
  const t=+$('lateTeam').value,slot=$('lateSlot')
@@ -3199,7 +3234,7 @@ function dsRender(){
  const stats=desert===1||desert===5||ds.phase===0?[[D(18),barred(selfId)?A(5):my==null?D(19):D(15+my)],[D(15),count(0)],[D(16),count(1)]]:[[D(24),g.slice(0,12).flat().filter(Boolean).length],[D(14),g[12].filter(Boolean).length],[D(29),mine]]
  $('stats').innerHTML=stats.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
  if(desert===5){$('desert').innerHTML=weekNav()+latePanel()+selectionPanel();return}
- let out=weekNav()+([1,2].includes(desert)?latePanel():'')+(desert===1&&ds.phase===0?'<div class="signupCutoff">'+deadlineView(ds,true)+'</div>':deadlineView(ds,true))+(desert===1?'':opponentPanel())
+ let out=weekNav()+resultPanel()+([1,2].includes(desert)?latePanel():'')+(desert===1&&ds.phase===0?'<div class="signupCutoff">'+deadlineView(ds,true)+'</div>':deadlineView(ds,true))+(desert===1?'':opponentPanel())
  if(desert===4&&canManageDesert()&&ds.phase===2){$('desert').innerHTML=out+attendance();return}
  if(barred(selfId))out+='<p class="penalty">'+A(6)+'</p>'
  if(canManageDesert()&&ds.phase!==2&&bans(week).length)out+='<p class="penalty">'+A(5)+' · '+bans(week).map(who).join(', ')+'</p>'

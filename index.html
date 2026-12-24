@@ -460,6 +460,12 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .battleResults .matchResult,.weekRow .matchResult{display:inline-block;padding:3px 9px;font-size:13px;font-weight:700;background:#eeedf3;color:#514e63;border-radius:12px;white-space:nowrap}
 .matchResult.resW.resW{background:#d9f6ea;color:#086346}.matchResult.resL.resL{background:#ffe5ea;color:#a22240}.matchResult.resD.resD{background:#e6e0ff;color:#52329a}
 @media(max-width:600px){.battleResults>*{width:100%}.battleResults label{display:flex;align-items:center;justify-content:space-between}}
+
+.scoreTeam{flex:1 1 275px;min-width:0}.scoreTeam>label{display:flex;align-items:center;justify-content:space-between;gap:6px;overflow-wrap:anywhere}
+.scoreFields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.battleResults .scoreFields label{display:block;min-width:0;font-size:13px;color:#534d69}
+.scoreFields input{box-sizing:border-box;width:100%;min-width:0;margin-top:4px;font-size:16px;font-variant-numeric:tabular-nums}
+.weekRow .scoreLine,.battleResults .scoreLine{display:block;margin:6px 0;color:#50436e;font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -2910,17 +2916,44 @@ function resultBadge(d,t){
  const code=d.results?.[t]||''
  return ' <span class="matchResult res'+code+'">'+resultWords()[1+resultCodes.indexOf(code)]+'</span>'
 }
+const opponentScoreLabel=()=>['상대 연맹','Opponent','对方联盟','ฝ่ายตรงข้าม','Đối thủ','Adversário','對方聯盟'][language]
+function scoreLine(d,t){
+ const pair=d.scores?.[t]
+ if(!pair||d.phase!==2)return ''
+ return '<small class="scoreLine">TIKI <b>'+pair[0].toLocaleString('en-US')+'</b> · '+opponentScoreLabel()+' <b>'+pair[1].toLocaleString('en-US')+'</b></small>'
+}
 function resultPanel(){
  if(ds.phase!==2)return ''
  const labels=resultWords(),edit=canManageDesert()&&!editing&&desert===2
- return '<section class="battleResults"><strong>'+labels[0]+'</strong>'+[0,1].map(t=>'<label>'+D(15+t)+' '+(edit?'<select id="result'+t+'" onchange="markResultDirty()">'+resultCodes.map((c,i)=>'<option value="'+c+'" '+(c===(ds.results?.[t]||'')?'selected':'')+'>'+labels[i+1]+'</option>').join('')+'</select>':resultBadge(ds,t))+'</label>').join('')+(edit?'<button class="primary" disabled id="saveResult" onclick="saveResults()">'+labels[5]+'</button>':'')+'</section>'
+ return '<section class="battleResults"><strong>'+labels[0]+'</strong>'+[0,1].map(t=>{
+  const title=D(15+t)+' · '+(rivals[t]||opponentScoreLabel())
+  if(!edit)return '<div>'+title+resultBadge(ds,t)+scoreLine(ds,t)+'</div>'
+  return '<div class="scoreTeam"><label>'+title+'<select id="result'+t+'" onchange="markResultDirty()">'+resultCodes.map((c,i)=>'<option value="'+c+'" '+(c===(ds.results?.[t]||'')?'selected':'')+'>'+labels[i+1]+'</option>').join('')+'</select></label><div class="scoreFields">'+['TIKI',opponentScoreLabel()].map((name,i)=>'<label>'+name+'<input id="score'+t+i+'" type="text" inputmode="numeric" placeholder="—" pattern="[0-9]{1,15}" value="'+(ds.scores?.[t]?.[i]??'')+'" oninput="scoreChanged('+t+')"></label>').join('')+'</div></div>'
+ }).join('')+(edit?'<button class="primary" disabled id="saveResult" onclick="saveResults()">'+labels[5]+'</button>':'')+'</section>'
+}
+function scoreInputs(t){return [0,1].map(i=>$('score'+t+i))}
+function scoreChanged(t){
+ markResultDirty()
+ const fields=scoreInputs(t)
+ fields.forEach(el=>{if(/^\d{1,3}(,\d{3})+$/.test(el.value))el.value=el.value.replaceAll(',','')})
+ if(fields.every(el=>el.value&&el.validity.valid)){
+  const [a,b]=fields.map(el=>Number(el.value))
+  $('result'+t).value=a===b?'D':a>b?'W':'L'
+ }
 }
 function markResultDirty(){$('saveResult').disabled=false;$('saveResult').closest('.battleResults').classList.add('dirty')}
 async function saveResults(){
  if(pending||!canManageDesert()||editing||ds.phase!==2||!$('result0'))return
- const prev=ds.results, target=ds
+ const scores=[]
+ for(const t of [0,1]){
+  const fields=scoreInputs(t),any=fields.some(el=>el.value!=='')
+  for(const el of fields){el.required=any;if(!el.reportValidity())return}
+  scores.push(any?fields.map(el=>Number(el.value)):null)
+ }
+ const prev=ds.results, previousScores=ds.scores, target=ds
+ target.scores=scores
  target.results=[$('result0').value,$('result1').value]
- if(!await saveWeeks())target.results=prev
+ if(!await saveWeeks()){target.results=prev;target.scores=previousScores}
  dsRender()
 }
 function weekList(){
@@ -2937,7 +2970,7 @@ function weekList(){
  const item=weeks[key],d=item.ds
  return '<button class="weekRow" onclick="selectWeek(\''+key+'\')"><strong>'+weekTitle(key)+deadlineView(d)+'</strong>'+d.groups.map((g,t)=>{
  const ids=data.map((m,i)=>i+1).filter(id=>d.apps[id]===t&&!barred(id,key))
- return '<span>'+D(15+t)+resultBadge(d,t)+' · vs. '+item.rivals[t]+allianceSummary(item,t)+(matchTimes[key]?.[t]?'<b class="weekKickoff">'+battleLabels()[0]+'</b>'+matchSchedule(key,t):'')+'<small>'+(open?D(17)+' '+ids.length:D(24)+' '+(d.selection?Math.min(20,d.selection.order[t].length):g.slice(0,12).flat().filter(Boolean).length)+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?signupStats(ids):'')+'</span>'
+ return '<span>'+D(15+t)+resultBadge(d,t)+' · vs. '+item.rivals[t]+scoreLine(d,t)+allianceSummary(item,t)+(matchTimes[key]?.[t]?'<b class="weekKickoff">'+battleLabels()[0]+'</b>'+matchSchedule(key,t):'')+'<small>'+(open?D(17)+' '+ids.length:D(24)+' '+(d.selection?Math.min(20,d.selection.order[t].length):g.slice(0,12).flat().filter(Boolean).length)+' · '+D(14)+' '+g[12].filter(Boolean).length)+'</small>'+(open?signupStats(ids):'')+'</span>'
  }).join('')+'<b>'+W(open?5:4)+' →</b></button>'
  }).join('')
  }).join('')+'<p class="dsNote">'+(dsFailed?D(37):W(10))+'</p>'

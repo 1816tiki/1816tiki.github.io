@@ -2339,7 +2339,8 @@ const excText=()=>[
  ['Isentar de penalidade','Bloqueio na próxima inscrição','Marque as ausências primeiro. A isenção mantém o registro e permite a próxima inscrição.'],
  ['免除處罰','限制下次報名','先勾選缺席，再選擇免罰。缺席紀錄保留，可報名下一場。']
 ][language]
-function saveAttendance(){
+async function saveAttendance(){
+ if(document.querySelector('.battleResults.dirty')&&!await saveResults())return
  const checked=cls=>Array.from($('desert').querySelectorAll('.attLine .'+cls+':checked'),el=>Number(el.value))
  recordAbsences(checked('absentFlag'),checked('exemptFlag'),checked('playedFlag'))
 }
@@ -2924,7 +2925,7 @@ function scoreLine(d,t){
 }
 function resultPanel(){
  if(ds.phase!==2)return ''
- const labels=resultWords(),edit=canManageDesert()&&!editing&&desert===2
+ const labels=resultWords(),edit=canManageDesert()&&!editing&&desert===4
  return '<section class="battleResults"><strong>'+labels[0]+'</strong>'+[0,1].map(t=>{
   const title=D(15+t)+' · '+(rivals[t]||opponentScoreLabel())
   if(!edit)return '<div>'+title+resultBadge(ds,t)+scoreLine(ds,t)+'</div>'
@@ -2943,7 +2944,7 @@ function scoreChanged(t){
 }
 function markResultDirty(){$('saveResult').disabled=false;$('saveResult').closest('.battleResults').classList.add('dirty')}
 async function saveResults(){
- if(pending||!canManageDesert()||editing||ds.phase!==2||!$('result0'))return
+ if(desert!==4||pending||!canManageDesert()||editing||ds.phase!==2||!$('result0'))return
  const scores=[]
  for(const t of [0,1]){
   const fields=scoreInputs(t),any=fields.some(el=>el.value!=='')
@@ -2953,8 +2954,10 @@ async function saveResults(){
  const prev=ds.results, previousScores=ds.scores, target=ds
  target.scores=scores
  target.results=[$('result0').value,$('result1').value]
- if(!await saveWeeks()){target.results=prev;target.scores=previousScores}
- dsRender()
+ if(!await saveWeeks()){target.results=prev;target.scores=previousScores;return false}
+ $('saveResult').disabled=true
+ $('saveResult').closest('.battleResults').classList.remove('dirty')
+ return true
 }
 function weekList(){
  const keys=Object.keys(weeks).sort().reverse()
@@ -3272,8 +3275,8 @@ function dsRender(){
  const stats=desert===1||desert===5||ds.phase===0?[[D(18),barred(selfId)?A(5):my==null?D(19):D(15+my)],[D(15),count(0)],[D(16),count(1)]]:[[D(24),g.slice(0,12).flat().filter(Boolean).length],[D(14),g[12].filter(Boolean).length],[D(29),mine]]
  $('stats').innerHTML=stats.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
  if(desert===5){$('desert').innerHTML=weekNav()+latePanel()+selectionPanel();return}
- let out=weekNav()+resultPanel()+([1,2].includes(desert)?latePanel():'')+(desert===1&&ds.phase===0?'<div class="signupCutoff">'+deadlineView(ds,true)+'</div>':deadlineView(ds,true))+(desert===1?'':opponentPanel())
- if(desert===4&&canManageDesert()&&ds.phase===2){$('desert').innerHTML=out+attendance();return}
+ let out=weekNav()+([1,2].includes(desert)?latePanel():'')+(desert===1&&ds.phase===0?'<div class="signupCutoff">'+deadlineView(ds,true)+'</div>':deadlineView(ds,true))+(desert===1?'':opponentPanel())
+ if(desert===4&&canManageDesert()&&ds.phase===2){$('desert').innerHTML=out+resultPanel()+attendance();return}
  if(barred(selfId))out+='<p class="penalty">'+A(6)+'</p>'
  if(canManageDesert()&&ds.phase!==2&&bans(week).length)out+='<p class="penalty">'+A(5)+' · '+bans(week).map(who).join(', ')+'</p>'
  if(canManageDesert()&&ds.finished)out+='<p class="penalty">'+A(1)+' · '+(ds.absent.map(id=>who(id)+(ds.exempt?.includes(id)?' ('+excText()[0]+')':'')).join(', ')||A(11))+'</p>'

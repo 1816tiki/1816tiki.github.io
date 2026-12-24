@@ -2148,14 +2148,20 @@ function rotationStats(){
  for(const r of totals)r.rate=r.eligible?r.played/r.eligible:mean
  return stats
 }
+function reservedSubs(d){
+ return new Set([...(d.lateAdds||[]).filter(x=>!x.cancelled).map(x=>x.id),...(d.selection?.manual||[])].filter(id=>d.apps[id]!=null))
+}
+const subOnly=id=>!!id&&(ds.apps[id]==null||reservedSubs(ds).has(id))
+const subLabel=()=>D(14)+' 🔒'
 function recommendTeams(){
  const stats=rotationStats(),power=(a,b)=>(dsPeople[b-1]?.t||0)-(dsPeople[a-1]?.t||0)||a-b
  return [0,1].map(t=>{
-  const ids=appIds(t).sort(power)
-  return ids.slice(0,10).concat(ids.slice(10).sort((a,b)=>{
+  const all=appIds(t).sort(power),fixed=all.filter(subOnly),ids=all.filter(id=>!subOnly(id))
+  const ranked=ids.slice(0,10).concat(ids.slice(10).sort((a,b)=>{
    const x=stats[a],y=stats[b]
    return y.miss-x.miss||x.rate-y.rate||x.last-y.last||power(a,b)
   }))
+  return packPicks([ranked.slice(0,20),fixed.concat(ranked.slice(20,30-fixed.length)),ranked.slice(30-fixed.length)])
  })
 }
 function resetSelection(){
@@ -2166,7 +2172,7 @@ function resetSelection(){
 function selectSwap(id){
  if(!pickAllowed()||pending||!selectionDraft)return
  const list=selectionDraft[team],i=list.indexOf(id),j=list.indexOf(swapId)
- if(i<10)return
+ if(i<10||subOnly(id)||subOnly(swapId))return
  if(j<10)swapId=id
  else{[list[i],list[j]]=[list[j],list[i]];swapId=0}
  dsRender()
@@ -2201,11 +2207,14 @@ function manualPanel(){
  return '<div class="manualPick"><b>'+l[0]+' / '+lateText()[0]+' · '+D(15+team)+'</b><select id="manualMember" aria-label="'+l[1]+'" onchange="manualOptions()"><option value="">'+l[1]+'</option>'+options+'</select><select id="manualRole" aria-label="'+l[0]+'" onchange="manualOptions()">'+roles.map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</select><select id="manualOut" aria-label="'+l[3]+'" hidden onchange="manualOptions(true)"></select><button id="manualApply" class="primary" disabled onclick="manualApply()">'+l[4]+'</button></div>'
 }
 function manualOptions(keep=false){
- const id=+$('manualMember').value,k=+$('manualRole').value,out=$('manualOut'),l=manualWords()
+ const id=+$('manualMember').value,role=$('manualRole'),out=$('manualOut'),l=manualWords()
+ role.disabled=subOnly(id)
+ if(role.disabled)role.value='1'
+ const k=+role.value
  const parts=pickParts(selectionDraft[team]),from=parts.findIndex(g=>g.includes(id))
  const full=!!id&&k!==from&&parts[k].length>=[20,10,Infinity][k]
  out.hidden=!full
- if(!keep)out.innerHTML=full?'<option value="">'+l[3]+'</option>'+parts[k].map(n=>'<option value="'+n+'">'+escapeTeam(who(n))+' · '+fmt(dsPeople[n-1].t)+'</option>').join(''):''
+ if(!keep)out.innerHTML=full?'<option value="">'+l[3]+'</option>'+parts[k].filter(n=>!subOnly(n)).map(n=>'<option value="'+n+'">'+escapeTeam(who(n))+' · '+fmt(dsPeople[n-1].t)+'</option>').join(''):''
  $('manualApply').disabled=!id||from===k||(k===2&&from<0)||(full&&!out.value)
 }
 function manualApply(){
@@ -2213,7 +2222,7 @@ function manualApply(){
  const id=+$('manualMember').value,k=+$('manualRole').value,out=+$('manualOut').value
  if(!data[id-1]||barred(id)||selectionDraft[1-team].includes(id)||![0,1,2].includes(k))return
  const parts=pickParts(selectionDraft[team]),from=parts.findIndex(g=>g.includes(id))
- if(from===k||from<0&&k===2)return
+ if(from===k||from<0&&k===2||subOnly(id)&&k!==1||subOnly(out))return
  if(from>=0)parts[from].splice(parts[from].indexOf(id),1)
  if(parts[k].length>=[20,10,Infinity][k]){
   const j=parts[k].indexOf(out)
@@ -2247,9 +2256,9 @@ function selectionPanel(){
  const ids=raw.filter(Boolean)
  const start=k*10
  return '<article><h3>'+[l[2],l[3],A(13),l[4]][k]+' · '+ids.length+(k<3?' / 10':'')+'</h3>'+ids.map((id,i)=>{
-  const r=stats?.[id],can=editable&&k!==0
+  const r=stats?.[id],can=editable&&k!==0&&!subOnly(id)
   const log=r?'<details><summary>'+l[8]+' '+r.miss+' · '+l[9]+' '+r.played+'/'+r.applied+'</summary>'+r.history.map(([key,t,code])=>'<small>'+weekTitle(key)+' · '+D(15+t)+' · '+(code<0?A(1):l[code])+'</small>').join('')+(r.applied?'':'—')+'</details>':''
-  return '<div class="pickPerson '+(id===selfId?'own':'')+'"><button '+(can?'onclick="selectSwap('+id+')" aria-pressed="'+(swapId===id)+'"':'disabled')+'>'+signupPerson(id,start+i)+'</button>'+(ds.selection?.manual?.includes(id)?'<small>'+manualWords()[0]+'</small>':'')+(editable&&ds.apps[id]==null?'<button class="undoAdded" onclick="undoAdded('+id+')">'+manualWords()[5]+'</button>':'')+log+'</div>'
+  return '<div class="pickPerson '+(id===selfId?'own':'')+'"><button '+(can?'onclick="selectSwap('+id+')" aria-pressed="'+(swapId===id)+'"':'disabled')+'>'+signupPerson(id,start+i)+'</button>'+(subOnly(id)?'<small>'+subLabel()+'</small>':'')+(editable&&ds.apps[id]==null?'<button class="undoAdded" onclick="undoAdded('+id+')">'+manualWords()[5]+'</button>':'')+log+'</div>'
  }).join('')+'</article>'
  }).join('')+'</div>'
  if(editable)out+='<div class="row attFooter"><button onclick="openDesert(1)">'+T(10)+'</button><button class="primary" id="pickConfirm" onclick="confirmSelection()">'+l[5]+'</button></div>'
@@ -2276,7 +2285,7 @@ async function confirmSelection(){
  const changed=JSON.stringify(order)!==JSON.stringify(auto)
  const reason=changed?prompt(l[15])?.trim().slice(0,160):''
  if(changed&&!reason)return
- const manual=(ds.selection?.manual||[]).filter(id=>order.flat().includes(id))
+ const manual=[...reservedSubs(ds)].filter(id=>order.flat().includes(id))
  order.forEach((list,t)=>list.filter(Boolean).forEach(id=>{
   if(ds.apps[id]==null){ds.apps[id]=t;manual.push(id)}
  }))
@@ -2383,6 +2392,7 @@ function changePhase(next){
  if(next===2&&ds.selection&&ds.selection.order.some((list,t)=>list.slice(0,20).some(id=>id&&!ds.groups[t].slice(0,12).flat().includes(id))))return alert(pickCopy()[14])
  if(next===0){
  if(ds.legacy||!confirm(P(7)))return
+ ds.lateAdds=[...(ds.lateAdds||[]),...(ds.selection?.manual||[]).filter(id=>!ds.lateAdds?.some(x=>x.id===id&&!x.cancelled)).map(id=>({id,slot:12,team:ds.apps[id]}))]
  delete ds.selection;delete ds.pins;delete ds.buildingPins;delete ds.deadline;ds.groups.forEach(g=>g.forEach(r=>r.fill(0)))
  }
  if(next===2&&(!ds.groups.flat(2).some(Boolean)||!confirm(P(6)+'?')))return
@@ -2945,27 +2955,22 @@ const lateAllowed=()=>canManageDesert()&&!ds.finished&&!ds.legacy&&(ds.phase===0
 function latePanel(){
  if(!lateAllowed()||selectionDraft)return ''
  const l=lateText(),people=data.filter(m=>m&&ds.apps[m.id]==null&&!bans(week).includes(m.id)&&!ds.groups.flat(2).includes(m.id)).sort((a,b)=>b.t-a.t||a.id-b.id)
- return '<details class="lateAdd"><summary>＋ '+l[0]+'</summary><p>'+(ds.phase===0?D(17):l[1])+'</p><div class="manualPick"><select id="lateTeam" onchange="lateOptions()">'+[0,1].map(t=>'<option value="'+t+'" '+(t===team?'selected':'')+'>'+D(15+t)+'</option>').join('')+'</select><select id="lateMember" aria-label="'+manualWords()[1]+'" onchange="lateOptions()"><option value="">'+manualWords()[1]+'</option>'+people.map(m=>'<option value="'+m.id+'">'+escapeTeam(m.n)+' · '+fmt(m.t)+'</option>').join('')+'</select><select id="lateSlot" aria-label="'+lateText()[0]+'" hidden></select><button id="lateSubmit" class="primary" onclick="submitLate()" disabled>'+l[0]+'</button></div></details>'
+ return '<details class="lateAdd"><summary>＋ '+l[0]+'</summary><p>'+subLabel()+'</p><div class="manualPick"><select id="lateTeam" onchange="lateOptions()">'+[0,1].map(t=>'<option value="'+t+'" '+(t===team?'selected':'')+'>'+D(15+t)+'</option>').join('')+'</select><select id="lateMember" aria-label="'+manualWords()[1]+'" onchange="lateOptions()"><option value="">'+manualWords()[1]+'</option>'+people.map(m=>'<option value="'+m.id+'">'+escapeTeam(m.n)+' · '+fmt(m.t)+'</option>').join('')+'</select><select id="lateSlot" aria-label="'+lateText()[0]+'" hidden></select><button id="lateSubmit" class="primary" onclick="submitLate()" disabled>'+l[0]+'</button></div></details>'
 }
 function lateOptions(){
  const t=+$('lateTeam').value,slot=$('lateSlot')
  $('lateSubmit').disabled=!$('lateMember').value
- slot.hidden=ds.phase===0
- if(slot.hidden)return
- const [n,s]=pickCounts(ds.selection.order[t])
- const prev=slot.value
- slot.replaceChildren(new Option(pickCopy()[4]+' · '+D(24)+' '+n+'/20 · '+D(14)+' '+s+'/10',-1))
- ds.groups[t].forEach((r,k)=>{
-  if(!r.includes(0)||ds.buildingPins?.includes(t*13+k)||(k===12?s>=10:n>=20))return
-  slot.add(new Option(k===12?D(14)+' · '+s+'/10':D(24)+' · '+D(k+2),k))
- })
- if(prev&&[...slot.options].some(x=>x.value===prev))slot.value=prev
+ const count=ds.phase===0?appIds(t).filter(subOnly).length:pickCounts(ds.selection.order[t])[1]
+ slot.hidden=false;slot.disabled=true
+ slot.replaceChildren(new Option(subLabel()+' · '+count+'/10'+(ds.buildingPins?.includes(t*13+12)?' 📌':''),12))
+ if(count>=10||ds.buildingPins?.includes(t*13+12))$('lateSubmit').disabled=true
 }
 async function submitLate(){
  if(pending||!lateAllowed()||!$('lateMember'))return
- const id=+$('lateMember').value,t=+$('lateTeam').value,slot=ds.phase===0?-1:+$('lateSlot').value
+ const id=+$('lateMember').value,t=+$('lateTeam').value,slot=12
  if(!id||ds.apps[id]!=null||!data[id-1])return
- const label=ds.phase===0?D(17):$('lateSlot').selectedOptions[0].text
+ if($('lateSubmit').disabled)return
+ const label=subLabel()
  const l=lateText()
  if(!confirm(l[0]+' · '+who(id)+'\n'+D(15+t)+' · '+label+(lineupChanged()?'\n'+l[2]:'')))return
  const wasEditing=editing
@@ -3252,7 +3257,7 @@ function dsRender(){
  out+='<div class="dsGrid battleCards">'+[0,1].map(t=>`<article class="dsCard"><div class="row"><h2>${D(15+t)}</h2><b>vs. ${rivals[t]}</b></div><h3 class="kickoffLabel">${labels[0]}</h3>${matchSchedule(week,t)||'<p>'+labels[2]+'</p>'}${barred(selfId)?'<p>'+A(5)+'</p>':ds.phase===0&&!expired(ds)?`<button class="${my===t?'':'primary'}" onclick="applyTeam(${my===t?-1:t})">${my===t?D(21):my==null?D(20):D(23)+' → '+D(15+t)}</button>`:'<p>'+P(5)+'</p>'}</article>`).join('')+'</div>'
   if(ds.phase===0)out+='<p class="dsNote">'+pickCopy()[11]+'</p>'
   out+='<h2 class="battleHeading rivalTitle">'+rivalTitle+'</h2>'+opponentPanel()
-  out+='<h2 class="battleHeading applicantsTitle">'+labels[1]+'</h2><div class="dsGrid applicantCards">'+[0,1].map(t=>`<article class="dsCard"><h3>${D(15+t)} <span>${D(17)} · ${count(t)}</span></h3>${signupStats(appIds(t))}${appIds(t).map((id,i)=>'<div class="dsName signupRow '+(id===selfId?'own':'')+'">'+signupPerson(id,i)+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
+  out+='<h2 class="battleHeading applicantsTitle">'+labels[1]+'</h2><div class="dsGrid applicantCards">'+[0,1].map(t=>`<article class="dsCard"><h3>${D(15+t)} <span>${D(17)} · ${count(t)}</span></h3>${signupStats(appIds(t))}${appIds(t).map((id,i)=>'<div class="dsName signupRow '+(id===selfId?'own':'')+'">'+signupPerson(id,i)+(subOnly(id)?'<small>'+subLabel()+'</small>':'')+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
  }else{
  out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="moveFrom=null;team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}${matchSchedule(week,t)}</button>`).join('')+ (!canManageDesert()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+A(3)+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':editing?'<button class="end" onclick="leaveLineup()">'+T(10)+'</button><button class="primary" id="lineSave" onclick="storeLineup()">'+N(5)+'</button>':'<button class="end" onclick="beginLineup()">'+D(25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'
  const waiting=lineupIds().filter(id=>!ds.groups.flat(2).includes(id)).sort((a,b)=>(dsPeople[b-1].t||0)-(dsPeople[a-1].t||0))

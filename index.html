@@ -455,7 +455,13 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .lateAdd{margin:14px 0;padding:12px 16px;border-radius:12px;border:1px solid #d7cef8;background:#faf9ff}.lateAdd summary{font-weight:700;cursor:pointer;color:#5625bf}.lateAdd p{font-size:14px;color:#534d69}.lateAdd .manualPick{padding:0;background:none;margin-bottom:4px}#lateMember{flex:1 1 190px}
 @media(max-width:580px){#lateMember{flex:auto}}
 
-.battleResults{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding:14px 16px;background:#f6f4ff;border-radius:12px;margin:14px 0}
+.battleResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;background:#f6f4ff;border:1px solid #e7e1fa;border-radius:14px;margin:14px 0}
+.scoreHeader{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;color:#35275c;line-height:1.4}
+#scoreStatus{font-size:13px;color:#246848;font-weight:600}
+#saveResult{grid-column:1/-1;justify-self:end}
+.scoreTeam{background:white;border:1px solid #e5e0f2;border-radius:10px;padding:14px;box-sizing:border-box;font-size:15px}
+.scoreTeam select{max-width:52%;min-width:0}
+@media(max-width:760px){.battleResults{grid-template-columns:minmax(0,1fr);padding:12px;gap:10px}.scoreTeam{padding:10px}#saveResult{width:100%}}
 .battleResults label{font-weight:600}.battleResults select{margin-left:5px}
 .battleResults .matchResult,.weekRow .matchResult{display:inline-block;padding:3px 9px;font-size:13px;font-weight:700;background:#eeedf3;color:#514e63;border-radius:12px;white-space:nowrap}
 .matchResult.resW.resW{background:#d9f6ea;color:#086346}.matchResult.resL.resL{background:#ffe5ea;color:#a22240}.matchResult.resD.resD{background:#e6e0ff;color:#52329a}
@@ -2923,10 +2929,11 @@ function scoreLine(d,t){
  if(!pair||d.phase!==2)return ''
  return '<small class="scoreLine">TIKI <b>'+pair[0].toLocaleString('en-US')+'</b> · '+opponentScoreLabel()+' <b>'+pair[1].toLocaleString('en-US')+'</b></small>'
 }
+const resultTabName=()=>['결과 입력','Enter results','录入结果','บันทึกผล','Nhập kết quả','Inserir resultados','輸入結果'][language]
 function resultPanel(){
  if(ds.phase!==2)return ''
  const labels=resultWords(),edit=canManageDesert()&&!editing&&desert===4
- return '<section class="battleResults"><strong>'+labels[0]+'</strong>'+[0,1].map(t=>{
+ return '<section class="battleResults"><div class="scoreHeader"><span>'+labels[0]+'</span><span role="status" id="scoreStatus"></span></div>'+[0,1].map(t=>{
   const title=D(15+t)+' · '+(rivals[t]||opponentScoreLabel())
   if(!edit)return '<div>'+title+resultBadge(ds,t)+scoreLine(ds,t)+'</div>'
   return '<div class="scoreTeam"><label>'+title+'<select id="result'+t+'" onchange="markResultDirty()">'+resultCodes.map((c,i)=>'<option value="'+c+'" '+(c===(ds.results?.[t]||'')?'selected':'')+'>'+labels[i+1]+'</option>').join('')+'</select></label><div class="scoreFields">'+['TIKI',opponentScoreLabel()].map((name,i)=>'<label>'+name+'<input id="score'+t+i+'" type="text" inputmode="numeric" placeholder="—" pattern="[0-9]{1,15}" value="'+(ds.scores?.[t]?.[i]??'')+'" oninput="scoreChanged('+t+')"></label>').join('')+'</div></div>'
@@ -2942,7 +2949,7 @@ function scoreChanged(t){
   $('result'+t).value=a===b?'D':a>b?'W':'L'
  }
 }
-function markResultDirty(){$('saveResult').disabled=false;$('saveResult').closest('.battleResults').classList.add('dirty')}
+function markResultDirty(){$('scoreStatus').textContent='';$('saveResult').disabled=false;$('saveResult').closest('.battleResults').classList.add('dirty')}
 async function saveResults(){
  if(desert!==4||pending||!canManageDesert()||editing||ds.phase!==2||!$('result0'))return
  const scores=[]
@@ -2951,10 +2958,17 @@ async function saveResults(){
   for(const el of fields){el.required=any;if(!el.reportValidity())return}
   scores.push(any?fields.map(el=>Number(el.value)):null)
  }
+ const ask=['전투 결과를 저장할까요?','Save battle results?','保存战斗结果？','บันทึกผลการรบหรือไม่','Lưu kết quả trận đấu?','Salvar resultados da batalha?','儲存戰鬥結果？'][language]
+ const summary=scores.map((pair,t)=>{
+  const opponent=$('result'+t).parentElement.firstChild.textContent
+  return opponent+' · '+$('result'+t).selectedOptions[0].text+(pair?'\nTIKI '+pair[0].toLocaleString('en-US')+' · '+opponentScoreLabel()+' '+pair[1].toLocaleString('en-US'):'\n'+resultWords()[1]+' (— / —)')
+ })
+ if(!confirm([ask,weekTitle(week),...summary].join('\n\n')))return false
  const prev=ds.results, previousScores=ds.scores, target=ds
  target.scores=scores
  target.results=[$('result0').value,$('result1').value]
  if(!await saveWeeks()){target.results=prev;target.scores=previousScores;return false}
+ $('scoreStatus').textContent='✓ '+['저장 완료','Saved','已保存','บันทึกแล้ว','Đã lưu','Salvo','已儲存'][language]
  $('saveResult').disabled=true
  $('saveResult').closest('.battleResults').classList.remove('dirty')
  return true
@@ -3027,7 +3041,7 @@ async function submitLate(){
 
 function weekNav(){
  const tabs=ds.phase===0?[3,1,...(expired(ds)&&canManageDesert()?[5]:[])]:[3,1,...(ds.selection?[5]:[]),2,...(canManageDesert()&&ds.phase===2?[4]:[])]
- return '<div class="row weekNav"><button onclick="showWeeks()">← '+W(1)+'</button><h2>'+weekTitle(week)+'</h2><i class="r4">'+(ds.finished?A(10):ds.phase===0&&expired(ds)?P(5):P(ds.phase))+'</i><div class="row end">'+tabs.map(n=>'<button class="'+(desert===n?'primary':'')+'" onclick="openDesert('+n+')">'+(n===5?pickCopy()[0]:n===4?A(0):W(6-n))+'</button>').join('')+'</div></div>'
+ return '<div class="row weekNav"><button onclick="showWeeks()">← '+W(1)+'</button><h2>'+weekTitle(week)+'</h2><i class="r4">'+(ds.finished?A(10):ds.phase===0&&expired(ds)?P(5):P(ds.phase))+'</i><div class="row end">'+tabs.map(n=>'<button class="'+(desert===n?'primary':'')+'" onclick="openDesert('+n+')">'+(n===5?pickCopy()[0]:n===4?resultTabName():W(6-n))+'</button>').join('')+'</div></div>'
 }
 
 
@@ -3295,7 +3309,7 @@ function dsRender(){
   out+='<h2 class="battleHeading rivalTitle">'+rivalTitle+'</h2>'+opponentPanel()
   out+='<h2 class="battleHeading applicantsTitle">'+labels[1]+'</h2><div class="dsGrid applicantCards">'+[0,1].map(t=>`<article class="dsCard"><h3>${D(15+t)} <span>${D(17)} · ${count(t)}</span></h3>${signupStats(appIds(t))}${appIds(t).map((id,i)=>'<div class="dsName signupRow '+(id===selfId?'own':'')+'">'+signupPerson(id,i)+(subOnly(id)?'<small>'+subLabel()+'</small>':'')+applicantActions(id,t)+'</div>').join('')||'<small>'+D(28)+'</small>'}</article>`).join('')+'</div>'
  }else{
- out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="moveFrom=null;team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}${matchSchedule(week,t)}</button>`).join('')+ (!canManageDesert()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+A(3)+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':editing?'<button class="end" onclick="leaveLineup()">'+T(10)+'</button><button class="primary" id="lineSave" onclick="storeLineup()">'+N(5)+'</button>':'<button class="end" onclick="beginLineup()">'+D(25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'
+ out+='<div class="row dsControls">'+[0,1].map(t=>`<button class="${team===t?'primary':''}" onclick="moveFrom=null;team=${t};dsRender()">${D(15+t)} · vs. ${rivals[t]}${matchSchedule(week,t)}</button>`).join('')+ (!canManageDesert()?'':ds.finished?'<button class="end" onclick="openDesert(4)">'+resultTabName()+'</button>':ds.phase===2?'<button class="end" onclick="changePhase(1)">'+D(25)+'</button>':editing?'<button class="end" onclick="leaveLineup()">'+T(10)+'</button><button class="primary" id="lineSave" onclick="storeLineup()">'+N(5)+'</button>':'<button class="end" onclick="beginLineup()">'+D(25)+'</button><button class="primary" onclick="changePhase(2)" '+(ds.groups.flat(2).some(Boolean)?'':'disabled')+'>'+P(6)+'</button>')+'</div>'
  const waiting=lineupIds().filter(id=>!ds.groups.flat(2).includes(id)).sort((a,b)=>(dsPeople[b-1].t||0)-(dsPeople[a-1].t||0))
  if(editing){
   out+='<div class="lineupTools"><b>'+pinText(5)+'</b><button class="primary" id="balance" onclick="distribute()" '+(lineupIds().length?'':'disabled')+'>'+pinText(0)+'</button><button onclick="distribute(true)" '+(pinCount()?'':'disabled')+'>'+pinText(1)+' ('+pinCount()+')</button><button onclick="undoTeam()" '+(historyByTeam[team].length?'':'disabled')+'>'+pinText(4)+'</button><small>'+B(1)+' '+(lineupChanged()?M(4):'')+'</small></div>'

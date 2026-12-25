@@ -473,6 +473,10 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .scoreFields input{box-sizing:border-box;width:100%;min-width:0;margin-top:4px;font-size:16px;font-variant-numeric:tabular-nums}
 .weekRow .scoreLine,.battleResults .scoreLine{display:block;margin:6px 0;color:#50436e;font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .dsBoard .unitIcon{width:17px;height:17px;vertical-align:middle;fill:#5b2dc6}
+.dsBoard .facility.f11 h3{background:#6035c6;color:white;border-color:#5026b1}
+.dsBoard .facility.f11 .fieldCount{color:white}
+.dsBoard .appInfo,.dsBoard .moveHandle small{font-variant-numeric:tabular-nums}
+.dsBoard .appInfo .unitIcon,.dsBoard .moveHandle .unitIcon{margin-right:3px}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -2811,7 +2815,7 @@ function movePlayer(id,k,j){
 }
 function lineButton(id){
  const m=dsPeople[id-1]
- return '<button class="moveHandle" draggable="true" data-player="'+id+'"><span class="grip">⠿</span><span>'+who(id)+'<small>'+unitIcon(m.unit)+' T1 '+fmt(m[basis])+'</small></span></button>'
+ return '<button class="moveHandle" draggable="true" data-player="'+id+'"><span class="grip">⠿</span><span>'+who(id)+'<small>'+(unitIcon(m.unit)||'—')+' '+fmt(m.t)+'</small></span></button>'
 }
 function editSlot(id,k,j,choices){
  if(ds.selection&&k===12)return '<div class="dsName">'+(id?signupPerson(id,j,true):"—")+'</div>'
@@ -3065,7 +3069,7 @@ function openDesert(n){
  $('listTab').className=$('mapTab').className=''
  dsRender()
 }
-const fieldColor=k=>k===12?'#eceaf6':'#f1f2f7'
+const fieldColor=k=>k===11?'#6035c6':k===12?'#eceaf6':'#f1f2f7'
 const fieldInk='#383050'
 const fieldNotes=(D=i=>dsWords[i][language])=>[D(31)+' +10%',D(32)+' +15%',D(33),'50 pts/s','80 pts/s',D(33),D(33),'50 pts/s',D(33),D(34)+' −15%',D(35)+' −50%','','']
 const pngLabel=()=>[
@@ -3284,9 +3288,9 @@ function fieldCanvas(){
   box(x,y,w,h,white,16)
   box(x,y,w,52,color,[15,15,0,0])
   const dual=language!==1&&D(k+2)!==enD(k+2)
-  label(D(k+2),x+16,y+(dual?17:26),dual?20:23,ink,w-72,700)
-  if(dual)label(enD(k+2),x+16,y+38,15,muted,w-72,600)
-  label(members.length,x+w-20,y+26,22,muted,45,700,'right')
+  label(D(k+2),x+16,y+(dual?17:26),dual?20:23,k===11?white:ink,w-72,700)
+  if(dual)label(enD(k+2),x+16,y+38,15,k===11?'#ede7ff':muted,w-72,600)
+  label(members.length,x+w-20,y+26,22,k===11?white:muted,45,700,'right')
   if(!members.length)stack(pngLabel()[3],'Unassigned',x+w/2,y+(k===12?82:145),19,w-40,'center',muted)
   const step=59
   members.forEach((id,i)=>{
@@ -3294,10 +3298,11 @@ function fieldCanvas(){
    if(i)box(x+16,ty,w-32,1,'#e6e7ee')
    
    label(ids.indexOf(id)+1,x+29,cy,17,muted,28,700,'center')
-   label(m?.n||'—',x+53,cy-10,21,ink,m?.r?w-124:w-175,700)
+   label(m?.n||'—',x+53,cy-10,21,ink,m?.r?w-185:w-175,700)
    if(m?.r){
-    label('R'+m.r+'  ·  '+fmt(m.t),x+53,cy+13,16,muted,w-175,500)
-    drawUnit(m.unit,x+w-36,cy,30)
+    label('R'+m.r,x+53,cy+13,16,muted,w-175,500)
+    drawUnit(m.unit,x+w-106,cy,28)
+    label(fmt(m.t),x+w-14,cy,19,purple,74,700,'right')
    }else stack(D(36),enD(36),x+w-16,cy,16,100,'right',muted)
   })
   const outline=()=>{

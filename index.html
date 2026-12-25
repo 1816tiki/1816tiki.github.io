@@ -3066,7 +3066,7 @@ function openDesert(n){
 }
 const fieldColor=k=>k===12?'#eceaf6':'#f1f2f7'
 const fieldInk='#383050'
-const fieldNotes=()=>[D(31)+' +10%',D(32)+' +15%',D(33),'50 pts/s','80 pts/s',D(33),D(33),'50 pts/s',D(33),D(34)+' −15%',D(35)+' −50%','','']
+const fieldNotes=(D=i=>dsWords[i][language])=>[D(31)+' +10%',D(32)+' +15%',D(33),'50 pts/s','80 pts/s',D(33),D(33),'50 pts/s',D(33),D(34)+' −15%',D(35)+' −50%','','']
 const pngLabel=()=>[
  ['이미지 저장','미리보기','이미지를 저장하지 못했습니다.','미배치'],
  ['Save image','Preview','Unable to save image.','Unassigned'],
@@ -3190,11 +3190,20 @@ async function downloadPng(canvas,file){
 }
 
 function fieldCanvas(){
+ const bilingual=(local,en)=>language===1||local===en?local:local+' / '+en
+ const enD=i=>dsWords[i][1],both=i=>bilingual(D(i),enD(i))
+ const unit=k=>k?bilingual(unitText(k),unitLabels[1][unitKeys.indexOf(k)+2]):'—'
+ const scouts=[...(ds.scouts?.[team]||[])].sort((a,b)=>b.t-a.t).slice(0,10)
+ const rows=Math.min(5,scouts.length)
+ const scoutHeight=rows?130+rows*48:0
+ const englishNotes=fieldNotes(enD)
+ const englishWeek=week.split('-').map(Number)
+ const weekText=bilingual(weekTitle(week),englishWeek[1]+'/'+englishWeek[0]+' · Week '+englishWeek[2])
  const g=ds.groups[team],notes=fieldNotes(),ids=g.flat().filter(Boolean)
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
  const time=matchSchedule(week,team)
  const scheduleHeight=time?98:0
- const W=1600,H=1470+scheduleHeight
+ const W=1600,H=1470+scheduleHeight+scoutHeight
  canvas.width=W*1.5;canvas.height=H*1.5;ctx.scale(1.5,1.5)
  const box=(x,y,w,h,fill,r=0)=>{
   ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()
@@ -3209,13 +3218,13 @@ function fieldCanvas(){
  const tint='#29273b'
  
  box(0,0,W,178,tint)
- label('TIKI   /   '+weekTitle(week),40,35,23,'#dfd3ff',940)
- label(D(1)+'   ·   '+D(15+team),40,91,44,white,960,700)
+ label('TIKI   /   '+weekText,40,35,23,'#dfd3ff',940)
+ label(bilingual(D(1)+' · '+D(15+team),enD(1)+' · '+enD(15+team)),40,91,44,white,960,700)
  label('vs. '+(rivals[team]||'—'),40,145,25,white,930)
  const draft=ds.phase===1
  box(1060,25,500,51,draft?'#e5e0f6':'#faf9ff',12)
- label((draft?pngLabel()[1]+' · ':'')+(ds.finished?A(10):P(ds.phase)),1310,50,23,'#3c315b',460,700,'center')
- label(D(24)+'  '+g.slice(0,12).flat().filter(Boolean).length+'     /     '+D(14)+'  '+g[12].filter(Boolean).length,1560,108,23,white,500,700,'right')
+ label((draft?bilingual(pngLabel()[1],'Preview')+' · ':'')+(ds.finished?bilingual(A(10),attText[10][1]):bilingual(P(ds.phase),phaseLabels[ds.phase][1])),1310,50,23,'#3c315b',460,700,'center')
+ label(both(24)+'  '+g.slice(0,12).flat().filter(Boolean).length+'     /     '+both(14)+'  '+g[12].filter(Boolean).length,1560,108,23,white,500,700,'right')
  if(time){
   const holder=document.createElement('div');holder.innerHTML=time
   const times=Array.from(holder.querySelectorAll('.matchTimes>span'))
@@ -3225,19 +3234,51 @@ function fieldCanvas(){
    const title=node.querySelector('b').textContent,clock=node.textContent.slice(title.length).trim()
    const x=32+i*width
    if(i)box(x,211,2,58,'#e1dbf1')
-   label(title,x+22,219,18,muted,width-44,600)
+   label(bilingual(title,['Server time','Korea (KST)',{2:'Beijing',3:'Thailand',4:'Vietnam',5:'Brasília',6:'Hong Kong'}[language]][i]),x+22,219,18,muted,width-44,600)
    label(clock,x+22,255,25,ink,width-44,700)
   })
+ }
+ if(rows){
+  const y=204+scheduleHeight
+  box(32,y,W-64,scoutHeight-22,white,16)
+  label(bilingual(R(0)+' TOP 10','Opponent TOP 10'),54,y+28,25,ink,830,700)
+  label(both(15+team)+'   ·   '+(rivals[team]||'—'),1544,y+28,20,purple,630,700,'right')
+  const cols=scouts.length>5?2:1
+  const headings=[T(28),unitLabels[language][0],T(31),T(30)]
+  const english=['Name','Type','T1 power','Total Hero Power']
+  for(let c=0;c<cols;c++){
+   const x=48+c*760,w=cols===2?744:1504
+   box(x,y+53,w,48,'#f2effc',8)
+   label('#',x+25,y+77,16,muted,32,600,'center')
+   const anchors=[52,w-372,w-177,w-16],limits=[w-450,142,110,132]
+   headings.forEach((name,k)=>{
+    const align=k===0?'left':k===1?'center':'right'
+    const dual=language!==1&&name!==english[k]
+    label(language===1?english[k]:name,x+anchors[k],y+(dual?68:77),16,muted,limits[k],700,align)
+    if(dual)label(english[k],x+anchors[k],y+87,14,muted,limits[k],500,align)
+   })
+   scouts.slice(c*5,c*5+5).forEach((m,r)=>{
+    const cy=y+125+r*48
+    if(r)box(x,cy-24,w,1,'#e8e6f0')
+    label(c*5+r+1,x+25,cy,18,purple,38,700,'center')
+    label(m.n,x+52,cy,21,ink,limits[0],700)
+    label(unit(m.unit),x+anchors[1],cy,17,muted,limits[1],500,'center')
+    label(fmt(m.t),x+anchors[2],cy,20,ink,limits[2],700,'right')
+    label(m.h?fmt(m.h):'—',x+anchors[3],cy,19,muted,limits[3],600,'right')
+   })
+  }
  }
  const reserveHeight=52+Math.max(1,g[12].filter(Boolean).length)*59+6
  const cells=[[0,0],[1,0],[2,0],[0,1],[1,1.5],[2,1],[0,2],[2,2],[0,3],[1,3],[2,3],[3,3],[3,0]]
  for(const [k,row] of g.entries()){
-  const [col,line]=cells[k],members=row.filter(Boolean),x=32+col*388,y=204+scheduleHeight+(k===11?reserveHeight+16:line*304),w=372,h=k===12?reserveHeight:288,color=fieldColor(k)
+  const [col,line]=cells[k],members=row.filter(Boolean),x=32+col*388,y=204+scheduleHeight+scoutHeight+(k===11?reserveHeight+16:line*304),w=372,h=k===12?reserveHeight:288,color=fieldColor(k)
   box(x,y,w,h,white,16)
   box(x,y,w,52,color,[15,15,0,0])
-  label(D(k+2),x+16,y+26,24,ink,w-85,700)
+  const dual=language!==1&&D(k+2)!==enD(k+2)
+  label(D(k+2),x+16,y+(dual?17:26),dual?20:23,ink,w-72,700)
+  if(dual)label(enD(k+2),x+16,y+38,15,muted,w-72,600)
   label(members.length,x+w-20,y+26,22,muted,45,700,'right')
-  if(!members.length)label(pngLabel()[3],x+w/2,y+(k===12?82:145),20,'#746c88',w-40,500,'center')
+  if(!members.length)label(bilingual(pngLabel()[3],'Unassigned'),x+w/2,y+(k===12?82:145),20,'#746c88',w-40,500,'center')
   const step=59
   members.forEach((id,i)=>{
    const m=dsPeople[id-1],ty=y+52+step*i,cy=ty+step/2
@@ -3245,7 +3286,7 @@ function fieldCanvas(){
    
    label(ids.indexOf(id)+1,x+29,cy,17,muted,28,700,'center')
    label(m?.n||'—',x+57,cy-10,22,ink,w-72,700)
-   const info=m?.r?['R'+m.r,unitText(m.unit),fmt(m.t)].join('  ·  '):D(36)
+   const info=m?.r?['R'+m.r,unit(m.unit),fmt(m.t)].join('  ·  '):both(36)
    label(info,x+57,cy+13,16,muted,w-72,500)
   })
   const outline=()=>{
@@ -3254,14 +3295,18 @@ function fieldCanvas(){
   }
   if(k===12){outline();continue}
   box(x+1,y+h-57,w-2,56,'#fafafc',[0,0,15,15])
-  if(notes[k])label(notes[k],x+15,y+h-39,16,muted,w-30)
+  if(notes[k]){
+   const dualNote=notes[k]!==englishNotes[k]
+   label(notes[k],x+15,y+h-(dualNote?47:39),dualNote?14:16,muted,w-30)
+   if(dualNote)label(englishNotes[k],x+15,y+h-31,14,muted,w-30)
+  }
   if(members.length){
    const total=members.every(id=>dsPeople[id-1]?.t)?fmt(members.reduce((v,id)=>v+dsPeople[id-1].t,0)):'—'
-   label(pinText(5)+'   '+total,x+15,y+h-(notes[k]?16:28),18,fieldInk,w-30,700)
+   label(bilingual(pinText(5),'T1 power')+'   '+total,x+15,y+h-(notes[k]?13:28),18,fieldInk,w-30,700)
   }
   outline()
  }
- label('1816 TIKI    /    '+weekTitle(week)+'    /    '+D(15+team),36,H-32,18,muted,900)
+ label('1816 TIKI    /    '+weekText+'    /    '+both(15+team),36,H-32,18,muted,900)
  label('1816tiki.github.io',W-36,H-32,18,muted,460,600,'right')
  return canvas
 }

@@ -477,6 +477,8 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .dsBoard .facility.f11 .fieldCount{color:white}
 .dsBoard .appInfo,.dsBoard .moveHandle small{font-variant-numeric:tabular-nums}
 .dsBoard .appInfo .unitIcon,.dsBoard .moveHandle .unitIcon{margin-right:3px}
+.dsBoard .facility h3{font-size:20px;line-height:1.3;font-weight:700}
+@media(max-width:700px){.dsBoard .facility h3{font-size:17px}}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -3233,9 +3235,9 @@ function fieldCanvas(){
   label(local,x,y-(dual?size*.42:0),size,color,width,700,align)
   if(dual)label(en,x,y+size*.6,Math.round(size*.76),secondary,width,500,align)
  }
- stack('TIKI   ·   '+weekTitle(week),'TIKI   ·   '+enWeek,40,26,19,860,'left','#dfd3ff','#c4bade')
- stack(D(1)+' · '+D(15+team),enD(1)+' · '+enD(15+team),40,91,40,W-640,'left',white,'#dad5ef')
- label('vs. '+(rivals[team]||'—'),40,154,23,white,W-640)
+
+ stack(D(1)+' · '+D(15+team),enD(1)+' · '+enD(15+team),40,65,42,W-640,'left',white,'#dad5ef')
+ label('vs. '+(rivals[team]||'—'),40,139,25,white,W-640)
  const draft=ds.phase===1
  box(W-540,20,500,62,draft?'#e5e0f6':'#faf9ff',12)
  stack((draft?pngLabel()[1]+' · ':'')+(ds.finished?A(10):P(ds.phase)),(draft?'Preview · ':'')+(ds.finished?attText[10][1]:phaseLabels[ds.phase][1]),W-290,51,23,460,'center')
@@ -3281,20 +3283,20 @@ function fieldCanvas(){
    label(m.h?fmt(m.h):'—',x+448,cy,19,muted,102,600,'center')
   })
  }
- const reserveHeight=52+Math.max(1,g[12].filter(Boolean).length)*59+6
+ const reserveHeight=64+Math.max(1,g[12].filter(Boolean).length)*59+6
  const cells=[[0,0],[1,0],[2,0],[0,1],[1,1.5],[2,1],[0,2],[2,2],[0,3],[1,3],[2,3],[3,3],[3,0]]
  for(const [k,row] of g.entries()){
   const [col,line]=cells[k],members=row.filter(Boolean),x=32+col*388,y=204+scheduleHeight+(k===11?reserveHeight+16:line*304),w=372,h=k===12?reserveHeight:288,color=fieldColor(k)
   box(x,y,w,h,white,16)
-  box(x,y,w,52,color,[15,15,0,0])
+  box(x,y,w,64,color,[15,15,0,0])
   const dual=language!==1&&D(k+2)!==enD(k+2)
-  label(D(k+2),x+16,y+(dual?17:26),dual?20:23,k===11?white:ink,w-72,700)
-  if(dual)label(enD(k+2),x+16,y+38,15,k===11?'#ede7ff':muted,w-72,600)
-  label(members.length,x+w-20,y+26,22,k===11?white:muted,45,700,'right')
-  if(!members.length)stack(pngLabel()[3],'Unassigned',x+w/2,y+(k===12?82:145),19,w-40,'center',muted)
-  const step=59
+  label(D(k+2),x+16,y+(dual?21:32),dual?26:28,k===11?white:ink,w-72,700)
+  if(dual)label(enD(k+2),x+16,y+48,18,k===11?'#ede7ff':muted,w-72,600)
+  label(members.length,x+w-20,y+32,22,k===11?white:muted,45,700,'right')
+  if(!members.length)stack(pngLabel()[3],'Unassigned',x+w/2,y+(k===12?94:150),19,w-40,'center',muted)
+  const step=k===12?59:55
   members.forEach((id,i)=>{
-   const m=dsPeople[id-1],ty=y+52+step*i,cy=ty+step/2
+   const m=dsPeople[id-1],ty=y+64+step*i,cy=ty+step/2
    if(i)box(x+16,ty,w-32,1,'#e6e7ee')
    
    label(ids.indexOf(id)+1,x+29,cy,17,muted,28,700,'center')

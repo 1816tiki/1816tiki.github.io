@@ -502,6 +502,11 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 #multiNote,.sourceTag{color:#675c89;font-size:13px;line-height:1.6}
 #list .sourceTag{display:block;font-size:12px;font-weight:600;color:#5d3eb3}
 @media(max-width:600px){#multiPicks button{font-size:13px;padding:8px}#multiPicks{gap:5px}}
+#list.dateSplit .datePower{font-variant-numeric:tabular-nums}
+#list.dateSplit #body td.currentDay,#list.dateSplit thead th:nth-child(5) button{color:#562abb;font-weight:700}
+#list.dateSplit #body td.baseline{color:#635d72}
+@media(min-width:1001px){#list.dateSplit #body td.currentDay,#list.dateSplit thead th:nth-child(5){background:#f6f3ff}#list.dateSplit th:nth-child(4) small:last-child,#list.dateSplit th:nth-child(5) small:last-child{font-size:12px;white-space:nowrap}}
+@media(max-width:1000px){#list.dateSplit #body td:nth-child(9){grid-column:1/-1;border-top:1px solid #eeeaf6;padding-top:6px;font-size:13px}#list.dateSplit #body td:nth-child(9)::before{display:inline;margin-right:8px}#list.dateSplit #body td.currentDay::before{color:#562abb}}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -1271,7 +1276,7 @@ function weeklyPower(day,rows){
   if(base&&m[metric]){m.delta=m[metric]-base;m.rate=100*m.delta/base}
  }
  const [delta,rate]=['증감|증감률','Change|Growth','增量|增长率','ผลต่าง|อัตราเพิ่ม','Mức tăng|Tỷ lệ tăng','Variação|Variação %','增量|增長率'][language].split('|')
- const label=(metric==='t'?T(31):T(30))+' · '+prior.slice(5).replace('-','/')
+ const label=(metric==='t'?T(31):T(30))+(seasonView?'':' · '+prior.slice(5).replace('-','/'))
  return {fields:{delta,rate},label,prior,metric,ready:!!prev}
 }
 function weeklyCells(m,week){
@@ -1435,15 +1440,23 @@ else if(!mapping&&!loadingDay){
 }
 if(mapping){draw();return}
 const weekly=weeklyPower(past?.day||rosterDate,rows)
-const fields={place:T(27),n:T(28),r:T(29),h:T(30),t:T(31),unit:unitLabels[language][0],...weekly?.fields,...(!past&&mapAccess()?{p:T(32)}:{})}
+const split=seasonView&&!!weekly
+const metricName=seasonMetric==='t'?T(31):T(30),otherKey=seasonMetric==='t'?'h':'t',otherName=otherKey==='h'?T(30):T(31)
+const fields={place:T(27),n:T(28),r:T(29),...(split?{basePower:$('compareCaption').textContent,[seasonMetric]:$('dateTitle').textContent}:{h:T(30),t:T(31)}),unit:unitLabels[language][0],...weekly?.fields,...(split?{[otherKey]:otherName}:{}),...(!past&&mapAccess()?{p:T(32)}:{})}
+const dateFor=k=>split?(k==='basePower'?weekly.prior:k===seasonMetric?past.day:''):''
+const subhead=k=>dateFor(k)?'<small>'+metricName+'</small><small>'+dateFor(k)+'</small>':['delta','rate'].includes(k)?'<small>'+weekly.label+'</small>':''
+function dateCell(m,k){
+ return '<td class="datePower '+(k==='basePower'?'baseline':'currentDay')+'" data-caption="'+fields[k]+' · '+dateFor(k)+'">'+(m[k]?fmt(m[k]):'—')+'</td>'
+}
+$('list').classList.toggle('dateSplit',split)
 if(!Object.hasOwn(fields,sort)){sort='t';dir=-1}
 $('list').classList.toggle('weekly',!!weekly)
-$('head').innerHTML='<tr>'+Object.entries(fields).map(([k,v])=>'<th><button style="padding:0;background:none;border:0" onclick="order(\''+k+'\')">'+v+(k===sort?(dir===1?' ↑':' ↓'):' ↕')+'</button>'+(['delta','rate'].includes(k)?'<small>'+weekly.label+'</small>':'')+'</th>').join('')+(!past&&isAdmin()?'<th>'+L(14)+'</th>':'')+'</tr>'
-$('sortField').replaceChildren(...Object.entries(fields).map(([k,v])=>new Option(v,k)))
+$('head').innerHTML='<tr>'+Object.entries(fields).map(([k,v])=>'<th><button style="padding:0;background:none;border:0" onclick="order(\''+k+'\')">'+v+(k===sort?(dir===1?' ↑':' ↓'):' ↕')+'</button>'+subhead(k)+'</th>').join('')+(!past&&isAdmin()?'<th>'+L(14)+'</th>':'')+'</tr>'
+$('sortField').replaceChildren(...Object.entries(fields).map(([k,v])=>new Option(dateFor(k)?v+' · '+dateFor(k):v,k)))
 $('sortField').value=sort;$('direction').textContent=dir===1?'↑':'↓'
 $('sortField').setAttribute('aria-label',fields[sort]);$('direction').title=fields[sort]+' ↕'
-rows.sort((x,y)=>['delta','rate'].includes(sort)?((x[sort]==null)-(y[sort]==null)||dir*(x[sort]-y[sort])||x.place-y.place):sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='unit'?unitText(x.unit).localeCompare(unitText(y.unit),langs[language]):sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
-$('body').innerHTML=rows.map(m=>`<tr${!seasonView&&m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${seasonView?escapeTeam(m.n)+(pickedKeys.length>1?'<small class="sourceTag">'+escapeTeam(m.sourceTag)+'</small>':''):`<a class="memberLink" href="#member/${m.id}" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();memberDetails(${m.id})}">${escapeTeam(m.n)}</a>`}${!seasonView&&m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">${m.r?'R'+m.r:'—'}</i></td><td data-caption="${T(30)}">${powerCell(m,'h',weekly)}</td><td data-caption="${T(31)}">${powerCell(m,'t',weekly)}</td><td>${seasonView&&!m.unit?'—':unitBadge(m.unit)}</td>${weeklyCells(m,weekly)}${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(!seasonView&&m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
+rows.sort((x,y)=>['basePower','delta','rate',...(split?['t','h']:[])].includes(sort)?((x[sort]==null)-(y[sort]==null)||dir*(x[sort]-y[sort])||x.place-y.place):sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='unit'?unitText(x.unit).localeCompare(unitText(y.unit),langs[language]):sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
+$('body').innerHTML=rows.map(m=>`<tr${!seasonView&&m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${seasonView?escapeTeam(m.n)+(pickedKeys.length>1?'<small class="sourceTag">'+escapeTeam(m.sourceTag)+'</small>':''):`<a class="memberLink" href="#member/${m.id}" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();memberDetails(${m.id})}">${escapeTeam(m.n)}</a>`}${!seasonView&&m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">${m.r?'R'+m.r:'—'}</i></td>${split?dateCell(m,'basePower')+dateCell(m,seasonMetric):`<td data-caption="${T(30)}">${powerCell(m,'h',weekly)}</td><td data-caption="${T(31)}">${powerCell(m,'t',weekly)}</td>`}<td>${seasonView&&!m.unit?'—':unitBadge(m.unit)}</td>${weeklyCells(m,weekly)}${split?`<td data-caption="${otherName}">${m[otherKey]?fmt(m[otherKey]):'—'}</td>`:''}${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(!seasonView&&m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
 
 }
 $('sortField').onchange=e=>order(e.target.value);$('direction').onclick=()=>order(sort)

@@ -482,6 +482,9 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .dsBoard .appPerson>span:first-child,.dsBoard .facility .moveHandle:not(.emptySlot){font-size:18px;font-weight:600;line-height:1.35}
 .dsBoard .appPerson>span:first-child,.dsBoard .facility .moveHandle>span:last-child{max-width:100%;min-width:0;overflow-wrap:anywhere}
 @media(max-width:700px){.dsBoard .appPerson>span:first-child,.dsBoard .facility .moveHandle:not(.emptySlot){font-size:16px}}
+#dateCompare label{display:flex;gap:8px;align-items:center}#dateCompare select{background:#f7f5ff;color:#5223bf;font-weight:600;min-width:0}
+#list .baseValue{display:block;color:#69647c;font-size:12px;font-weight:500;line-height:1.5}
+@media(max-width:700px){#dateCompare,#dateBox{width:100%;justify-content:space-between}#dateCompare label{flex:1;justify-content:space-between}#dateCompare select{max-width:100%;font-size:14px}#dateCompare label,#dateBox{flex-wrap:wrap}}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -508,7 +511,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 <p role="status" id="csvMsg"></p><div id="csvRows" style="overflow:auto;max-height:50vh"></div></div></section><section hidden id="noticePanel"><div class="row"><h2 id="noticeCount"></h2><button class="primary end" id="newPost"></button></div>
 <small id="noticeStorage"></small>
 <form hidden id="postForm"><input id="postTitle" maxlength="140" required><textarea id="postBody" rows="7" maxlength="12000" required></textarea><div class="row"><span id="postError" role="alert"></span><button type="button" id="cancelPost" class="end"></button><button id="savePost" class="primary"></button></div></form><div id="posts"></div></section>
-<section id="desert" hidden></section><section id="regular"><div class="row tools"><h2 id="count"></h2><label id="dateBox" class="row"><b id="dateTitle"></b><select id="updated" style="color:#5223bf;font-weight:600;background-color:#f7f5ff"></select></label><button id="findMe" hidden></button><input id="query" class="end" type="search" placeholder="닉네임 검색" aria-label="닉네임 검색"><div class="row" id="filters"><select id="rank"><option value="">전체 등급</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select><div id="mobileSort"><select id="sortField"></select><button id="direction"></button></div></div>
+<section id="desert" hidden></section><section id="regular"><div class="row tools"><h2 id="count"></h2><label id="dateBox" class="row"><b id="dateTitle"></b><select id="updated" style="color:#5223bf;font-weight:600;background-color:#f7f5ff"></select></label><div class="row" id="dateCompare" hidden><label><b id="compareCaption"></b><select id="compareDay"></select></label><select id="compareMetric"></select></div><button id="findMe" hidden></button><input id="query" class="end" type="search" placeholder="닉네임 검색" aria-label="닉네임 검색"><div class="row" id="filters"><select id="rank"><option value="">전체 등급</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select><div id="mobileSort"><select id="sortField"></select><button id="direction"></button></div></div>
 <div class="row" id="maptools" hidden><button id="minus">−</button><button id="zoom"></button><button id="plus">＋</button><button id="defensePng" class="primary"></button><button id="mapEdit" hidden class="primary"></button><button id="altManage" hidden></button><button id="undo" hidden>실행 취소</button><button id="reset" hidden>초기화</button><button id="mapDiscard" hidden></button><button id="mapSave" hidden class="primary"></button><small id="mapNote" role="status"></small></div></div>
 <div class="row" id="unitStats"></div><div class="scroll" id="list"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <div id="map" hidden><div class="planBar"><div><button id="currentPlan"></button><button id="powerPlan"></button></div><small id="planInfo" role="status"></small></div><div id="status"><div class="row"><b id="hint"></b><select id="chooser"></select><button id="clear">배치 해제</button><button id="cancel">선택 취소</button></div><small id="panHelp"></small><div id="legend"></div><div id="teams"></div><div id="waiting" hidden></div></div><div id="viewport" tabindex="0" role="region"><div id="wrap"><div id="board"></div></div></div></div></section></main></div>
@@ -1108,7 +1111,28 @@ $('seasonForm').onsubmit=async e=>{
  finally{$('seasonSubmit').disabled=false}
 }
 
-let dates=[],archive=null,loadingDay=''
+let dates=[],archive=null,loadingDay='',compareDay='',compareMetric='t'
+$('compareDay').onchange=e=>{compareDay=e.target.value;render()}
+$('compareMetric').onchange=e=>{compareMetric=e.target.value;render()}
+function setupCompare(day){
+ const box=$('dateCompare'),other=dates.filter(d=>d!==day).sort().reverse()
+ box.hidden=!!(mapping||seasonView||!other.length)
+ if(box.hidden)return
+ if(!other.includes(compareDay))compareDay=other.find(d=>d<day)||other.at(-1)
+ const caption=['비교일','Compare with','对比日期','วันที่เปรียบเทียบ','Ngày so sánh','Comparar com','比較日期'][language]
+ $('compareCaption').textContent=caption
+ $('compareDay').replaceChildren(...other.map(d=>new Option(d,d)))
+ $('compareDay').value=compareDay
+ $('compareMetric').replaceChildren(new Option(T(31),'t'),new Option(T(30),'h'))
+ $('compareMetric').value=compareMetric
+ $('compareMetric').setAttribute('aria-label',caption+' · '+T(31)+' / '+T(30))
+ $('compareDay').disabled=$('compareMetric').disabled=!!loadingDay
+}
+function powerCell(m,k,week){
+ const value=m[k]?fmt(m[k]):'—'
+ if(!week||k!==compareMetric)return value
+ return value+'<small class="baseValue" title="'+week.prior+'">'+week.prior.slice(5).replace('-','/')+' · '+(!week.ready?'…':m.basePower?fmt(m.basePower):'—')+'</small>'
+}
 $('updated').onchange=async()=>{
  const day=$('updated').value
  if(seasonView)return chooseSeason($('seasonPick').value,day)
@@ -1130,8 +1154,8 @@ const nameCache=new Map()
 const weeklyCache=new Map()
 function weeklyPower(day,rows){
  if(!day||!dates.includes(day))return null
- const prior=new Date(Date.parse(day)-604800000).toISOString().slice(0,10)
- if(!dates.includes(prior))return null
+ const prior=compareDay
+ if(prior===day||!dates.includes(prior))return null
  if(!weeklyCache.has(prior)){
   if(!nameCache.has(prior))nameCache.set(prior,api('/roster?day='+prior).then(xs=>new Map(xs.map(x=>[x.id,x]))))
   const req=nameCache.get(prior)
@@ -1149,11 +1173,12 @@ function weeklyPower(day,rows){
  }
  const prev=weeklyCache.get(prior)
  for(const m of rows){
-  const base=prev?.get(m.id)?.t
-  if(base&&m.t){m.delta=m.t-base;m.rate=100*m.delta/base}
+  const base=prev?.get(m.id)?.[compareMetric]
+  m.basePower=base
+  if(base&&m[compareMetric]){m.delta=m[compareMetric]-base;m.rate=100*m.delta/base}
  }
- const [delta,rate]=['상승치|상승률','Change|Growth','增量|增长率','ผลต่าง|อัตราเพิ่ม','Mức tăng|Tỷ lệ tăng','Variação|Variação %','增量|增長率'][language].split('|')
- const label=['지난주 대비','vs last week','较上周','เทียบสัปดาห์ก่อน','So với tuần trước','vs. semana anterior','較上週'][language]
+ const [delta,rate]=['증감|증감률','Change|Growth','增量|增长率','ผลต่าง|อัตราเพิ่ม','Mức tăng|Tỷ lệ tăng','Variação|Variação %','增量|增長率'][language].split('|')
+ const label=(compareMetric==='t'?T(31):T(30))+' · '+prior.slice(5).replace('-','/')
  return {fields:{delta,rate},label,prior,ready:!!prev}
 }
 function weeklyCells(m,week){
@@ -1305,6 +1330,7 @@ $('stats').innerHTML=(mapping?[[T(19),total],[T(18),data.filter(Boolean).length-
 unitStats(roster)
 let rows=(mapping?mapPeople:roster).map((m,j)=>({...m,id:j+1,place:ranks[j+1],p:shown.indexOf(j+1)})).filter(m=>match(m)&&(mapping||!unitFilter||(m.unit||"unknown")===unitFilter)&&(mapping||!$('rank').value||$('rank').value==='R'+m.r))
 $('count').textContent=mapping?($('query').value?T(24)+' '+rows.length:T(25)):T(26)+' '+rows.length
+setupCompare(archive?.day||rosterDate)
 const picker=$('updated')
 $('dateBox').hidden=mapping; $('dateTitle').textContent=["명부 기준일","Update","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language]
 picker.setAttribute('aria-label',["명부 기준일","Update","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language])
@@ -1323,7 +1349,7 @@ $('sortField').replaceChildren(...Object.entries(fields).map(([k,v])=>new Option
 $('sortField').value=sort;$('direction').textContent=dir===1?'↑':'↓'
 $('sortField').setAttribute('aria-label',fields[sort]);$('direction').title=fields[sort]+' ↕'
 rows.sort((x,y)=>['delta','rate'].includes(sort)?((x[sort]==null)-(y[sort]==null)||dir*(x[sort]-y[sort])||x.place-y.place):sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='unit'?unitText(x.unit).localeCompare(unitText(y.unit),langs[language]):sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
-$('body').innerHTML=rows.map(m=>`<tr${!seasonView&&m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${seasonView?escapeTeam(m.n):`<a class="memberLink" href="#member/${m.id}" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();memberDetails(${m.id})}">${escapeTeam(m.n)}</a>`}${!seasonView&&m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">${m.r?'R'+m.r:'—'}</i></td><td data-caption="${T(30)}">${seasonView&&!m.h?'—':fmt(m.h)}</td><td data-caption="${T(31)}">${seasonView&&!m.t?'—':fmt(m.t)}</td><td>${seasonView&&!m.unit?'—':unitBadge(m.unit)}</td>${weeklyCells(m,weekly)}${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(!seasonView&&m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
+$('body').innerHTML=rows.map(m=>`<tr${!seasonView&&m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${seasonView?escapeTeam(m.n):`<a class="memberLink" href="#member/${m.id}" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();memberDetails(${m.id})}">${escapeTeam(m.n)}</a>`}${!seasonView&&m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">${m.r?'R'+m.r:'—'}</i></td><td data-caption="${T(30)}">${powerCell(m,'h',weekly)}</td><td data-caption="${T(31)}">${powerCell(m,'t',weekly)}</td><td>${seasonView&&!m.unit?'—':unitBadge(m.unit)}</td>${weeklyCells(m,weekly)}${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(!seasonView&&m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
 
 }
 $('sortField').onchange=e=>order(e.target.value);$('direction').onclick=()=>order(sort)
@@ -1862,7 +1888,7 @@ async function api(path,body){
  if(!res.ok)throw res.status
  return res.json()
 }
-function hydrate(packet){selectionDraft=null;swapId=0;waitingId=0;originalGroups=null;moveFrom=null;serverOffset=packet.serverNow?packet.serverNow-Date.now():0;
+function hydrate(packet){nameCache.clear();weeklyCache.clear();selectionDraft=null;swapId=0;waitingId=0;originalGroups=null;moveFrom=null;serverOffset=packet.serverNow?packet.serverNow-Date.now():0;
  if(packet.data){
   data=[];packet.data.forEach((m,i)=>{m.id??=i+1;data[m.id-1]=m})
   positions=[];packet.data.slice().sort((a,b)=>b.t-a.t||a.id-b.id).forEach((m,i)=>positions[m.id]=i+1)
@@ -1970,7 +1996,7 @@ async function restoreDevice(){
 window.addEventListener('storage',e=>{
  if(savedRef&&(e.key===devicePref||e.key===null)&&e.newValue!==savedRef)endSession()
 })
-async function endSession(){if(!$('memberCard').hidden)leavePerson();nameCache.clear();weeklyCache.clear();powerSource=savedPower=null;mapOriginal=null;exitSeason();
+async function endSession(){if(!$('memberCard').hidden)leavePerson();nameCache.clear();weeklyCache.clear();compareDay="";compareMetric="t";powerSource=savedPower=null;mapOriginal=null;exitSeason();
  const ref=savedRef
  savedRef='';token='';selfId=null;$('app').hidden=true
  clearTimeout(expiryTimer)

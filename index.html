@@ -485,6 +485,23 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 #dateCompare label{display:flex;gap:8px;align-items:center}#dateCompare select{background:#f7f5ff;color:#5223bf;font-weight:600;min-width:0}
 #list .baseValue{display:block;color:#69647c;font-size:12px;font-weight:500;line-height:1.5}
 @media(max-width:700px){#dateCompare,#dateBox{width:100%;justify-content:space-between}#dateCompare label{flex:1;justify-content:space-between}#dateCompare select{max-width:100%;font-size:14px}#dateCompare label,#dateBox{flex-wrap:wrap}}
+
+#seasonCatalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:20px 0}
+#seasonCatalog button{display:flex;align-items:center;gap:18px;text-align:left;padding:22px;background:white;border:1px solid #ded9ee;border-radius:16px;color:#241e39;white-space:normal;min-width:0}
+#seasonCatalog button:hover,#seasonCatalog button:focus-visible{border-color:#6434d2;box-shadow:0 4px 16px #6334d216}
+#seasonCatalog .seasonIndex{display:grid;place-items:center;flex:none;width:68px;height:68px;color:white;background:#6032ce;border-radius:16px;font-size:28px;font-weight:700}
+#seasonCatalog strong{display:block;font-size:22px;line-height:1.4}
+#seasonCatalog small{display:block;font-size:14px;line-height:1.6;font-weight:500;color:#605975;margin-top:5px;overflow-wrap:anywhere}
+#seasonCatalog .seasonArrow{margin-left:auto;color:#6337c9;font-size:24px}
+#seasonNav #allSeasons{background:transparent;color:#5933bb;border:1px solid #d7ccf7;margin-right:6px}
+@media(max-width:600px){#seasonCatalog button{padding:16px;gap:12px}#seasonCatalog .seasonIndex{width:46px;height:52px;font-size:21px}#seasonCatalog strong{font-size:19px}#seasonCatalog small{font-size:13px}}
+#multiPicks{margin:12px 0 6px;gap:7px;flex-wrap:wrap}
+#multiPicks button{font-size:14px;padding:8px 12px;background:#fff;border:1px solid #ded9ea;color:#464055;border-radius:9px}
+#multiPicks button[aria-pressed=true]{background:#efeaff;border-color:#9070dd;color:#5025b3;font-weight:700}
+#multiPicks button[aria-pressed=true]::before{content:'✓ ';font-weight:bold}
+#multiNote,.sourceTag{color:#675c89;font-size:13px;line-height:1.6}
+#list .sourceTag{display:block;font-size:12px;font-weight:600;color:#5d3eb3}
+@media(max-width:600px){#multiPicks button{font-size:13px;padding:8px}#multiPicks{gap:5px}}
 </style>
 <body><dialog id="altDialog"></dialog><dialog id="rivalDialog"></dialog><dialog id="pwPanel"><form id="pwForm"><h2 id="pwTitle"></h2><p id="pwHint"></p>
 <label id="currentBox"><span id="oldCaption"></span><input id="oldPw" type="password" autocomplete="current-password" maxlength="128"></label>
@@ -496,12 +513,12 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 <label for="passwd" id="passLabel">비밀번호</label><input id="passwd" type="password" required autocomplete="off">
 <div class="loginOptions"><label><input type="checkbox" id="rememberName"><span id="rememberNameLabel"></span></label><label><input type="checkbox" id="rememberSession"><span id="rememberSessionLabel"></span></label></div><small id="deviceHint"></small>
 <div id="loginError" role="alert"></div><button class="primary" id="submitLogin" type="submit">로그인</button></div></form></div>
-<div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="seasonTab">시즌 4</button><button id="desertTab">사막 폭풍 전장</button><button id="settingsTab" hidden>R5 설정</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="pt-BR">Português (Brasil)</option><option value="zh-HK">繁體中文（香港）</option></select></nav></header>
+<div id="app" hidden><header><nav><strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzVkMmRlNiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy4zNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy40IDE2aDYuNU0xMC42NSAxNnY4LjZNMTcgMTkuOHY0LjhNMjIgMTZ2OC42TTI3LjMgMTZsLTUuMSA0LjQgNS4xIDQuMk0zMiAxOS44djQuOCIvPjwvZz48ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMTciIGN5PSIxNS41NSIgcj0iMS44Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNS41NSIgcj0iMS44Ii8+PC9nPjwvc3ZnPg==" alt="">TIKI</strong><button id="noticeTab">공지사항</button><button id="listTab" class="on">연맹원 명단</button><button id="seasonTab">시즌</button><button id="desertTab">사막 폭풍 전장</button><button id="settingsTab" hidden>R5 설정</button><div id="account"><b id="currentName"></b><button id="passwordMenu">비밀번호 변경</button><button id="logout">로그아웃</button></div><small class="end" id="save">●　공용 데이터</small><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="pt-BR">Português (Brasil)</option><option value="zh-HK">繁體中文（香港）</option></select></nav></header>
 <section id="memberCard" hidden aria-labelledby="personTitle"></section><main><div class="hero"><svg viewBox="0 0 540 210" aria-hidden="true"><circle cx="387" cy="87" r="63" fill="#fff0c9"/><path fill="#b49af9" d="M30 210L168 84 223 129 275 90 377 150 469 59 540 121V210"/><path fill="#8358e5" d="M0 210L130 140 211 165 330 103 402 150 540 87V210"/><path fill="#6034c5" d="M60 210L177 163 218 183 358 136 438 160 540 111V210"/><g fill="#321773"><path d="M0 210L192 183 247 164 264 111H292V80H315V45H347V80H371V112H405L421 173 540 151V210"/><path id="roof" d="M304 49L331 13 358 49ZM278 85L301 54 324 85ZM341 85L363 54 386 85ZM246 117L274 83 302 117ZM366 117L395 83 424 117Z"/><path stroke="#321773" stroke-width="2" d="M331 26V4M274 93V61M395 94V61"/></g><path fill="#eadfff" d="M332 4l34 5-34 6M275 61l27 5-27 6M396 61l27 5-27 6"/><path fill="#ffdc97" d="M328 61h6v13h-6M271 129h6v12h-6M392 129h6v12h-6M319 165v-25q12-24 24 0v25"/><path fill="#261453" d="M100 210L290 163 370 170 540 137V210"/></svg>
-<div><div id="heroTag" class="tag">TIKI　/　SEASON 04</div><h1 id="title">연맹원 명단</h1><div class="stats" id="stats"></div></div></div>
-<div hidden id="seasonNav" class="row"><button id="rivalsTab"></button><button id="overviewTab"></button><button id="analysisTab"></button><button id="mapTab"></button></div>
+<div><div id="heroTag" class="tag">TIKI　/　ALLIANCE</div><h1 id="title">연맹원 명단</h1><div class="stats" id="stats"></div></div></div>
+<section hidden id="seasonCatalog" aria-labelledby="title"></section><div hidden id="seasonNav" class="row"><button id="allSeasons"></button><button id="rivalsTab"></button><button id="overviewTab"></button><button id="analysisTab"></button><button id="mapTab"></button></div>
 <section hidden id="analysisPanel"></section><div hidden id="seasonBar"><div id="sides"></div><div class="row sideLine"><button id="everySide"></button><small id="missingSide"></small></div><div class="row"><select id="seasonPick"></select><span id="seasonStatus" role="status"></span></div>
-<details hidden id="seasonAdd"><summary id="seasonAddLabel"></summary><form id="seasonForm" class="row"><input type="file" id="seasonFile" required accept=".csv"><label><span id="seasonDayLabel"></span> <input type="date" required id="seasonDay"></label><button class="primary" id="seasonSubmit"></button></form><small id="seasonNote"></small></details></div>
+<div class="row" id="multiPicks"></div><div id="multiNote" role="status"></div><details hidden id="seasonAdd"><summary id="seasonAddLabel"></summary><form id="seasonForm" class="row"><input type="file" id="seasonFile" required accept=".csv"><label><span id="seasonDayLabel"></span> <input type="date" required id="seasonDay"></label><button class="primary" id="seasonSubmit"></button></form><small id="seasonNote"></small></details></div>
 <section hidden id="settingsPanel"><div id="managerSettings"><h2 id="managerHeading"></h2><p id="managerHint"></p><div id="managerList" aria-live="polite"></div><div class="row"><select id="managerChoice"></select><button id="managerAdd" class="primary" disabled></button></div></div><div><h2 id="mapOption"></h2><p id="mapHelp"></p></div><label><span id="mapState"></span><input type="checkbox" role="switch" id="mapSwitch" aria-labelledby="mapOption"></label>
 <div style="width:100%;min-width:0;border-top:1px solid #e5e1f1;padding-top:16px">
 <h2 id="csvTitle"></h2><p id="csvHelp"></p>
@@ -793,6 +810,35 @@ function sideName(i){
  const name=language===0?['광회단','월영단'][i]:['Koubutai','Kage no Sato'][i]
  return sideCopy()[i+1]+' · '+name
 }
+let pickedKeys=[],seasonPrior='',seasonMetric='t'
+const multiText=()=>[
+ ['복수 선택','전체 선택','선택한 연맹의 공통 날짜만 표시합니다.','공통 날짜가 없습니다.','비교 기록 없음'],
+ ['Multi-select','Select all','Only dates shared by all selected alliances are shown.','No shared dates.','No comparison data'],
+ ['多选','全选','仅显示所选联盟共有的日期。','没有共同日期。','无对比记录'],
+ ['เลือกหลายพันธมิตร','เลือกทั้งหมด','แสดงเฉพาะวันที่ทุกพันธมิตรมีข้อมูล','ไม่มีวันที่ร่วมกัน','ไม่มีข้อมูลเปรียบเทียบ'],
+ ['Chọn nhiều','Chọn tất cả','Chỉ hiển thị ngày có dữ liệu của mọi liên minh đã chọn.','Không có ngày chung.','Không có dữ liệu so sánh'],
+ ['Seleção múltipla','Selecionar todas','Apenas datas comuns às alianças selecionadas.','Sem datas em comum.','Sem dados para comparar'],
+ ['多選','全選','僅顯示所選聯盟共有的日期。','沒有共同日期。','無比較記錄']
+][language]
+function renderPicks(){
+ const labels=multiText(),box=$('multiPicks')
+ const keys=[...$('seasonPick').options].map(o=>o.value).filter(Boolean)
+ box.replaceChildren()
+ if(!keys.length)return
+ const caption=document.createElement('b');caption.textContent=labels[0];box.append(caption)
+ const add=(text,group,pressed)=>{
+  const btn=document.createElement('button')
+  btn.type='button';btn.textContent=text;btn.setAttribute('aria-pressed',String(pressed))
+  btn.onclick=()=>{if(group.length)chooseSeason(group,seasonRecord?.day)}
+  box.append(btn)
+ }
+ add(labels[1],keys,keys.length===pickedKeys.length)
+ for(const key of keys){
+  const x=seasonList.find(r=>seasonKey(r)===key),on=pickedKeys.includes(key)
+  add(x.tag+' · #'+x.server,on?pickedKeys.filter(k=>k!==key):pickedKeys.concat(key),on)
+ }
+ $('multiNote').textContent=(pickedKeys.length>1?labels[2]+' ':'')+(seasonRecord?.days.length===1?labels[4]:'')
+}
 function refreshFactions(){
  const c=sideCopy(),key=seasonRecord?seasonKey(seasonRecord):''
  const latest=[...new Map(seasonList.slice().reverse().map(x=>[seasonKey(x),x])).values()].reverse()
@@ -810,12 +856,16 @@ function refreshFactions(){
   for(const x of latest.filter(x=>factionOf(x)===i))group.append(new Option('#'+x.server+' · '+x.tag+' ('+x.rows.length+')',seasonKey(x)))
   if(group.children.length)select.append(group)
  }
- if([...select.options].some(x=>x.value===key))select.value=key
+ if(pickedKeys.length>1){
+  select.prepend(new Option(multiText()[0]+' · '+pickedKeys.length,''))
+  select.options[0].disabled=true;select.value=''
+ }else if([...select.options].some(x=>x.value===key))select.value=key
+ renderPicks()
  if(seasonRecord){
   const x=seasonRecord
-  $('title').textContent=x.tag+' · #'+x.server
+  $('title').textContent=pickedKeys.length>1?sideCopy()[0]+' · '+pickedKeys.length:x.tag+' · #'+x.server
   document.title='TIKI · '+$('title').textContent
-  $('heroTag').textContent=seasonText(0)+' / '+sideName(factionOf(x))
+  $('heroTag').textContent=seasonText(0)+' / '+(pickedKeys.length>1?(sideFilter<0?c[3]:sideName(sideFilter)):sideName(factionOf(x)))
  }
 }
 function selectFaction(i){
@@ -823,7 +873,8 @@ function selectFaction(i){
  if(i>=0&&!seasonList.some(x=>factionOf(x)===i))return
  sideFilter=i
  refreshFactions()
- if(!seasonRecord||seasonKey(seasonRecord)!==$('seasonPick').value)chooseSeason($('seasonPick').value)
+ const valid=pickedKeys.filter(key=>i===-1||seasonList.some(x=>seasonKey(x)===key&&factionOf(x)===i))
+ chooseSeason(valid.length?valid:[$('seasonPick').options[0].value||$('seasonPick').options[1]?.value],seasonRecord?.day)
 }
 $('sides').onclick=e=>{const b=e.target.closest('[data-side]');if(b)selectFaction(+b.dataset.side)}
 $('everySide').onclick=()=>selectFaction(-1)
@@ -1037,10 +1088,45 @@ $('analysisTab').onclick=async()=>{
  overview=false;comparing=true;showAnalysis()
 }
 
+const seasonMenuName=()=>['시즌','Season','赛季','ฤดูกาล','Mùa giải','Temporada','賽季'][language]
+const seasonChooseName=()=>['시즌 선택','Select a season','选择赛季','เลือกฤดูกาล','Chọn mùa giải','Escolha a temporada','選擇賽季'][language]
+// Each season owns its entry point and data. A standalone page can use open:()=>location.assign('./season5/').
+const seasonCatalog=[
+ {id:4,title:()=>seasonText(0),items:()=>[sideCopy()[0],overviewText()[0],analysisCopy()[0],...(mapAccess()?[seasonText(2)]:[])],open:()=>openSeason()}
+]
+let choosingSeason=false
+function renderCatalog(){
+ $('heroTag').textContent='TIKI　/　SEASONS'
+ $('title').textContent=document.title=seasonChooseName()
+ $('stats').replaceChildren()
+ $('regular').hidden=true
+ $('listTab').className=''
+ $('seasonTab').className='on'
+ const box=$('seasonCatalog')
+ box.hidden=false
+ box.replaceChildren(...seasonCatalog.map(entry=>{
+  const button=document.createElement('button')
+  button.type='button';button.dataset.season=entry.id
+  button.innerHTML='<span class="seasonIndex" aria-hidden="true"></span><span><strong></strong><small></small></span><span class="seasonArrow" aria-hidden="true">→</span>'
+  button.firstElementChild.textContent=String(entry.id).padStart(2,'0')
+  button.querySelector('strong').textContent=entry.title()
+  button.querySelector('small').textContent=entry.items().join(' · ')
+  button.onclick=entry.open
+  return button
+ }))
+}
+function showSeasonCatalog(){
+ if(!selfId||!discardMap()||!leaveLineup())return
+ switchTab(false)
+ choosingSeason=true
+ renderCatalog()
+}
 function seasonLabels(){
  $('overviewTab').textContent=pairedCopy(overviewText)[0]
  $('analysisTab').textContent=pairedCopy(analysisCopy)[0]
- $('seasonTab').textContent=seasonText(0)
+ $('seasonTab').textContent=seasonMenuName()
+ $('allSeasons').textContent='← '+seasonChooseName()
+ if(mapping)$('heroTag').textContent='TIKI　/　SEASON 04'
  $('rivalsTab').textContent=sideCopy()[0]
  $('mapTab').textContent=seasonText(2)
  $('seasonAdd').hidden=!isAdmin()
@@ -1056,20 +1142,25 @@ function seasonLabels(){
  if(seasonView){$('title').textContent=document.title=seasonText(0)+' · '+sideCopy()[0];refreshFactions()}
 }
 function exitSeason(){
+ choosingSeason=false;pickedKeys=[];seasonPrior='';$('seasonCatalog').hidden=true
  overview=false;overviewSide=-1;overviewMetric=0;$('overviewTab').className=''
  comparing=false;pair=[];analysisDay='';$('analysisPanel').hidden=true;$('analysisPanel').replaceChildren();$('analysisTab').className=''
- $('heroTag').textContent='TIKI　/　SEASON 04';sideFilter=-1
+ $('heroTag').textContent='TIKI　/　ALLIANCE';sideFilter=-1
  seasonRequest++;seasonView=false;seasonRecord=null;seasonList=[]
  $('seasonNav').hidden=$('seasonBar').hidden=true;$('seasonTab').className=''
  $('seasonPick').replaceChildren();$('seasonForm').reset();$('seasonAdd').open=false;$('seasonStatus').textContent=''
 }
 function chooseSeason(key,day){
- const history=seasonList.filter(x=>seasonKey(x)===key)
- if(!history.length)return
- const record=history.find(x=>x.day===day)||history[0]
- const list=record.rows.slice().sort((a,b)=>b.t-a.t)
+ const keys=Array.isArray(key)?key:[key]
+ const history=seasonList.filter(x=>keys.includes(seasonKey(x)))
+ const common=[...new Set(history.map(x=>x.day))].filter(d=>history.filter(x=>x.day===d).length===keys.length).sort().reverse()
+ if(!common.length){$('multiNote').textContent=multiText()[3];return}
+ pickedKeys=keys.slice()
+ const date=common.includes(day)?day:common[0]
+ const records=history.filter(x=>x.day===date),record=records.find(x=>seasonKey(x)===keys[0])
+ const list=records.flatMap(x=>x.rows.map(m=>({...m,source:seasonKey(x),sourceTag:x.tag+' · #'+x.server,memberId:m.id}))).sort((a,b)=>b.t-a.t)
  const values=list.map(x=>x.t).filter(Boolean)
- seasonRecord={server:record.server,tag:record.tag,day:record.day,list,ranks:[0,...list.map((_,i)=>i+1)],days:history.map(x=>x.day),stats:values.length?[Math.max(...values),Math.min(...values),Math.round(values.reduce((s,v)=>s+v,0)/values.length)]:[null,null,null]}
+ seasonRecord={server:record.server,tag:record.tag,day:record.day,list,ranks:[0,...list.map((_,i)=>i+1)],days:common,stats:values.length?[Math.max(...values),Math.min(...values),Math.round(values.reduce((s,v)=>s+v,0)/values.length)]:[null,null,null]}
  refreshFactions()
  $('query').value='';$('rank').value='';unitFilter='';sort='t';dir=-1
  $('regular').hidden=false;render()
@@ -1090,7 +1181,7 @@ async function openSeason(key,day){
   if(latest.length)chooseSeason(key||seasonKey(latest[0]),day)
  }catch(e){if(seq===seasonRequest){if(e===401)endSession();else $('seasonStatus').textContent=S(2)}}
 }
-$('seasonTab').onclick=()=>openSeason()
+$('seasonTab').onclick=$('allSeasons').onclick=showSeasonCatalog
 $('rivalsTab').onclick=()=>comparing?openSeason(overview&&seasonRecord?seasonKey(seasonRecord):pair[1]||pair[0],analysisDay):openSeason()
 $('seasonPick').onchange=e=>chooseSeason(e.target.value)
 $('seasonForm').onsubmit=async e=>{
@@ -1112,30 +1203,32 @@ $('seasonForm').onsubmit=async e=>{
 }
 
 let dates=[],archive=null,loadingDay='',compareDay='',compareMetric='t'
-$('compareDay').onchange=e=>{compareDay=e.target.value;render()}
-$('compareMetric').onchange=e=>{compareMetric=e.target.value;render()}
+$('compareDay').onchange=e=>{if(seasonView)seasonPrior=e.target.value;else compareDay=e.target.value;render()}
+$('compareMetric').onchange=e=>{if(seasonView)seasonMetric=e.target.value;else compareMetric=e.target.value;render()}
 function setupCompare(day){
- const box=$('dateCompare'),other=dates.filter(d=>d!==day).sort().reverse()
- box.hidden=!!(mapping||seasonView||!other.length)
+ const box=$('dateCompare'),other=(seasonView?seasonRecord.days:dates).filter(d=>d!==day).sort().reverse()
+ box.hidden=!!(mapping||!other.length)
  if(box.hidden)return
- if(!other.includes(compareDay))compareDay=other.find(d=>d<day)||other.at(-1)
+ const base=other.find(d=>d<day)||other.at(-1)
+ if(seasonView){if(!other.includes(seasonPrior))seasonPrior=base}
+ else if(!other.includes(compareDay))compareDay=base
  const caption=['비교일','Compare with','对比日期','วันที่เปรียบเทียบ','Ngày so sánh','Comparar com','比較日期'][language]
  $('compareCaption').textContent=caption
  $('compareDay').replaceChildren(...other.map(d=>new Option(d,d)))
- $('compareDay').value=compareDay
+ $('compareDay').value=seasonView?seasonPrior:compareDay
  $('compareMetric').replaceChildren(new Option(T(31),'t'),new Option(T(30),'h'))
- $('compareMetric').value=compareMetric
+ $('compareMetric').value=seasonView?seasonMetric:compareMetric
  $('compareMetric').setAttribute('aria-label',caption+' · '+T(31)+' / '+T(30))
  $('compareDay').disabled=$('compareMetric').disabled=!!loadingDay
 }
 function powerCell(m,k,week){
  const value=m[k]?fmt(m[k]):'—'
- if(!week||k!==compareMetric)return value
+ if(!week||k!==week.metric)return value
  return value+'<small class="baseValue" title="'+week.prior+'">'+week.prior.slice(5).replace('-','/')+' · '+(!week.ready?'…':m.basePower?fmt(m.basePower):'—')+'</small>'
 }
 $('updated').onchange=async()=>{
  const day=$('updated').value
- if(seasonView)return chooseSeason($('seasonPick').value,day)
+ if(seasonView)return chooseSeason(pickedKeys,day)
  archive=null
  if(sort==='p'){sort='t';dir=-1}
  if(day===rosterDate){loadingDay='';render();return}
@@ -1153,10 +1246,9 @@ $('updated').onchange=async()=>{
 const nameCache=new Map()
 const weeklyCache=new Map()
 function weeklyPower(day,rows){
- if(!day||!dates.includes(day))return null
- const prior=compareDay
- if(prior===day||!dates.includes(prior))return null
- if(!weeklyCache.has(prior)){
+ const available=seasonView?seasonRecord.days:dates,prior=seasonView?seasonPrior:compareDay,metric=seasonView?seasonMetric:compareMetric
+ if(!day||!available.includes(day)||prior===day||!available.includes(prior))return null
+ if(!seasonView&&!weeklyCache.has(prior)){
   if(!nameCache.has(prior))nameCache.set(prior,api('/roster?day='+prior).then(xs=>new Map(xs.map(x=>[x.id,x]))))
   const req=nameCache.get(prior)
   weeklyCache.set(prior,null)
@@ -1171,15 +1263,16 @@ function weeklyPower(day,rows){
    if((archive?.day||rosterDate)===day)document.querySelectorAll('#body .weekDelta').forEach(el=>el.textContent='⚠')
   })
  }
- const prev=weeklyCache.get(prior)
+ const identity=(key,m)=>key+'|'+(key===tikiKey?(m.memberId??m.id):m.n.normalize().trim().replace(/\s+/g,' '))
+ const prev=seasonView?new Map(seasonList.filter(x=>x.day===prior&&pickedKeys.includes(seasonKey(x))).flatMap(x=>x.rows.map(m=>[identity(seasonKey(x),m),m]))):weeklyCache.get(prior)
  for(const m of rows){
-  const base=prev?.get(m.id)?.[compareMetric]
+  const base=prev?.get(seasonView?identity(m.source,m):m.id)?.[metric]
   m.basePower=base
-  if(base&&m[compareMetric]){m.delta=m[compareMetric]-base;m.rate=100*m.delta/base}
+  if(base&&m[metric]){m.delta=m[metric]-base;m.rate=100*m.delta/base}
  }
  const [delta,rate]=['증감|증감률','Change|Growth','增量|增长率','ผลต่าง|อัตราเพิ่ม','Mức tăng|Tỷ lệ tăng','Variação|Variação %','增量|增長率'][language].split('|')
- const label=(compareMetric==='t'?T(31):T(30))+' · '+prior.slice(5).replace('-','/')
- return {fields:{delta,rate},label,prior,ready:!!prev}
+ const label=(metric==='t'?T(31):T(30))+' · '+prior.slice(5).replace('-','/')
+ return {fields:{delta,rate},label,prior,metric,ready:!!prev}
 }
 function weeklyCells(m,week){
  if(!week)return ''
@@ -1317,6 +1410,7 @@ async function showPerson(id){
 }
 
 function render(){
+ if(choosingSeason)return renderCatalog()
  if(comparing){showAnalysis();return}
  if(seasonView&&!seasonRecord)return
  const past=seasonView?seasonRecord:!mapping&&archive, roster=past?past.list:data,ranks=past?past.ranks:positions
@@ -1330,7 +1424,7 @@ $('stats').innerHTML=(mapping?[[T(19),total],[T(18),data.filter(Boolean).length-
 unitStats(roster)
 let rows=(mapping?mapPeople:roster).map((m,j)=>({...m,id:j+1,place:ranks[j+1],p:shown.indexOf(j+1)})).filter(m=>match(m)&&(mapping||!unitFilter||(m.unit||"unknown")===unitFilter)&&(mapping||!$('rank').value||$('rank').value==='R'+m.r))
 $('count').textContent=mapping?($('query').value?T(24)+' '+rows.length:T(25)):T(26)+' '+rows.length
-setupCompare(archive?.day||rosterDate)
+setupCompare(past?.day||rosterDate)
 const picker=$('updated')
 $('dateBox').hidden=mapping; $('dateTitle').textContent=["명부 기준일","Update","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language]
 picker.setAttribute('aria-label',["명부 기준일","Update","名单日期","วันที่รายชื่อ","Ngày danh sách","Data da lista","名單日期"][language])
@@ -1340,7 +1434,7 @@ else if(!mapping&&!loadingDay){
  picker.value=archive?.day||rosterDate
 }
 if(mapping){draw();return}
-const weekly=seasonView?null:weeklyPower(archive?.day||rosterDate,rows)
+const weekly=weeklyPower(past?.day||rosterDate,rows)
 const fields={place:T(27),n:T(28),r:T(29),h:T(30),t:T(31),unit:unitLabels[language][0],...weekly?.fields,...(!past&&mapAccess()?{p:T(32)}:{})}
 if(!Object.hasOwn(fields,sort)){sort='t';dir=-1}
 $('list').classList.toggle('weekly',!!weekly)
@@ -1349,7 +1443,7 @@ $('sortField').replaceChildren(...Object.entries(fields).map(([k,v])=>new Option
 $('sortField').value=sort;$('direction').textContent=dir===1?'↑':'↓'
 $('sortField').setAttribute('aria-label',fields[sort]);$('direction').title=fields[sort]+' ↕'
 rows.sort((x,y)=>['delta','rate'].includes(sort)?((x[sort]==null)-(y[sort]==null)||dir*(x[sort]-y[sort])||x.place-y.place):sort==='h'&&(!x.h||!y.h)?!!y.h-!!x.h:dir*(sort==='unit'?unitText(x.unit).localeCompare(unitText(y.unit),langs[language]):sort==='n'?x.n.localeCompare(y.n,'ko'):x[sort]-y[sort]))
-$('body').innerHTML=rows.map(m=>`<tr${!seasonView&&m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${seasonView?escapeTeam(m.n):`<a class="memberLink" href="#member/${m.id}" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();memberDetails(${m.id})}">${escapeTeam(m.n)}</a>`}${!seasonView&&m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">${m.r?'R'+m.r:'—'}</i></td><td data-caption="${T(30)}">${powerCell(m,'h',weekly)}</td><td data-caption="${T(31)}">${powerCell(m,'t',weekly)}</td><td>${seasonView&&!m.unit?'—':unitBadge(m.unit)}</td>${weeklyCells(m,weekly)}${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(!seasonView&&m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
+$('body').innerHTML=rows.map(m=>`<tr${!seasonView&&m.id===selfId?' class="mine" aria-current="true"':''}><td>${m.place}</td><td>${seasonView?escapeTeam(m.n)+(pickedKeys.length>1?'<small class="sourceTag">'+escapeTeam(m.sourceTag)+'</small>':''):`<a class="memberLink" href="#member/${m.id}" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();memberDetails(${m.id})}">${escapeTeam(m.n)}</a>`}${!seasonView&&m.id===selfId?'<span class="selfTag">'+labels[0]+'</span>':''}</td><td><i class="r${m.r}">${m.r?'R'+m.r:'—'}</i></td><td data-caption="${T(30)}">${powerCell(m,'h',weekly)}</td><td data-caption="${T(31)}">${powerCell(m,'t',weekly)}</td><td>${seasonView&&!m.unit?'—':unitBadge(m.unit)}</td>${weeklyCells(m,weekly)}${!past&&mapAccess()?`<td><button onclick="go(${m.p},${m.id})">${coord(m.p)} ↗</button></td>`:''}${!past&&isAdmin()?'<td>'+(!seasonView&&m.id===selfId?'—':'<button onclick="resetUser('+m.id+')">'+L(8)+'</button>')+'</td>':''}</tr>`).join('')||'<tr><td colspan="6">'+T(33)+'</td></tr>'
 
 }
 $('sortField').onchange=e=>order(e.target.value);$('direction').onclick=()=>order(sort)
@@ -1910,7 +2004,7 @@ function refreshScreen(){
  if(seasonView){
   const current=seasonList.find(x=>seasonKey(x)===tikiKey&&x.day===rosterDate)
   if(current)current.rows=data.filter(Boolean)
-  if(current&&seasonRecord&&seasonKey(seasonRecord)===tikiKey&&seasonRecord.day===rosterDate&&!comparing)chooseSeason(tikiKey,rosterDate)
+  if(current&&seasonRecord&&pickedKeys.includes(tikiKey)&&seasonRecord.day===rosterDate&&!comparing)chooseSeason(pickedKeys,rosterDate)
   seasonLabels();render();return
  }
  if(mapping&&!mapAccess()){switchTab(false);return}

@@ -3351,7 +3351,7 @@ function fieldCanvas(){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
  const time=matchSchedule(week,team)
  const scheduleHeight=time?98:0
- const W=scouts.length?2136:1600,H=1470+scheduleHeight
+ const W=scouts.length?2136:1600,H=1950+scheduleHeight
  canvas.width=W*1.5;canvas.height=H*1.5;ctx.scale(1.5,1.5)
  const box=(x,y,w,h,fill,r=0)=>{
   ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()
@@ -3361,8 +3361,8 @@ function fieldCanvas(){
   ctx.font=bold+' '+size+'px "IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif'
   ctx.fillText(String(text),x,y,width)
  }
- const white='#ffffff',ink='#201a38',muted='#554e70',purple='#5b2dc6'
- box(0,0,W,H,'#f4f5f8')
+ const white='#ffffff',ink='#181529',muted='#48435f',purple='#5126b1'
+ box(0,0,W,H,'#efeff6')
  const tint='#29273b'
  
  box(0,0,W,178,tint)
@@ -3392,69 +3392,82 @@ function fieldCanvas(){
    label(clock,x+22,260,24,ink,width-44,700)
   })
  }
+ const border=(x,y,w,h,color='#c0bdd2')=>{
+  ctx.beginPath();ctx.roundRect(x+1,y+1,w-2,h-2,15)
+  ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke()
+ }
+ const boardTop=204+scheduleHeight,cardHeight=408,pitch=424,boardHeight=pitch*3+cardHeight
  if(scouts.length){
-  const x=1584,y=204+scheduleHeight,w=520
-  box(x,y,w,1200,white,16)
-  box(x,y,w,88,'#ebe7fa',[16,16,0,0])
-  stack(R(0)+' TOP 10','Opponent TOP 10',x+20,y+44,24,288,'left',purple)
-  label(rivals[team]||'—',x+w-20,y+44,20,ink,180,700,'right')
-  const columns=[52,249,346,448]
+  const x=1584,y=boardTop,w=520,hasHero=scouts.some(m=>m.h>0)
+  box(x,y,w,boardHeight,white,16)
+  box(x,y,w,100,'#dfd8fa',[16,16,0,0])
+  stack(R(0)+' TOP 10','Opponent TOP 10',x+20,y+50,28,295,'left',purple)
+  label(rivals[team]||'—',x+w-20,y+50,23,ink,176,700,'right')
+  const columns=hasHero?[61,246,342,452]:[61,320,438]
   const headings=[T(28),unitLabels[language][0],T(31),T(30)]
   const english=['Name','Type','T1 power','Total Hero Power']
-  label('#',x+24,y+125,17,muted,34,700,'center')
-  headings.forEach((name,k)=>stack(language===1?english[k]:name,english[k],x+columns[k],y+125,17,[145,86,90,118][k],k?'center':'left'))
+  label('#',x+29,y+139,21,muted,36,700,'center')
+  columns.forEach((pos,k)=>stack(language===1?english[k]:headings[k],english[k],x+pos,y+139,21,[126,80,98,112][k],k?'center':'left'))
+  const step=(boardHeight-180)/10
   scouts.forEach((m,r)=>{
-   const cy=y+212+r*103
-   box(x+14,cy-52,w-28,1,'#e6e7ee')
-   label(r+1,x+24,cy,19,purple,36,700,'center')
-   const name=Array.from(m.n)
-   ctx.font='700 20px "IBM Plex Sans KR","Malgun Gothic",sans-serif'
-   if(ctx.measureText(m.n).width>146){
-    const mid=Math.ceil(name.length/2)
-    label(name.slice(0,mid).join(''),x+52,cy-13,20,ink,146,700)
-    label(name.slice(mid).join(''),x+52,cy+13,20,ink,146,700)
-   }else label(m.n,x+52,cy,20,ink,146,700)
-   drawUnit(m.unit,x+249,cy,33)
-   label(fmt(m.t),x+346,cy,19,purple,94,700,'center')
-   label(m.h?fmt(m.h):'—',x+448,cy,19,muted,102,600,'center')
+   const cy=y+180+step*(r+.5)
+   if(r%2)box(x+2,cy-step/2,w-4,step,'#f7f7fc',r===9?[0,0,14,14]:0)
+   box(x+12,cy-step/2,w-24,1.5,'#dcdbe8')
+   box(x+9,cy-20,40,40,r<3?purple:'#e8e5f6',12)
+   label(r+1,x+29,cy,22,r<3?white:ink,32,700,'center')
+   const maxName=hasHero?143:215
+   const glyphs=Array.from(m.n)
+   ctx.font='700 27px "IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif'
+   if(ctx.measureText(m.n).width>maxName){
+    let lines,score=Infinity
+    for(let i=1;i<glyphs.length;i++){
+     const left=glyphs.slice(0,i).join('').trimEnd(),right=glyphs.slice(i).join('').trimStart()
+     const cost=Math.max(ctx.measureText(left).width,ctx.measureText(right).width)+(/\s/.test(glyphs[i])?0:30)
+     if(cost<score){score=cost;lines=[left,right]}
+    }
+    if(lines)lines.forEach((line,i)=>label(line,x+61,cy-17+i*34,27,ink,maxName,700))
+    else label(m.n,x+61,cy,27,ink,maxName,700)
+   }else label(m.n,x+61,cy,27,ink,maxName,700)
+   drawUnit(m.unit,x+columns[1],cy,40)
+   label(fmt(m.t),x+columns[2],cy,hasHero?24:29,purple,hasHero?98:135,700,'center')
+   if(hasHero)label(m.h?fmt(m.h):'—',x+452,cy,22,muted,110,600,'center')
   })
+  border(x,y,w,boardHeight)
  }
- const reserveHeight=64+Math.max(1,g[12].filter(Boolean).length)*59+6
+ const headH=78,footH=68,step=86
+ const reserveHeight=headH+Math.max(1,g[12].filter(Boolean).length)*step+6
  const cells=[[0,0],[1,0],[2,0],[0,1],[1,1.5],[2,1],[0,2],[2,2],[0,3],[1,3],[2,3],[3,3],[3,0]]
  for(const [k,row] of g.entries()){
-  const [col,line]=cells[k],members=row.filter(Boolean),x=32+col*388,y=204+scheduleHeight+(k===11?reserveHeight+16:line*304),w=372,h=k===12?reserveHeight:288,color=fieldColor(k)
+  const [col,line]=cells[k],members=row.filter(Boolean),x=32+col*388,y=boardTop+(k===11?reserveHeight+16:line*pitch),w=372,h=k===12?reserveHeight:cardHeight
+  const free=k===11,filled=members.length>0
   box(x,y,w,h,white,16)
-  box(x,y,w,64,color,[15,15,0,0])
-  const dual=language!==1&&D(k+2)!==enD(k+2)
-  label(D(k+2),x+16,y+(dual?21:32),dual?26:28,k===11?white:ink,w-72,700)
-  if(dual)label(enD(k+2),x+16,y+48,18,k===11?'#ede7ff':muted,w-72,600)
-  label(members.length,x+w-20,y+32,22,k===11?white:muted,45,700,'right')
-  if(!members.length)stack(pngLabel()[3],'Unassigned',x+w/2,y+(k===12?94:150),19,w-40,'center',muted)
-  const step=k===12?59:55
+  box(x,y,w,headH,free?'#5830bc':filled?'#e2def8':'#e2e3ed',[16,16,0,0])
+  stack(D(k+2),enD(k+2),x+16,y+39,30,w-84,'left',free?white:ink,free?'#f0ebff':muted)
+  box(x+w-55,y+19,40,40,free?'#7957ce':'#ffffff',12)
+  label(members.length,x+w-35,y+39,23,free?white:purple,34,700,'center')
+  if(!filled)stack(pngLabel()[3],'Unassigned',x+w/2,y+(k===12?121:208),23,w-40,'center','#68647d')
+  const stride=k===12?step:Math.min(116,(h-headH-footH)/members.length)
   members.forEach((id,i)=>{
-   const m=dsPeople[id-1],ty=y+64+step*i,cy=ty+step/2
-   if(i)box(x+16,ty,w-32,1,'#e6e7ee')
-   
-   label(ids.indexOf(id)+1,x+29,cy,17,muted,28,700,'center')
-   label(m?.n||'—',x+53,cy-10,21,ink,m?.r?w-185:w-175,700)
+   const m=dsPeople[id-1],cy=y+headH+stride*(i+.5)
+   if(i)box(x+16,cy-stride/2,w-32,1.5,'#d9d9e6')
+   label(ids.indexOf(id)+1,x+27,cy-15,20,muted,34,600,'center')
+   label(m?.n||'—',x+54,cy-15,29,ink,w-70,700)
    if(m?.r){
-    label('R'+m.r,x+53,cy+13,16,muted,w-175,500)
-    drawUnit(m.unit,x+w-106,cy,28)
-    label(fmt(m.t),x+w-14,cy,19,purple,74,700,'right')
-   }else stack(D(36),enD(36),x+w-16,cy,16,100,'right',muted)
+    label('R'+m.r,x+54,cy+19,20,muted,56,600)
+    drawUnit(m.unit,x+w-148,cy+18,32)
+    label(fmt(m.t),x+w-16,cy+18,26,purple,107,700,'right')
+   }else stack(D(36),enD(36),x+w-16,cy+19,16,190,'right',muted)
   })
-  const outline=()=>{
-   ctx.beginPath();ctx.roundRect(x+1.5,y+1.5,w-3,h-3,14.5)
-   ctx.strokeStyle='#cdd0db';ctx.lineWidth=1.5;ctx.stroke()
+  if(k!==12){
+   box(x+1,y+h-footH,w-2,footH-1,'#f7f7fc',[0,0,15,15])
+   box(x+1,y+h-footH,w-2,1,'#dcdae9')
+   if(notes[k])stack(notes[k],englishNotes[k],x+12,y+h-34,18,filled?182:w-24,'left',muted)
+   if(filled){
+    const total=members.every(id=>dsPeople[id-1]?.t)?fmt(members.reduce((v,id)=>v+dsPeople[id-1].t,0)):'—'
+    stack(pinText(5)+'  '+total,'T1 power  '+total,x+w-12,y+h-34,20,notes[k]?154:w-24,'right',ink)
+   }
   }
-  if(k===12){outline();continue}
-  box(x+1,y+h-57,w-2,56,'#fafafc',[0,0,15,15])
-  if(notes[k])stack(notes[k],englishNotes[k],x+12,y+h-29,15,members.length?188:w-24,'left',muted)
-  if(members.length){
-   const total=members.every(id=>dsPeople[id-1]?.t)?fmt(members.reduce((v,id)=>v+dsPeople[id-1].t,0)):'—'
-   stack(pinText(5)+'  '+total,'T1 power  '+total,x+w-12,y+h-29,16,notes[k]?150:w-24,'right',fieldInk)
-  }
-  outline()
+  border(x,y,w,h,free?'#714fc9':'#bdbbd1')
  }
  stack('1816 TIKI    ·    '+weekTitle(week)+'    ·    '+D(15+team),'1816 TIKI    ·    '+enWeek+'    ·    '+enD(15+team),36,H-32,18,W-940,'left',muted)
  unitKeys.forEach((key,i)=>{

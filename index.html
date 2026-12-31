@@ -475,7 +475,7 @@ nav{row-gap:6px}nav select,#loginLang{max-width:156px}html:not(:lang(ko)) nav{co
 .dsBoard .unitIcon{width:17px;height:17px;vertical-align:middle;fill:#5b2dc6}
 .dsBoard .facility.f11 h3{background:#6035c6;color:white;border-color:#5026b1}
 .dsBoard .facility.f11 .fieldCount{color:white}
-.dsBoard .appInfo,.dsBoard .moveHandle small{font-variant-numeric:tabular-nums}
+.dsBoard .appInfo,.dsBoard .moveHandle small,.lineupPool .moveHandle small{font-variant-numeric:tabular-nums;color:#666971;font-weight:400}
 .dsBoard .appInfo .unitIcon,.dsBoard .moveHandle .unitIcon{margin-right:3px}
 .dsBoard .facility h3{font-size:20px;line-height:1.3;font-weight:700}
 @media(max-width:700px){.dsBoard .facility h3{font-size:17px}}
@@ -3434,7 +3434,7 @@ function fieldCanvas(){
     else label(m.n,x+61,cy,27,ink,maxName,700)
    }else label(m.n,x+61,cy,27,ink,maxName,700)
    drawUnit(m.unit,x+columns[1],cy,40)
-   label(fmt(m.t),x+columns[2],cy,hasHero?24:29,purple,hasHero?98:135,700,'center')
+   label(fmt(m.t),x+columns[2],cy,hasHero?24:29,'#666971',hasHero?98:135,400,'center')
    if(hasHero)label(m.h?fmt(m.h):'—',x+452,cy,22,muted,110,600,'center')
   })
   border(x,y,w,scoutHeight)
@@ -3465,7 +3465,7 @@ function fieldCanvas(){
    if(m?.r){
     label('R'+m.r,x+54,cy+19,20,muted,56,600)
     drawUnit(m.unit,x+w-148,cy+18,32)
-    label(fmt(m.t),x+w-16,cy+18,26,purple,107,700,'right')
+    label(fmt(m.t),x+w-16,cy+18,26,'#666971',107,400,'right')
    }else stack(D(36),enD(36),x+w-16,cy+19,16,190,'right',muted)
   })
   if(k!==12){

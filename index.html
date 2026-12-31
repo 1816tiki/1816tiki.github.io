@@ -3351,7 +3351,13 @@ function fieldCanvas(){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
  const time=matchSchedule(week,team)
  const scheduleHeight=time?98:0
- const W=scouts.length?2136:1600,H=1950+scheduleHeight
+ const headH=78,footH=68,step=86,gap=16
+ const heights=g.map((row,k)=>headH+Math.max(1,row.filter(Boolean).length)*step+6+(k===12?0:footH))
+ const stacks=[[0,3,6,8],[1,4,9],[2,5,7,10],[12,11]]
+ const stackHeight=ks=>ks.reduce((sum,k)=>sum+heights[k]+gap,-gap)
+ const scoutHeight=scouts.length?180+step*scouts.length:0
+ const boardHeight=Math.max(...stacks.map(stackHeight),scoutHeight)
+ const W=scouts.length?2136:1600,H=270+boardHeight+scheduleHeight
  canvas.width=W*1.5;canvas.height=H*1.5;ctx.scale(1.5,1.5)
  const box=(x,y,w,h,fill,r=0)=>{
   ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()
@@ -3396,10 +3402,10 @@ function fieldCanvas(){
   ctx.beginPath();ctx.roundRect(x+1,y+1,w-2,h-2,15)
   ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke()
  }
- const boardTop=204+scheduleHeight,cardHeight=408,pitch=424,boardHeight=pitch*3+cardHeight
+ const boardTop=204+scheduleHeight
  if(scouts.length){
   const x=1584,y=boardTop,w=520,hasHero=scouts.some(m=>m.h>0)
-  box(x,y,w,boardHeight,white,16)
+  box(x,y,w,scoutHeight,white,16)
   box(x,y,w,100,'#dfd8fa',[16,16,0,0])
   stack(R(0)+' TOP 10','Opponent TOP 10',x+20,y+50,28,295,'left',purple)
   label(rivals[team]||'—',x+w-20,y+50,23,ink,176,700,'right')
@@ -3408,10 +3414,9 @@ function fieldCanvas(){
   const english=['Name','Type','T1 power','Total Hero Power']
   label('#',x+29,y+139,21,muted,36,700,'center')
   columns.forEach((pos,k)=>stack(language===1?english[k]:headings[k],english[k],x+pos,y+139,21,[126,80,98,112][k],k?'center':'left'))
-  const step=(boardHeight-180)/10
   scouts.forEach((m,r)=>{
    const cy=y+180+step*(r+.5)
-   if(r%2)box(x+2,cy-step/2,w-4,step,'#f7f7fc',r===9?[0,0,14,14]:0)
+   if(r%2)box(x+2,cy-step/2,w-4,step,'#f7f7fc',r===scouts.length-1?[0,0,14,14]:0)
    box(x+12,cy-step/2,w-24,1.5,'#dcdbe8')
    box(x+9,cy-20,40,40,r<3?purple:'#e8e5f6',12)
    label(r+1,x+29,cy,22,r<3?white:ink,32,700,'center')
@@ -3432,24 +3437,29 @@ function fieldCanvas(){
    label(fmt(m.t),x+columns[2],cy,hasHero?24:29,purple,hasHero?98:135,700,'center')
    if(hasHero)label(m.h?fmt(m.h):'—',x+452,cy,22,muted,110,600,'center')
   })
-  border(x,y,w,boardHeight)
+  border(x,y,w,scoutHeight)
  }
- const headH=78,footH=68,step=86
- const reserveHeight=headH+Math.max(1,g[12].filter(Boolean).length)*step+6
- const cells=[[0,0],[1,0],[2,0],[0,1],[1,1.5],[2,1],[0,2],[2,2],[0,3],[1,3],[2,3],[3,3],[3,0]]
+ const positions=[]
+ stacks.forEach((ks,col)=>{
+  const extra=col===3?0:(boardHeight-stackHeight(ks))/(ks.length-1)
+  let y=boardTop
+  for(const k of ks){
+   positions[k]={x:32+col*388,y:Math.round(y)}
+   y+=heights[k]+gap+extra
+  }
+ })
  for(const [k,row] of g.entries()){
-  const [col,line]=cells[k],members=row.filter(Boolean),x=32+col*388,y=boardTop+(k===11?reserveHeight+16:line*pitch),w=372,h=k===12?reserveHeight:cardHeight
+  const {x,y}=positions[k],members=row.filter(Boolean),w=372,h=heights[k]
   const free=k===11,filled=members.length>0
   box(x,y,w,h,white,16)
   box(x,y,w,headH,free?'#5830bc':filled?'#e2def8':'#e2e3ed',[16,16,0,0])
   stack(D(k+2),enD(k+2),x+16,y+39,30,w-84,'left',free?white:ink,free?'#f0ebff':muted)
   box(x+w-55,y+19,40,40,free?'#7957ce':'#ffffff',12)
   label(members.length,x+w-35,y+39,23,free?white:purple,34,700,'center')
-  if(!filled)stack(pngLabel()[3],'Unassigned',x+w/2,y+(k===12?121:208),23,w-40,'center','#68647d')
-  const stride=k===12?step:Math.min(116,(h-headH-footH)/members.length)
+  if(!filled)stack(pngLabel()[3],'Unassigned',x+w/2,y+headH+step/2,23,w-40,'center','#68647d')
   members.forEach((id,i)=>{
-   const m=dsPeople[id-1],cy=y+headH+stride*(i+.5)
-   if(i)box(x+16,cy-stride/2,w-32,1.5,'#d9d9e6')
+   const m=dsPeople[id-1],cy=y+headH+step*(i+.5)
+   if(i)box(x+16,cy-step/2,w-32,1.5,'#d9d9e6')
    label(ids.indexOf(id)+1,x+27,cy-15,20,muted,34,600,'center')
    label(m?.n||'—',x+54,cy-15,29,ink,w-70,700)
    if(m?.r){
